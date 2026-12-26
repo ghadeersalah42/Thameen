@@ -1,0 +1,49 @@
+﻿domain,name,status,note
+propertyfinder.eg,Property Finder,needs_permission,terms 2.2 forbid automated access and building a database
+propertyfinder.com,Property Finder,needs_permission,same terms
+aqarmap.com.eg,Aqarmap,needs_permission,written permission required
+aqarmap.com,Aqarmap,needs_permission,written permission required
+dubizzle.com.eg,Dubizzle Egypt,needs_permission,automated means forbidden
+olx.com.eg,Dubizzle Egypt,needs_permission,automated means forbidden
+bayut.eg,Bayut Egypt,needs_permission,clauses 15.2 and 15.4
+nawy.com,Nawy,needs_permission,automated queries need written permission
+booking.com,Booking.com,needs_permission,clause A15.2
+airbnb.com,Airbnb,needs_permission,section 11.1
+ida.gov.eg,Industrial Development Authority,needs_permission,terms forbid copying without written permission (read 2026-12-23)
+cbe.org.eg,Central Bank of Egypt,allowed,cite as source; state any transformation (disclaimer read 2026-12-23)
+capmas.gov.eg,CAPMAS,allowed,robots.txt allows all; no terms page found; cite source
+newcities.gov.eg,New Urban Communities Authority,allowed,no terms page found; notices carry areas but no sale prices
+osoulmisrmagazine.com,Osoul Misr (news),allowed,facts only; cite article
+aleqaria.com.eg,Al-Eqaria (news),allowed,facts only; cite article
+egyin.com,EgyIn (news),allowed,facts only; cite article
+openstreetmap.org,OpenStreetMap,allowed,ODbL; show attribution
+openaq.org,OpenAQ,allowed,API key; attribute OpenAQ and original source
+masrawy.com,Masrawy (news),allowed,facts only; cite article
+egypttelegraph.com,Egypt Telegraph (news),allowed,facts only; cite article
+banker.news,Banker (news),allowed,facts only; cite article
+akhbarelyom.com,Akhbar El Yom (news),allowed,facts only; cite article
+almalnews.com,Al Mal (news),allowed,facts only; cite article
+cairo24.com,Cairo 24 (news),allowed,facts only; cite article
+eltaameer.com,El Taameer (news),allowed,facts only; cite article
+iskanmisr.com,Iskan Misr (news),allowed,facts only; cite article
+elmuashir.com,El Muashir (news),allowed,facts only; cite article
+elbalad.news,Sada El Balad (news),allowed,facts only; cite article
+sho3la.com,Al Shoala (news),allowed,facts only; cite article
+elshbabnews.com,El Shabab News (news),allowed,facts only; cite article
+youm7.com,Youm7 (news),allowed,facts only; cite article
+knightfrank.ae,Knight Frank Egypt (press release),allowed,published averages only; cite report
+dostor.org,Al Dostor (news),allowed,facts only; cite article
+gate.ahram.org.eg,Ahram Gate (news),allowed,facts only; cite article
+realestate.gov.eg,Egyptian Real Estate Platform,needs_permission,terms s.11: no extraction or reuse without authorization
+ent.news,ent.news (company disclosures and market reports),allowed,facts only; cite the document
+knightfrank.com,Knight Frank (published report),allowed,single figures with citation; reproducing the report needs approval
+circleheadquarters.com,Circle HQ guide (quotes Knight Frank and JLL),allowed,facts only; cite guide and original report
+kaggle.com,Kaggle: Property Finder Egypt adverts,allowed,team leader's decision 2026-12-24. Datasets by Waddah Ali (CC BY-NC-SA 4.0) and Hassan Khaled (CC BY-SA 4.0). Commercial adverts by Mohammed Hassan (CC0 label; team leader's decision 2026-12-26). Non-commercial use with attribution. Property Finder's own permission is still pending: if refused delete every kaggle file from data/inbox and data/study. Compounds and apartments 2026 by Zaher Elsiddik (CC BY 4.0; adverts of Property Finder and Nawy; team leader's decision 2026-12-26; Nawy's own permission is pending too)
+ir.bonyanegypt.com,Bonyan investor relations (earnings releases),allowed,facts only; cite the document. Downloaded by hand 2026-12-24: the site refuses automated requests
+nileestate.com,Nile Estate blog (RE/MAX Almohager),allowed,"facts only, with citation; terms page read 2026-12-24 has no ban on reuse. Advertised rents, sample size not stated"
+odh-space.fra1.digitaloceanspaces.com,Orascom Development investor documents,allowed,"facts only; cite document and page. The disclaimer page limits its use as a securities offer, not citing figures (read 2026-12-26)"
+ir.madinetmasr.com,Madinet Masr investor relations,allowed,facts only; cite document and page. Legal page read 2026-12-26: no clause against quoting figures
+alwafd.news,Al Wafd (news),allowed,facts only; cite article
+github.com,ClickArabi Cairo Commercial Rent Dataset,allowed,"CC BY 4.0: credit ClickArabi, clickarabi.com/cairo-commercial-rent. Medians of adverts collected by hand from portals. The README says publishing awaited its owner's word, yet the dataset is public (read 2026-12-26)"
+egypt-malls.com,Egypt Malls price index,allowed,"facts only, with citation; no terms page found and robots.txt allows /prices/ (read 2026-12-26)"
+zawya.com,JLL (press release on Zawya),allowed,published figures with citation

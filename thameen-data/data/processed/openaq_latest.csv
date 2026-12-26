@@ -1,0 +1,8 @@
+﻿location_id,name,lat,lon,parameter,units,value,measured_at,provider,is_recent
+352828,Cairo,31.23378,30.04102,pm25,µg/m³,35.0,2023-09-25T15:00:00Z,AirNow,False
+1621200,Cairo,30.04147,31.23289,pm25,µg/m³,14.8,2025-03-04T12:00:00Z,AirNow,False
+6528506,Walkthru Earth Main,30.099407670574287,31.63850168272893,pm1,µg/m³,24.5,2026-12-24T20:00:00Z,AirGradient,True
+6528506,Walkthru Earth Main,30.099407670574287,31.63850168272893,pm25,µg/m³,38.5,2026-12-24T20:00:00Z,AirGradient,True
+6528506,Walkthru Earth Main,30.099407670574287,31.63850168272893,relativehumidity,%,31.0,2026-12-24T20:00:00Z,AirGradient,True
+6528506,Walkthru Earth Main,30.099407670574287,31.63850168272893,temperature,c,23.8,2026-12-24T20:00:00Z,AirGradient,True
+6528506,Walkthru Earth Main,30.099407670574287,31.63850168272893,um003,particles/cm³,1405.0,2026-12-24T20:00:00Z,AirGradient,True

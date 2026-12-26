@@ -1,0 +1,7 @@
+use_type,base_sale_ppm2,annual_yield,area_median,basis
+residential,18000,0.06,120,"ASSUMPTION. Order of magnitude from reported Sakan Masr public offer of 15,900 EGP/m2 (Nov 2025)"
+commercial,90000,0.08,35,"ASSUMPTION. Inside New October auction range 55,000-147,000 EGP/m2 (Sep 2026)"
+office,28000,0.08,60,"ASSUMPTION. Inside New October auction range 16,100-35,000 EGP/m2 (Sep 2026)"
+industrial,14900,0.08,800,"ASSUMPTION for level elsewhere. Published Sadat unit price 14,900 EGP/m2 (Oct 2026)"
+hotel,40000,0.09,3000,"ASSUMPTION with no published anchor"
+land,17000,0.05,2000,"Level near the median of collected government offers; 5% = 165/3,300 usufruct-to-sale ratio, Cabinet decision 66/2026"

@@ -1,0 +1,10 @@
+﻿deal_type,city,period_from,period_to,groups,change_median,change_q25,change_q75,source_url
+rent,القاهرة الجديدة,2023-12,2026,119,0.651,0.359,0.896,https://www.kaggle.com/datasets/ahmed121ashraf131/property-finder-egypt-data
+sale,6 أكتوبر,2023-12,2026,29,0.802,0.418,1.021,https://www.kaggle.com/datasets/ahmed121ashraf131/property-finder-egypt-data
+sale,الساحل الشمالي,2023-12,2026,16,0.67,0.531,1.398,https://www.kaggle.com/datasets/ahmed121ashraf131/property-finder-egypt-data
+sale,الشيخ زايد,2023-12,2026,19,0.571,0.27,0.911,https://www.kaggle.com/datasets/ahmed121ashraf131/property-finder-egypt-data
+sale,العاصمة الإدارية الجديدة,2023-12,2026,7,0.374,0.063,0.42,https://www.kaggle.com/datasets/ahmed121ashraf131/property-finder-egypt-data
+sale,القاهرة الجديدة,2023-12,2026,64,0.62,0.435,0.795,https://www.kaggle.com/datasets/ahmed121ashraf131/property-finder-egypt-data
+sale,مدينة المستقبل,2023-12,2026,11,0.674,0.231,0.876,https://www.kaggle.com/datasets/ahmed121ashraf131/property-finder-egypt-data
+rent,كل المدن,2023-12,2026,119,0.651,0.359,0.896,https://www.kaggle.com/datasets/ahmed121ashraf131/property-finder-egypt-data
+sale,كل المدن,2023-12,2026,164,0.639,0.402,0.91,https://www.kaggle.com/datasets/ahmed121ashraf131/property-finder-egypt-data
