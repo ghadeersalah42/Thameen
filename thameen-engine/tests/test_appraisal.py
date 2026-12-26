@@ -1,0 +1,319 @@
+import json
+
+import numpy as np
+import pytest
+
+from thameen_engine import appraisal, income, llm, report
+from thameen_engine.engine import InvalidProperty
+
+AS_OF = "2026-12-24"
+FLAT = {"use_type": "residential", "governorate": "محافظة القاهرة", "city": "التجمع الخامس", "street": "شارع التسعين", "compound": "Mivida", "view": "garden", "area_m2": 150,
+        "subtype": "شقة", "rooms": 3, "bathrooms": 2, "year_built": 2020, "floor": 2, "elevator": True, "structural_condition": "good", "utilities": ["electricity", "water"]}
+VALUE = {"status", "kind", "currency", "period", "value_low", "value_mid", "value_high", "price_per_m2", "monthly", "confidence", "method", "data_basis", "data_as_of", "top_factors",
+         "comparables", "comparables_level", "comparables_summary", "area_prices", "assumptions", "reasons", "published_prices", "data_sources", "inputs_not_used", "price_trend", "approaches"}
+
+
+@pytest.fixture(scope="module")
+def svc(tmp_path_factory):
+    appraisal.LOGS = tmp_path_factory.mktemp("logs")
+    return appraisal.Service()
+
+
+@pytest.fixture(scope="module")
+def flat(svc):
+    return svc.appraise(FLAT, as_of=AS_OF)
+
+
+@pytest.fixture(scope="module")
+def published(svc):
+    """The service as it answers where adverts are too few: shops, offices and industrial units without their models."""
+    s = appraisal.Service()
+    for k in [k for k in s.eng.contexts if k.split("_")[0] in ("commercial", "office", "industrial")]:
+        del s.eng.contexts[k]
+    return s
+
+
+def test_both_values_with_everything_the_guide_asks_for(flat):
+    json.dumps(flat, allow_nan=False)
+    assert flat["status"] == "ok" and flat["property"]["governorate"] == "القاهرة" and flat["data_updated_at"]
+    for k in ("market_value", "rental_value"):
+        v = flat[k]
+        assert set(v) == VALUE and v["value_low"] <= v["value_mid"] <= v["value_high"]
+        assert v["top_factors"] and v["data_sources"] and v["data_as_of"] and v["confidence"]["reasons"]
+        assert v["comparables_summary"]["min"] <= v["comparables_summary"]["mean"] <= v["comparables_summary"]["max"] and v["area_prices"]["scope"] == "compound"
+
+
+def test_rental_value_is_per_year(svc, flat):
+    month = svc.eng.valuate({"use_type": "residential", "deal_type": "rent", "city": "القاهرة الجديدة", "compound": "Mivida", "area_m2": 150, "subtype": "شقة", "rooms": 3, "bathrooms": 2,
+                             "floor": 2, "view": "garden", "building_age": 6}, as_of=AS_OF)
+    r = flat["rental_value"]
+    assert r["period"] == "year" and r["value_mid"] == month["value_mid"] * 12 and r["monthly"]["value_mid"] == month["value_mid"]
+    assert r["comparables"][0]["price_per_m2"] == month["comparables"][0]["price_per_m2"] * 12
+    assert 0.02 < r["value_mid"] / flat["market_value"]["value_mid"] < 0.2
+
+
+def test_fields_without_data_are_declared(flat):
+    unused = set(flat["market_value"]["inputs_not_used"])
+    assert {"street", "view", "floor", "year_built", "elevator", "structural_condition", "utilities"} <= unused and not unused & {"compound", "rooms", "area_m2", "city"}
+
+
+@pytest.mark.parametrize("p", [{"use_type": "residential", "area_m2": 120}, {"use_type": "commercial", "area_m2": 60}, {"use_type": "office", "area_m2": 200},
+                               {"use_type": "industrial", "area_m2": 1500}, {"use_type": "hotel", "area_m2": 9000, "rooms": 100}, {"use_type": "land", "area_m2": 1000}])
+def test_every_property_type_is_covered(svc, p):
+    r = svc.appraise({**p, "city": "القاهرة الجديدة"}, as_of=AS_OF)
+    json.dumps(r, allow_nan=False)
+    assert r["market_value"]["status"] == "ok" and r["status"] == "ok"
+    for v in (r["market_value"], r["rental_value"]):
+        assert v["reasons"] if v["status"] != "ok" else (v["data_basis"] != "synthetic" and v["top_factors"] and v["data_sources"] and v["value_low"] < v["value_mid"] < v["value_high"])
+        if v["status"] == "ok" and v["method"] != "hedonic_model":
+            assert v["confidence"]["level"] == "low"
+    assert report.appraisal_report(r) and report.appraisal_report(r, "en")
+
+
+def test_published_rent_is_multiplied_to_a_year(published):
+    v = published.appraise({"use_type": "industrial", "city": "العاشر من رمضان", "area_m2": 1000}, as_of=AS_OF)["rental_value"]
+    assert v["value_mid"] == 128 * 12 * 1000 and v["published_prices"][0]["price_per_m2_min"] == 1200
+
+
+def test_yield_link_by_hand(published):
+    a = {"cap_rate": 0.08, "vacancy": 0.1, "expense_ratio": 0.2}
+    r = published.appraise({"use_type": "industrial", "city": "6 أكتوبر", "area_m2": 1000, "assumptions": a}, as_of=AS_OF)
+    assert r["market_value"]["method"] == "yield" and r["market_value"]["value_mid"] == round(241 * 12 * 1000 * 0.9 * 0.8 / 0.08)
+
+
+def test_actual_rent_is_used_for_market_value(svc):
+    r = svc.appraise({"use_type": "office", "city": "القاهرة الجديدة", "area_m2": 100, "annual_rent": 1_000_000, "assumptions": {"cap_rate": 0.08, "vacancy": 0.1, "expense_ratio": 0.2}}, as_of=AS_OF)
+    assert r["market_value"]["method"] == "income" and r["market_value"]["value_mid"] == 9_000_000
+
+
+def test_nearby_cities_must_be_similar(published):
+    r = published.appraise({"use_type": "office", "city": "بدر", "area_m2": 100}, as_of=AS_OF)  # auctions in Badr stopped at 45,000 per m2
+    assert r["status"] == "insufficient_data" and r["market_value"]["reasons"] and r["market_value"]["value_mid"] is None
+    assert not published._similar("بدر", "القاهرة الجديدة", "office")
+
+
+def test_old_or_future_prices_are_left_out(svc):
+    assert svc.appraise({"use_type": "office", "city": "القاهرة الجديدة", "area_m2": 100}, as_of="2026-01-15")["market_value"]["status"] != "ok"
+
+
+@pytest.mark.parametrize("bad", [{"governorate": "الجيزة"}, {"colour": "red"}, {"year_built": 2090}, {"structural_condition": "ok"}, {"utilities": "water"}, {"lat": 30.0},
+                                 {"elevator": "yes"}, {"area_m2": None}, {"assumptions": {"tax": 1}}, {"street": 5}])
+def test_bad_input_is_refused(svc, bad):
+    p = {"use_type": "office", "governorate": "القاهرة", "city": "القاهرة الجديدة", "area_m2": 100, "annual_rent": 1000}
+    with pytest.raises(InvalidProperty):
+        svc.appraise({**p, **bad}, as_of=AS_OF)
+
+
+def test_exact_location_reports_nearby_services(svc):
+    r = svc.appraise({"use_type": "residential", "city": "القاهرة الجديدة", "area_m2": 120, "lat": 30.03, "lon": 31.47}, as_of=AS_OF)
+    assert r["location"]["precision"] == "exact" and set(r["location"]["nearest_km"]) >= {"metro", "school", "hospital"}
+
+
+def test_price_map(svc):
+    m = svc.price_map("residential", "sale")
+    json.dumps(m, allow_nan=False)
+    z = m["zones"][0]
+    d = svc.real[(svc.real.use_type == "residential") & (svc.real.deal_type == "sale") & (svc.real.city == z["city"]) & (svc.real.district == z["district"])]
+    d = d[d.listing_date >= svc.real[(svc.real.use_type == "residential") & (svc.real.deal_type == "sale")].listing_date.max() - np.timedelta64(365, "D")]
+    assert z["count"] == len(d) and z["median"] == round(d.price_per_m2.median()) and min(x["count"] for x in m["zones"]) >= 5
+    assert {x["price_class"] for x in m["zones"]} == {1, 2, 3, 4, 5}
+    g = svc.price_geojson("residential", "sale", city="القاهرة الجديدة")
+    ring = next(f for f in g["features"] if f["geometry"]["type"] == "MultiPolygon")["geometry"]["coordinates"][0][0]
+    assert ring[0] == ring[-1] and 31 < ring[0][0] < 32 and 29 < ring[0][1] < 31
+    assert svc.price_map("office")["zones"][0]["data_basis"] == "real" and svc.price_map("hotel")["reasons"]
+    assert svc.price_map("land")["level"] == "city"
+
+
+def test_trends_status_and_lists(svc):
+    t = svc.price_trends("residential", "sale", "التجمع الخامس")
+    assert len(t["points"]) >= 2 and min(p["count"] for p in t["points"]) * 10 >= max(p["count"] for p in t["points"])
+    assert not svc.price_trends("hotel")["points"] and svc.data_status()["data_updated_at"]
+    o = svc.options()
+    assert {u["code"] for u in o["use_type"]} == set(appraisal.USE_TYPES) and "بدر" in o["governorates"]["القاهرة"] and "Mivida" in svc.options("القاهرة الجديدة")["compounds"]
+    json.dumps([t, o, svc.data_status()], allow_nan=False)
+    with pytest.raises(InvalidProperty):
+        svc.price_map("castle")
+
+
+def test_report_and_audit(svc, flat):
+    class Fake:
+        def __init__(self, t): self.t = t
+        def generate(self, prompt, as_json=False): return self.t
+    base = report.appraisal_report(flat)
+    assert "القيمة الإيجارية السنوية" in base and f"{flat['rental_value']['value_mid']:,}" in base
+    assert llm.write_report(flat, "ar", Fake(base))["source"] == "llm" and llm.write_report(flat, "ar", Fake(base + " 987654321"))["source"] == "template"
+    text = (appraisal.LOGS / "audit.jsonl").read_text(encoding="utf-8")
+    assert "شارع التسعين" not in text and json.loads(text.splitlines()[0])["model_version"] == flat["model_version"]
+
+
+def test_price_trend_is_shown_and_never_moves_the_value(svc, flat):
+    t = flat["market_value"]["price_trend"]
+    row = svc._trend[(svc._trend.deal_type == "sale") & (svc._trend.city == flat["property"]["city"])].iloc[0]
+    assert t["scope"] == "city" and t["change_pct"] == pytest.approx(100 * row.change_median, abs=0.05) and t["groups"] == row.groups and t["source_url"]
+    assert svc.appraise({"use_type": "residential", "city": "بدر", "area_m2": 100}, as_of=AS_OF)["market_value"]["price_trend"]["scope"] == "all_cities"
+    assert svc.price_trends("residential", "sale", "التجمع الخامس")["same_compounds"] == t and svc.price_trends("office")["same_compounds"] is None
+    kept, svc._trend = svc._trend, None  # the file goes if the owners of the adverts refuse permission
+    try:
+        r = svc.appraise(FLAT, as_of=AS_OF)
+    finally:
+        svc._trend = kept
+    assert r["market_value"]["price_trend"] is None and r["market_value"]["value_mid"] == flat["market_value"]["value_mid"] and llm.write_report(r)["text"]
+
+
+@pytest.mark.parametrize("lang", ["ar", "en"])
+def test_report_covers_what_valuation_standards_ask_for(svc, flat, lang):
+    d = {"purpose": "تمويل عقاري", "appraiser": "خبير تجريبي", "inspection_date": "2026-12-20"}
+    text = llm.write_report(flat, lang, details=d)["text"]
+    i = 0 if lang == "ar" else 1
+    assert all(x in text for x in d.values()) and all(n[i] in text for n in report.DETAILS.values()) and all(x[i] in text for x in report.DECLARATION)
+    assert text.count(("(يستكمله الخبير)", "(to be completed by the appraiser)")[i]) == len(report.DETAILS) - len(d)
+    assert ("أسلوب السوق", "Market approach")[i] in text and ("أسعار إعلانات", "asking prices")[i] in text and "2020" in text
+    hotel = llm.write_report(svc.appraise({"use_type": "hotel", "city": "الغردقة", "area_m2": 9000, "rooms": 200}, as_of=AS_OF), lang)["text"]
+    assert ("أسلوب الدخل", "Income approach")[i] in hotel and report.PARAMS["cap_rate"][i] in hotel
+    with pytest.raises(ValueError):
+        llm.write_report(flat, lang, details={"phone": "1"})
+
+
+def test_appraiser_details_never_reach_the_model_or_the_log(svc, flat):
+    class Spy:
+        def generate(self, prompt, as_json=False):
+            self.prompt = prompt
+            return report.appraisal_report(flat)
+    spy = Spy()
+    out = llm.write_report(flat, "ar", spy, {"appraiser": "خبير تجريبي", "client": "عميل تجريبي"})
+    assert out["source"] == "llm" and "عميل تجريبي" in out["text"] and "تجريبي" not in spy.prompt
+    assert "عميل تجريبي" not in (appraisal.LOGS / "audit.jsonl").read_text(encoding="utf-8")
+
+
+def test_land_rent_follows_the_published_rule(svc):
+    base = {"use_type": "land", "city": "العاشر من رمضان", "area_m2": 1000}
+    for subtype, status in (("صناعي", "published"), ("تجاري إداري", "assumption"), (None, "assumption")):
+        r = svc.appraise({**base, "subtype": subtype}, as_of=AS_OF)
+        sale, rent = r["market_value"], r["rental_value"]
+        assert rent["method"] == "yield" and rent["period"] == "year" and rent["confidence"]["level"] == "low"
+        assert rent["value_mid"] == pytest.approx(0.05 * sale["value_mid"], abs=1) and rent["monthly"]["value_mid"] == pytest.approx(rent["value_mid"] / 12, abs=1)
+        assert rent["inputs_not_used"] == sale["inputs_not_used"] and rent["top_factors"][1:] == sale["top_factors"][:4]
+        assert set(rent["assumptions"]) == {"cap_rate"} and rent["assumptions"]["cap_rate"]["status"] == status
+        assert any("masrawy.com" in d["url"] for d in rent["data_sources"])
+        assert any("الصناعية بس" in x["ar"] for x in rent["confidence"]["reasons"]) == (status == "assumption")
+    own = svc.appraise({**base, "assumptions": {"cap_rate": 0.07}}, as_of=AS_OF)["rental_value"]
+    assert own["assumptions"]["cap_rate"]["status"] == "appraiser"
+    with pytest.raises(InvalidProperty):
+        svc.appraise({**base, "annual_rent": 50000}, as_of=AS_OF)
+
+
+def test_price_derived_from_rent_must_be_plausible(published):
+    """Ordinary office rents with Grade A yields can give a price below homes in the same city: refused, unless the appraiser sets the yield."""
+    base = {"use_type": "office", "city": "المقطم", "area_m2": 120}
+    r = published.appraise(base, as_of=AS_OF)
+    assert r["rental_value"]["method"] == "published_prices"
+    assert r["market_value"]["status"] == "insufficient_data" and any("معدل عائد" in x["ar"] for x in r["market_value"]["reasons"])
+    own = published.appraise({**base, "assumptions": {"cap_rate": 0.08}}, as_of=AS_OF)["market_value"]
+    assert own["status"] == "ok" and own["method"] == "yield"
+
+
+def test_few_adverts_in_the_city_fall_back_to_published_prices(svc):
+    r = svc.appraise({"use_type": "office", "city": "أكتوبر الجديدة", "area_m2": 100}, as_of="2026-12-26")["market_value"]
+    assert r["method"] == "published_prices" and r["confidence"]["level"] == "low"
+
+
+def test_office_without_a_point_is_near_the_city_median(svc):
+    """Without a location the model once gave Nasr City offices three times the median advertised rent."""
+    d = svc.real[(svc.real.use_type == "office") & (svc.real.deal_type == "rent") & (svc.real.city == "مدينة نصر")]
+    r = svc.appraise({"use_type": "office", "city": "مدينة نصر", "area_m2": 120}, as_of="2026-12-26")
+    v = r["rental_value"]
+    assert v["method"] == "hedonic_model" and 0.6 < v["price_per_m2"] / 12 / d.price_per_m2.median() < 1.6
+    assert r["location"]["precision"] == "city_centre" and any("وسط إعلانات" in x["ar"] for x in v["confidence"]["reasons"])
+
+
+def test_hotel_values_warn_about_class_until_actual_rates_are_given(svc):
+    p = {"use_type": "hotel", "city": "الغردقة", "area_m2": 9000, "rooms": 100}
+    warns = lambda r: [any("راقية" in x["ar"] for x in r[k]["confidence"]["reasons"]) for k in ("market_value", "rental_value")]
+    plain, half = svc.appraise(p), svc.appraise(p | {"assumptions": {"adr": 3500}})
+    actual = svc.appraise(p | {"assumptions": {"adr": 3500, "occupancy": 0.6}})
+    assert warns(plain) == warns(half) == [True, True] and warns(actual) == [False, False]
+    assert plain["status"] == actual["status"] == "ok" and actual["market_value"]["value_mid"] < plain["market_value"]["value_mid"]
+
+
+def test_comparables_are_adjusted_by_the_differences(flat):
+    """Standard 103 para 20-5: the adjustments are stated as numbers, in the same period as the price."""
+    for v in (flat["market_value"], flat["rental_value"]):
+        assert v["comparables"] and all(c["adjustment_pct"] is not None for c in v["comparables"])
+        for c in v["comparables"]:
+            assert c["adjusted_price_per_m2"] == pytest.approx(c["price_per_m2"] * (1 + c["adjustment_pct"] / 100), rel=0.01)
+        raw, adj = ([c[k] for c in v["comparables"]] for k in ("price_per_m2", "adjusted_price_per_m2"))
+        assert max(adj) / min(adj) < max(raw) / min(raw) or max(raw) / min(raw) < 1.6
+
+
+def test_second_approach_is_a_check_and_never_moves_the_value(svc, flat):
+    rows = {x["approach"]: x for x in flat["market_value"]["approaches"]}
+    assert list(rows) == ["market", "income", "cost"] and rows["market"]["role"] == "basis" and rows["income"]["role"] == "check" and rows["cost"]["role"] == "not_used"
+    assert rows["market"]["value_mid"] == flat["market_value"]["value_mid"]
+    t = rows["income"]["income"]
+    assert t["gross_income"] == flat["rental_value"]["value_mid"] and t["net_operating_income"] == pytest.approx(t["gross_income"] - t["vacancy_allowance"] - t["operating_expenses"], abs=2)
+    assert rows["income"]["value_mid"] == pytest.approx(t["net_operating_income"] / t["cap_rate"], rel=1e-4)
+    own = svc.appraise({**FLAT, "assumptions": {"cap_rate": 2 * t["cap_rate"]}}, as_of=AS_OF)["market_value"]
+    assert own["value_mid"] == flat["market_value"]["value_mid"] and own["approaches"][1]["value_mid"] == pytest.approx(rows["income"]["value_mid"] / 2, rel=0.01)
+    wide = svc.appraise({**FLAT, "assumptions": {"cap_rate": 0.9}}, as_of=AS_OF)["market_value"]
+    assert wide["approaches"][1]["within_range"] is False and any("outside the range" in x["en"] for x in wide["confidence"]["reasons"])
+    let = svc.appraise({"use_type": "office", "city": "القاهرة الجديدة", "area_m2": 120, "annual_rent": 2_000_000}, as_of=AS_OF)["market_value"]
+    assert [x["role"] for x in let["approaches"]] == ["check", "basis", "not_used"] and let["method"] == "income"
+    hotel = svc.appraise({"use_type": "hotel", "city": "الغردقة", "area_m2": 9000, "rooms": 200}, as_of=AS_OF)
+    assert hotel["market_value"]["approaches"][0]["role"] == "not_used" and "4-6-3" in llm.write_report(hotel)["text"] and "4-6-3" not in llm.write_report(flat)["text"]
+
+
+def test_neighbours_must_be_alike(svc):
+    """The guide widens the search to nearby areas with similar characteristics, not to any nearby area."""
+    badr = svc.appraise({"use_type": "residential", "city": "بدر", "area_m2": 100}, as_of=AS_OF)  # no rents of its own, and dearer cities around it
+    assert badr["market_value"]["method"] == "hedonic_model" and badr["rental_value"]["method"] == "yield"
+    assert badr["rental_value"]["value_mid"] < 0.15 * badr["market_value"]["value_mid"]
+    zamalek = svc.appraise({"use_type": "land", "city": "الزمالك", "area_m2": 500}, as_of=AS_OF)  # flats cost as in New Cairo, the ground does not
+    assert zamalek["status"] == "insufficient_data" and any("أراضي" in x["ar"] for x in zamalek["market_value"]["reasons"]) and zamalek["market_value"]["value_mid"] is None
+
+
+@pytest.mark.parametrize("lang", ["ar", "en"])
+def test_report_follows_the_guide_template(flat, lang):
+    i = 0 if lang == "ar" else 1
+    text = llm.write_report(flat, lang)["text"]
+    assert len(report.DECLARATION) == 10 and len(report.CENTRAL_BANK) == 8
+    assert all(x[i] in text for x in (*report.DECLARATION, *report.CENTRAL_BANK, *report.APPENDICES, *report.APPROACHES.values()))
+    c, t = flat["market_value"]["comparables"][0], flat["market_value"]["approaches"][1]["income"]
+    assert f"{c['adjustment_pct']:+.1f}%" in text and f"{c['adjusted_price_per_m2']:,}" in text and f"{t['net_operating_income']:,}" in text
+    assert ("[ ] تم إعداد هذا التقرير وفقًا", "[ ] This report was prepared under")[i] in text  # never ticked by the system
+    old = json.loads(json.dumps(flat))  # an appraisal stored before contract 1.2 still prints
+    for v in (old["market_value"], old["rental_value"]):
+        del v["approaches"]
+        for x in v["comparables"]:
+            del x["adjustment_pct"], x["adjusted_price_per_m2"]
+    assert report.appraiser_section(old, None, lang)
+
+
+def test_home_without_a_point_is_priced_like_its_city(svc):
+    """With only the city and area, home rents came out twice the adverts: every advert has a point and a number of bathrooms."""
+    d = svc.real[(svc.real.use_type == "residential") & (svc.real.city == "القاهرة الجديدة") & (svc.real.subtype == "شقة") & svc.real.area_m2.between(130, 170)]
+    base = {"use_type": "residential", "city": "القاهرة الجديدة", "area_m2": 150, "rooms": 3, "subtype": "شقة"}
+    for furnished in ("no", "yes"):
+        r = svc.appraise({**base, "furnished": furnished}, as_of=AS_OF)
+        same = d.furnished == "yes" if furnished == "yes" else ~d.furnished.isin(["yes", "partly"])
+        rents = d[(d.deal_type == "rent") & same & (d.listing_date >= "2026-10-01")].price_per_m2.median()  # priced at the latest adverts
+        assert r["rental_value"]["price_per_m2"] / 12 == pytest.approx(rents, rel=0.35)
+        assert any("bathrooms" in x["en"] for x in r["rental_value"]["confidence"]["reasons"]) and r["location"]["precision"] == "city_centre"
+    assert r["market_value"]["price_per_m2"] == pytest.approx(d[d.deal_type == "sale"].price_per_m2.median(), rel=0.35)
+
+
+def test_home_yield_is_measured_and_depends_on_furnishing(svc):
+    y = {f: income.assumptions("residential", furnished=f)["cap_rate"] for f in (None, "no", "partly", "yes")}
+    assert y[None] == y["no"] and y["no"]["mid"] < y["partly"]["mid"] < y["yes"]["mid"] and all(x["status"] == "own_data" for x in y.values())
+    assert income.assumptions("residential", overrides={"cap_rate": 0.05}, furnished="yes")["cap_rate"]["mid"] == 0.05
+    badr = svc.appraise({"use_type": "residential", "city": "بدر", "area_m2": 100}, as_of=AS_OF)
+    assert badr["rental_value"]["assumptions"]["cap_rate"]["mid"] == y["no"]["mid"] and "measured from" in llm.write_report(badr, "en")["text"]
+
+
+def test_supply_and_demand_are_shown_and_never_used(svc, flat):
+    m = flat["market_indicators"]
+    assert m and all(x["source_url"].startswith("https://") and x["period"] and x["value"] > 0 for x in m)
+    assert not svc.appraise({"use_type": "residential", "city": "الغردقة", "area_m2": 100}, as_of=AS_OF)["market_indicators"]  # the report covers Greater Cairo
+    for lang, title in (("ar", "العرض والطلب"), ("en", "Supply and demand")):
+        assert title in llm.write_report(flat, lang)["text"]
+    old = {k: v for k, v in flat.items() if k != "market_indicators"}  # stored before contract 1.3
+    assert "Supply and demand" not in report.appraisal_report(old, "en")

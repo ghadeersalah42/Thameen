@@ -1,0 +1,205 @@
+Indicative valuation report
+
+Property: Residential, القاهرة, القاهرة الجديدة, Mivida, شارع التسعين, 150 m²
+Valued on: 2026-12-27
+Nearest services (km): metro 1.63, main road 0.43, school 0.59, hospital 2.68, university 3.41, mall 1.63, park 0.22, industrial area 5.76
+
+== Market value ==
+Expected: EGP 20,259,520
+Range: EGP 12,843,040 – EGP 27,227,687
+Price per m²: EGP 135,063
+Method: model on real prices
+Latest data: 2026-12-25
+Confidence: Low
+- Range width is 71% of the expected value
+- 5 comparables from the same map cell
+- Median age of the comparables is 298 days
+- Based on advertised asking prices; actual sale prices can be lower
+Main factors:
+- Price level of the compound: +95.6%
+- Type of unit: -14.4%
+- Date of the offer: +11.3%
+- Finishing: +5.3%
+- Bathrooms: -3.3%
+- Comparable: القاهرة الجديدة, The Boulevard, 148 m², EGP 131,757/m², 2026-12-24
+- Comparable: القاهرة الجديدة, Mivida, 150 m², EGP 103,333/m², 2026-03-02
+- Comparable: القاهرة الجديدة, Mivida, 149 m², EGP 100,664/m², 2026-03-04
+- Comparable: القاهرة الجديدة, The Boulevard, 192 m², EGP 112,500/m², 2026-12-24
+- Comparable: القاهرة الجديدة, Mivida, 145 m², EGP 99,655/m², 2026-03-04
+Area price per m²: average 140,232, median 127,446, range 99,690 – 192,076 (202 prices)
+Price trend (القاهرة الجديدة, 2023-12 to 2026): +62.0%, half of the groups between +43.5% and +79.5% (64 groups). Change in advertised prices for the same compound and unit type, not adjusted for inflation. A market indicator only, not used in the value. Sale adverts of 2023 did not state payment terms.
+Data sources:
+- Kaggle: Property Finder Egypt adverts: https://www.kaggle.com/datasets/waddahali/real-estate-listings
+- Kaggle: Property Finder Egypt adverts: https://www.kaggle.com/datasets/hassankhaled21/egyptian-real-estate-listings
+- Kaggle: Property Finder Egypt adverts: https://www.kaggle.com/datasets/zaherelsiddik/egypt-real-estate-prices-compounds-2026
+- Masrawy (news): https://www.masrawy.com/news/realestate-news/details/2026/6/27/3009071
+Recorded but did not affect the figure: street, view, floor, year_built, structural_condition
+
+== Yearly rental value ==
+Expected: EGP 633,852
+Range: EGP 402,960 – EGP 882,432
+Price per m²: EGP 4,226
+Per month: EGP 52,821
+Method: model on real prices
+Latest data: 2026-12-25
+Confidence: Low
+- Range width is 76% of the expected value
+- 5 comparables from the same map cell
+- Median age of the comparables is 306 days
+- Based on advertised asking prices; actual rents can be lower
+Main factors:
+- Price level of the compound: +35.3%
+- Furnishing: -25.5%
+- Type of unit: -7.1%
+- Area: +5.7%
+- Date of the offer: +4.1%
+- Comparable: القاهرة الجديدة, The Boulevard, 170 m², EGP 9,528/m², 2026-12-24
+- Comparable: القاهرة الجديدة, Mivida, 150 m², EGP 11,196/m², 2026-02-15
+- Comparable: القاهرة الجديدة, The Boulevard, 190 m², EGP 4,104/m², 2026-12-24
+- Comparable: القاهرة الجديدة, Mivida, 140 m², EGP 10,716/m², 2026-02-14
+- Comparable: القاهرة الجديدة, Mivida, 168 m², EGP 3,720/m², 2026-02-24
+Area price per m²: average 6,055, median 5,880, range 3,600 – 8,802 (491 prices)
+Price trend (القاهرة الجديدة, 2023-12 to 2026): +65.1%, half of the groups between +35.9% and +89.6% (119 groups). Change in advertised prices for the same compound and unit type, not adjusted for inflation. A market indicator only, not used in the value. Sale adverts of 2023 did not state payment terms.
+Data sources:
+- Kaggle: Property Finder Egypt adverts: https://www.kaggle.com/datasets/waddahali/real-estate-listings
+- Kaggle: Property Finder Egypt adverts: https://www.kaggle.com/datasets/zaherelsiddik/egypt-real-estate-prices-compounds-2026
+Recorded but did not affect the figure: street, view, floor, year_built, structural_condition
+
+== Supply and demand (for information, not used in the values) ==
+- Existing stock (Greater Cairo, 2026 Q3): 362,600 homes. JLL (press release on Zawya): https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208
+- Homes completed in the quarter (Greater Cairo, 2026 Q3): 5,600 homes. JLL (press release on Zawya): https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208
+- Homes scheduled for completion (Greater Cairo, 2026 Q4): 19,600 homes. JLL (press release on Zawya): https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208
+- Sale prices, yearly change (Greater Cairo, 2026 Q3): 3.6 %. JLL (press release on Zawya): https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208
+- Rents, yearly change (New Cairo, 2026 Q3): 15.5 %. JLL (press release on Zawya): https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208
+
+Model version: 20261226-014550-ad286f8e
+Data updated: 2026-12-26T01:39:01
+Indicative estimate to assist the appraiser. The final decision rests with the committee.
+
+== Property as entered ==
+- Type: شقة
+- Rooms: 3
+- Bathrooms: 2
+- Floor: 2
+- Year built: 2020
+- Building age: 6
+- Structural condition: good
+- Finishing: full
+- Furnishing: no
+- View: garden
+
+== Basis of value and approach ==
+- Market value: the amount expected from a sale on the valuation date between a willing and independent seller and buyer, after proper marketing and without compulsion (standard 102).
+- Rental value: the yearly amount expected from letting the property on the same terms (market rent, standard 102).
+- Currency: Egyptian pound.
+- The estimate is for the use entered. The system does not analyse the highest and best use.
+- Market approach: comparison with prices of properties of the same use.
+- Income approach: yearly income capitalised at a yield.
+- Cost approach: not used, because the system holds no construction cost data.
+
+== Comparables: Market value ==
+No. | Location | Area m² | Price per m² | Adjustment % | Adjusted price | Price basis and date
+1 | القاهرة الجديدة, The Boulevard | 148 | 131,757 | +38.1% | 181,897 | asking price, 2026-12-24
+2 | القاهرة الجديدة, Mivida | 150 | 103,333 | +18.8% | 122,801 | asking price, 2026-03-02
+3 | القاهرة الجديدة, Mivida | 149 | 100,664 | +23.2% | 124,034 | asking price, 2026-03-04
+4 | القاهرة الجديدة, The Boulevard | 192 | 112,500 | +44.9% | 163,053 | asking price, 2026-12-24
+5 | القاهرة الجديدة, Mivida | 145 | 99,655 | +19.3% | 118,843 | asking price, 2026-03-04
+The model works out the adjustment from the differences between the property and the comparable: area, type, place, date and others. It is not evidence independent of the model, and the appraiser must review it.
+
+== Comparables: Yearly rental value ==
+No. | Location | Area m² | Price per m² | Adjustment % | Adjusted price | Price basis and date
+1 | القاهرة الجديدة, The Boulevard | 170 | 9,528 | -33.8% | 6,312 | asking price, 2026-12-24
+2 | القاهرة الجديدة, Mivida | 150 | 11,196 | -44.5% | 6,204 | asking price, 2026-02-15
+3 | القاهرة الجديدة, The Boulevard | 190 | 4,104 | -26.4% | 3,024 | asking price, 2026-12-24
+4 | القاهرة الجديدة, Mivida | 140 | 10,716 | -45.4% | 5,856 | asking price, 2026-02-14
+5 | القاهرة الجديدة, Mivida | 168 | 3,720 | -2.1% | 3,648 | asking price, 2026-02-24
+The model works out the adjustment from the differences between the property and the comparable: area, type, place, date and others. It is not evidence independent of the model, and the appraiser must review it.
+
+== Income approach ==
+- Gross yearly income: EGP 633,852
+- Vacancy allowance: EGP 31,693
+- Operating expenses: EGP 90,324
+- Net operating income: EGP 511,835
+- Capitalisation rate: 3.30%
+- Estimated value: EGP 15,510,166
+
+== Reconciliation: Market value ==
+Approach | Estimated value | Reliance | Notes
+Market (comparison) | 20,259,520 | Basis of the value | -
+Income | 15,510,166 | Check only | From the rental value, less vacancy and expenses; -23.4% from the estimate
+Cost | - | Not used | The system holds no construction cost or depreciation data
+
+== Reconciliation: Yearly rental value ==
+Approach | Estimated value | Reliance | Notes
+Market (comparison) | 633,852 | Basis of the value | -
+Income | - | Not used | Rental value is read from market rents directly
+Cost | - | Not used | The system holds no construction cost or depreciation data
+
+== Limiting conditions ==
+- Some of the prices used are asking prices from adverts, not completed sales or lettings. The standards do not accept offers as the only evidence (standard 103, annex 10-2); the appraiser should support them with completed deals where there are any.
+- The system did not inspect the property or check title documents. The estimate assumes the information supplied is correct and complete.
+- Market prices and yields come from the third parties named in the report; the system did not verify each price.
+- Pollution and noise are not in the calculation, because no data covers Egypt.
+- The value holds on the valuation date and may change with the market.
+- The report may not be reused for another purpose without prior written consent.
+
+== To be completed by the appraiser ==
+- Appraisal company: (to be completed by the appraiser)
+- Client: (to be completed by the appraiser)
+- Owner of the property: (to be completed by the appraiser)
+- Assignment date: (to be completed by the appraiser)
+- Inspection date: (to be completed by the appraiser)
+- Report issue date: (to be completed by the appraiser)
+- Issue number: (to be completed by the appraiser)
+- Purpose of the valuation: مثال للعرض: تحديد القيمة لأغراض الإقراض
+- Intended users: (to be completed by the appraiser)
+- Property rights (from the owner's documents): (to be completed by the appraiser)
+- Legal documents: (to be completed by the appraiser)
+- Boundaries of the property: (to be completed by the appraiser)
+- Current use: (to be completed by the appraiser)
+- Highest and best use: (to be completed by the appraiser)
+- Extent of inspection (on site, or from photos and documents): (to be completed by the appraiser)
+- Inspection findings: (to be completed by the appraiser)
+- Restrictions on information: (to be completed by the appraiser)
+- Special assumptions: (to be completed by the appraiser)
+- Environmental, social and governance factors considered: (to be completed by the appraiser)
+- Final value adopted by the appraiser, and why: (to be completed by the appraiser)
+- Reviewed internally by: (to be completed by the appraiser)
+- Appraiser: (to be completed by the appraiser)
+- Appraiser's qualifications: (to be completed by the appraiser)
+- Registration number, Financial Regulatory Authority: (to be completed by the appraiser)
+
+== Appraiser's certificate ==
+[ ] 1. The valuation and report were made to the best of the appraiser's knowledge
+[ ] 2. The analysis and results are limited only by the conditions stated in the report
+[ ] 3. The appraiser has no interest in the property, or it is stated
+[ ] 4. The fees do not depend on the result of the valuation or the report
+[ ] 5. No particular result was requested, and the appraiser has no tie to the parties
+[ ] 6. The valuation follows the standards and the code of ethics, and any departure is stated
+[ ] 7. The appraiser holds the required qualifications
+[ ] 8. The appraiser has enough experience of the area and property type
+[ ] 9. The appraiser inspected the property in person; the extent, or the reason it was not done, is stated
+[ ] 10. Nobody beyond those named had a significant part in the valuation or the report
+Signature and date: ....................
+
+== Central Bank annex (for bank finance, completed by the appraiser) ==
+1. Value when acquired: ....................
+2. Changes in the value of the collateral since then: ....................
+3. Market changes and their effect on the value: ....................
+4. Sale value of similar assets at the valuation date: ....................
+5. The bank's costs of completing a sale: ....................
+6. Senior debts to be covered from the sale: ....................
+7. Risks the asset may face: ....................
+8. Bases and assumptions: ....................
+
+== Appendices to attach ==
+[ ] Photos of the site and the inspection
+[ ] Comparables tables
+[ ] Legal documents
+[ ] Income or depreciation calculations
+
+== Compliance statement (for the appraiser alone to confirm) ==
+[ ] This report was prepared under the Egyptian standards for the valuation of real estate, machinery and equipment (2026 edition).
+
+The report, its value and the appraiser's name may not be published or cited without the appraiser's written consent.
+This is a draft from an automated system. It is not a standards-compliant valuation report until a registered appraiser reviews and signs it.

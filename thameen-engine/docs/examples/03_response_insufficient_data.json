@@ -1,0 +1,226 @@
+{
+  "status": "insufficient_data",
+  "property": {
+    "use_type": "office",
+    "governorate": "أسيوط",
+    "city": "أسيوط الجديدة",
+    "district": null,
+    "street": null,
+    "compound": null,
+    "lat": null,
+    "lon": null,
+    "view": null,
+    "area_m2": 100,
+    "outdoor_area_m2": null,
+    "subtype": null,
+    "rooms": null,
+    "bathrooms": null,
+    "floor": null,
+    "total_floors": null,
+    "elevator": null,
+    "year_built": null,
+    "building_age": null,
+    "structural_condition": null,
+    "finishing": null,
+    "furnished": null,
+    "utilities": null,
+    "features": null,
+    "annual_rent": null
+  },
+  "location": {
+    "governorate": "أسيوط",
+    "city": "أسيوط الجديدة",
+    "lat": 27.2693562,
+    "lon": 31.2972204,
+    "precision": "city_centre",
+    "nearest_km": {}
+  },
+  "market_value": {
+    "status": "insufficient_data",
+    "kind": "market_value",
+    "currency": "EGP",
+    "period": null,
+    "value_low": null,
+    "value_mid": null,
+    "value_high": null,
+    "price_per_m2": null,
+    "monthly": null,
+    "confidence": null,
+    "method": null,
+    "data_basis": "real",
+    "data_as_of": "2026-12-25",
+    "top_factors": [],
+    "comparables": [],
+    "comparables_level": "none",
+    "comparables_summary": null,
+    "area_prices": null,
+    "assumptions": {},
+    "reasons": [
+      {
+        "ar": "بيانات غير كافية لهذا النوع في المنطقة: 0 من 3 حالات مثل على الأقل.",
+        "en": "Not enough data for this type in the area: 0 of at least 3 comparables."
+      }
+    ],
+    "published_prices": [],
+    "data_sources": [
+      {
+        "name": "Kaggle: Property Finder Egypt adverts",
+        "url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder",
+        "price_basis": "asking",
+        "records": 2757,
+        "latest_date": "2026-02-19"
+      },
+      {
+        "name": "Kaggle: Property Finder Egypt adverts",
+        "url": "https://www.kaggle.com/datasets/zaherelsiddik/egypt-real-estate-prices-compounds-2026",
+        "price_basis": "asking",
+        "records": 167,
+        "latest_date": "2026-12-25"
+      }
+    ],
+    "inputs_not_used": [],
+    "price_trend": null,
+    "approaches": [
+      {
+        "approach": "market",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "أسعار البيع لهذا النوع غير كافية",
+          "en": "Not enough sale prices of this type"
+        }
+      },
+      {
+        "approach": "income",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "لا يوجد إيجار مستقل للحساب منه",
+          "en": "There is no independent rent to work from"
+        }
+      },
+      {
+        "approach": "cost",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "لا توجد في النظام بيانات تكلفة بناء أو إهلاك",
+          "en": "The system holds no construction cost or depreciation data"
+        }
+      }
+    ]
+  },
+  "rental_value": {
+    "status": "insufficient_data",
+    "kind": "rental_value",
+    "currency": "EGP",
+    "period": "year",
+    "value_low": null,
+    "value_mid": null,
+    "value_high": null,
+    "price_per_m2": null,
+    "monthly": null,
+    "confidence": null,
+    "method": null,
+    "data_basis": "real",
+    "data_as_of": "2026-02-19",
+    "top_factors": [],
+    "comparables": [],
+    "comparables_level": "none",
+    "comparables_summary": null,
+    "area_prices": null,
+    "assumptions": {},
+    "reasons": [
+      {
+        "ar": "بيانات غير كافية لهذا النوع في المنطقة: 0 من 3 حالات مثل على الأقل.",
+        "en": "Not enough data for this type in the area: 0 of at least 3 comparables."
+      }
+    ],
+    "published_prices": [],
+    "data_sources": [
+      {
+        "name": "Kaggle: Property Finder Egypt adverts",
+        "url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder",
+        "price_basis": "asking",
+        "records": 5499,
+        "latest_date": "2026-02-19"
+      },
+      {
+        "name": "ent.news (company disclosures and market reports)",
+        "url": "https://ent.news/2026/2/1031.pdf",
+        "price_basis": "realized",
+        "records": 1,
+        "latest_date": "2026-02-15"
+      }
+    ],
+    "inputs_not_used": [],
+    "price_trend": null,
+    "approaches": [
+      {
+        "approach": "market",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "أسعار الإيجار لهذا النوع غير كافية",
+          "en": "Not enough rents of this type"
+        }
+      },
+      {
+        "approach": "income",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "لا توجد قيمة سوقية يُشتق منها الإيجار",
+          "en": "There is no market value to derive a rent from"
+        }
+      },
+      {
+        "approach": "cost",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "لا توجد في النظام بيانات تكلفة بناء أو إهلاك",
+          "en": "The system holds no construction cost or depreciation data"
+        }
+      }
+    ]
+  },
+  "market_indicators": [],
+  "model_version": "20261226-014550-ad286f8e",
+  "data_updated_at": "2026-12-26T01:39:01",
+  "valued_at": "2026-12-27",
+  "disclaimer": {
+    "ar": "تقدير استرشادي يساعد المقيّم، والقرار النهائي للجنة.",
+    "en": "Indicative estimate to assist the appraiser. The final decision rests with the committee."
+  }
+}

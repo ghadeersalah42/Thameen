@@ -1,0 +1,616 @@
+{
+  "status": "ok",
+  "property": {
+    "use_type": "industrial",
+    "governorate": "الشرقية",
+    "city": "العاشر من رمضان",
+    "district": null,
+    "street": null,
+    "compound": null,
+    "lat": null,
+    "lon": null,
+    "view": null,
+    "area_m2": 1000,
+    "outdoor_area_m2": null,
+    "subtype": null,
+    "rooms": null,
+    "bathrooms": null,
+    "floor": null,
+    "total_floors": null,
+    "elevator": null,
+    "year_built": null,
+    "building_age": null,
+    "structural_condition": null,
+    "finishing": null,
+    "furnished": null,
+    "utilities": null,
+    "features": null,
+    "annual_rent": null
+  },
+  "location": {
+    "governorate": "الشرقية",
+    "city": "العاشر من رمضان",
+    "lat": 30.2900096,
+    "lon": 31.749342,
+    "precision": "city_centre",
+    "nearest_km": {}
+  },
+  "market_value": {
+    "status": "ok",
+    "kind": "market_value",
+    "currency": "EGP",
+    "period": null,
+    "value_low": 18172140,
+    "value_mid": 32778120,
+    "value_high": 53750840,
+    "price_per_m2": 32778,
+    "monthly": null,
+    "confidence": {
+      "level": "low",
+      "label": {
+        "ar": "منخفض",
+        "en": "Low"
+      },
+      "reasons": [
+        {
+          "ar": "عرض النطاق 109% من القيمة المتوقعة",
+          "en": "Range width is 109% of the expected value"
+        },
+        {
+          "ar": "5 حالات مثل من نفس المنطقة",
+          "en": "5 comparables from the same area"
+        },
+        {
+          "ar": "وسيط عمر حالات المثل 311 يوم",
+          "en": "Median age of the comparables is 311 days"
+        },
+        {
+          "ar": "مبني على أسعار معلنة في إعلانات، وسعر البيع الفعلي ممكن يبقى أقل",
+          "en": "Based on advertised asking prices; actual sale prices can be lower"
+        },
+        {
+          "ar": "الإعلانات دي مش كاتبة كاش ولا تقسيط، فممكن يكون فيها أسعار تقسيط أعلى من الكاش",
+          "en": "These adverts do not say cash or instalments, so some may be instalment prices above cash"
+        },
+        {
+          "ar": "الموديل ده لسه ضعيف: أخطاؤه في المراجعة كبيرة، أو ما كسبش وسيط أسعار المنطقة في كل الاختبارات",
+          "en": "This model is still weak: its errors in validation are large, or it did not beat the area median in every check"
+        },
+        {
+          "ar": "مفيش موقع محدد، فالسعر محسوب عند نقطة وسط إعلانات المنطقة. تحديد الموقع بيحسّن الدقة",
+          "en": "No exact location was given, so the price is for the middle of the area's adverts. A map point makes it more accurate"
+        },
+        {
+          "ar": "نوع الوحدة مش مكتوب، فافترضنا: مصنع",
+          "en": "No kind of unit was given, so the most common one was assumed"
+        },
+        {
+          "ar": "القيمة بأسعار 2026-02-19، آخر تاريخ عندنا فيه إعلانات، ومن غير أي زيادة لحد النهارده",
+          "en": "Valued at prices of 2026-02-19, the last date with adverts, with no uplift to today"
+        }
+      ]
+    },
+    "method": "hedonic_model",
+    "data_basis": "real",
+    "data_as_of": "2026-02-19",
+    "top_factors": [
+      {
+        "name": {
+          "ar": "الموقع الجغرافي",
+          "en": "Geographic location"
+        },
+        "effect_pct": 28.9,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "نوع النشاط",
+          "en": "Type of activity"
+        },
+        "effect_pct": 10.3,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "المساحة",
+          "en": "Area"
+        },
+        "effect_pct": 7.4,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "البعد عن وسط القاهرة",
+          "en": "Distance to central Cairo"
+        },
+        "effect_pct": -6.7,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "أسعار المنطقة آخر 30 يوم",
+          "en": "Area prices, last 30 days"
+        },
+        "effect_pct": 7.0,
+        "range_pct": null
+      }
+    ],
+    "comparables": [
+      {
+        "id": "5e06acc2aae36e36c208f0b05a041bc30d6a3ef7",
+        "city": "العاشر من رمضان",
+        "district": "Industrial Area 10th Ramadan",
+        "compound": "Khufu St.",
+        "subtype": "مصنع",
+        "area_m2": 1224.0,
+        "price_per_m2": 27778,
+        "price_basis": "asking",
+        "date": "2026-02-19",
+        "adjustment_pct": 11.9,
+        "adjusted_price_per_m2": 31086,
+        "similarity": 0.748,
+        "distance_km": 3.9,
+        "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8392781"
+      },
+      {
+        "id": "23832412733f3700b83e78e8f03a0dae5c9b06a7",
+        "city": "العاشر من رمضان",
+        "district": "Industrial Area 10th Ramadan",
+        "compound": "Ismailia Desert Road",
+        "subtype": "مصنع",
+        "area_m2": 1224.0,
+        "price_per_m2": 28595,
+        "price_basis": "asking",
+        "date": "2026-02-19",
+        "adjustment_pct": 35.5,
+        "adjusted_price_per_m2": 38753,
+        "similarity": 0.744,
+        "distance_km": 4.0,
+        "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8131807"
+      },
+      {
+        "id": "d5807ce184d07667489394a5b8731e3515886ced",
+        "city": "العاشر من رمضان",
+        "district": "Zezenia 10th of Ramadan",
+        "compound": "Belbeis 10th of Ramadan Road",
+        "subtype": "مصنع",
+        "area_m2": 700.0,
+        "price_per_m2": 35714,
+        "price_basis": "asking",
+        "date": "2026-02-19",
+        "adjustment_pct": -12.0,
+        "adjusted_price_per_m2": 31420,
+        "similarity": 0.687,
+        "distance_km": 4.6,
+        "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8517878"
+      },
+      {
+        "id": "31ac7bb28a52ff2411155ee80813f49f3796a37d",
+        "city": "العاشر من رمضان",
+        "district": "Zezenia 10th of Ramadan",
+        "compound": "Belbeis 10th of Ramadan Road",
+        "subtype": "مخزن",
+        "area_m2": 1650.0,
+        "price_per_m2": 21212,
+        "price_basis": "asking",
+        "date": "2026-02-19",
+        "adjustment_pct": 64.3,
+        "adjusted_price_per_m2": 34847,
+        "similarity": 0.652,
+        "distance_km": 4.6,
+        "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8094968"
+      },
+      {
+        "id": "98deb8fb2e71342e14590be225354d011ad1a3b1",
+        "city": "العاشر من رمضان",
+        "district": "Industrial Area 10th Ramadan",
+        "compound": "Badr Robeiki Al Asher Road",
+        "subtype": "مصنع",
+        "area_m2": 1200.0,
+        "price_per_m2": 37500,
+        "price_basis": "asking",
+        "date": "2026-02-19",
+        "adjustment_pct": 5.8,
+        "adjusted_price_per_m2": 39677,
+        "similarity": 0.651,
+        "distance_km": 8.4,
+        "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8517724"
+      }
+    ],
+    "comparables_level": "area",
+    "comparables_summary": {
+      "count": 5,
+      "mean": 30160,
+      "median": 28595,
+      "min": 21212,
+      "max": 37500,
+      "p10": 23838,
+      "p90": 36786
+    },
+    "area_prices": {
+      "scope": "city",
+      "name": "العاشر من رمضان",
+      "count": 20,
+      "mean": 30999,
+      "median": 28186,
+      "min": 9574,
+      "max": 59524,
+      "p10": 13136,
+      "p90": 57150,
+      "from": "2026-02-19",
+      "to": "2026-02-19"
+    },
+    "assumptions": {},
+    "reasons": [],
+    "published_prices": [
+      {
+        "city": "العاشر من رمضان",
+        "price_per_m2_min": 23225,
+        "price_per_m2_max": 23225,
+        "price_basis": "realized",
+        "date": "2026-12-15",
+        "source": "EgyIn (news)",
+        "source_url": "https://www.egyin.com/article/166994/",
+        "note": "auction: 8 workshops of 702 m2 sold for EGP 130,431,600 in total. Average price per m2 is our division; payment terms not stated; the article says 8 workshops in one place and 9 in another, Youm7 says 8"
+      },
+      {
+        "city": "العاشر من رمضان",
+        "price_per_m2_min": 24650,
+        "price_per_m2_max": 24650,
+        "price_basis": "realized",
+        "date": "2026-12-02",
+        "source": "Osoul Misr (news)",
+        "source_url": "https://www.osoulmisrmagazine.com/454243",
+        "note": "auction: 9 workshops of 702 m2 sold for EGP 155,738,700 in total. Average price per m2 is our division; payment terms not stated"
+      },
+      {
+        "city": "العاشر من رمضان",
+        "price_per_m2_min": 25273,
+        "price_per_m2_max": 25273,
+        "price_basis": "realized",
+        "date": "2026-10-07",
+        "source": "Al Wafd (news)",
+        "source_url": "https://www.alwafd.news/5974868",
+        "note": "auction: 11 workshops of 702 m2 sold for EGP 195,156,000 in total. Average price per m2 is our division; payment terms not stated"
+      }
+    ],
+    "data_sources": [
+      {
+        "name": "Kaggle: Property Finder Egypt adverts",
+        "url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder",
+        "price_basis": "asking",
+        "records": 87,
+        "latest_date": "2026-02-19"
+      }
+    ],
+    "inputs_not_used": [],
+    "price_trend": null,
+    "approaches": [
+      {
+        "approach": "market",
+        "role": "basis",
+        "value_low": 18172140,
+        "value_mid": 32778120,
+        "value_high": 53750840,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": null
+      },
+      {
+        "approach": "income",
+        "role": "check",
+        "value_low": 6852684,
+        "value_mid": 19648140,
+        "value_high": 71266170,
+        "difference_pct": -40.1,
+        "within_range": true,
+        "income": {
+          "gross_income": 1762692,
+          "vacancy_allowance": 88135,
+          "operating_expenses": 200947,
+          "net_operating_income": 1473611,
+          "cap_rate": 0.075
+        },
+        "note": {
+          "ar": "محسوبة من القيمة الإيجارية بعد الشواغر والمصروفات",
+          "en": "From the rental value, less vacancy and expenses"
+        }
+      },
+      {
+        "approach": "cost",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "لا توجد في النظام بيانات تكلفة بناء أو إهلاك",
+          "en": "The system holds no construction cost or depreciation data"
+        }
+      }
+    ]
+  },
+  "rental_value": {
+    "status": "ok",
+    "kind": "rental_value",
+    "currency": "EGP",
+    "period": "year",
+    "value_low": 928548,
+    "value_mid": 1762692,
+    "value_high": 4077012,
+    "price_per_m2": 1763,
+    "monthly": {
+      "value_low": 77379,
+      "value_mid": 146891,
+      "value_high": 339751
+    },
+    "confidence": {
+      "level": "low",
+      "label": {
+        "ar": "منخفض",
+        "en": "Low"
+      },
+      "reasons": [
+        {
+          "ar": "عرض النطاق 179% من القيمة المتوقعة",
+          "en": "Range width is 179% of the expected value"
+        },
+        {
+          "ar": "5 حالات مثل من نفس المنطقة",
+          "en": "5 comparables from the same area"
+        },
+        {
+          "ar": "وسيط عمر حالات المثل 311 يوم",
+          "en": "Median age of the comparables is 311 days"
+        },
+        {
+          "ar": "مبني على أسعار معلنة في إعلانات، والإيجار الفعلي ممكن يبقى أقل",
+          "en": "Based on advertised asking prices; actual rents can be lower"
+        },
+        {
+          "ar": "الموديل ده لسه ضعيف: أخطاؤه في المراجعة كبيرة، أو ما كسبش وسيط أسعار المنطقة في كل الاختبارات",
+          "en": "This model is still weak: its errors in validation are large, or it did not beat the area median in every check"
+        },
+        {
+          "ar": "مفيش موقع محدد، فالسعر محسوب عند نقطة وسط إعلانات المنطقة. تحديد الموقع بيحسّن الدقة",
+          "en": "No exact location was given, so the price is for the middle of the area's adverts. A map point makes it more accurate"
+        },
+        {
+          "ar": "نوع الوحدة مش مكتوب، فافترضنا: مصنع",
+          "en": "No kind of unit was given, so the most common one was assumed"
+        },
+        {
+          "ar": "القيمة بأسعار 2026-02-19، آخر تاريخ عندنا فيه إعلانات، ومن غير أي زيادة لحد النهارده",
+          "en": "Valued at prices of 2026-02-19, the last date with adverts, with no uplift to today"
+        }
+      ]
+    },
+    "method": "hedonic_model",
+    "data_basis": "real",
+    "data_as_of": "2026-02-19",
+    "top_factors": [
+      {
+        "name": {
+          "ar": "الموقع الجغرافي",
+          "en": "Geographic location"
+        },
+        "effect_pct": -8.5,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "نوع النشاط",
+          "en": "Type of activity"
+        },
+        "effect_pct": 7.7,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "القرب من المترو",
+          "en": "Distance to metro"
+        },
+        "effect_pct": 5.0,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "مستوى أسعار الكمبوند",
+          "en": "Price level of the compound"
+        },
+        "effect_pct": 4.9,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "القرب من طريق رئيسي",
+          "en": "Distance to a main road"
+        },
+        "effect_pct": -4.3,
+        "range_pct": null
+      }
+    ],
+    "comparables": [
+      {
+        "id": "a1c336884c3716774da01b644a2369c5e3fd1994",
+        "city": "العاشر من رمضان",
+        "district": null,
+        "compound": null,
+        "subtype": "مخزن",
+        "area_m2": 1000.0,
+        "price_per_m2": 1200,
+        "price_basis": "asking",
+        "date": "2026-02-19",
+        "adjustment_pct": 25.6,
+        "adjusted_price_per_m2": 1512,
+        "similarity": 0.865,
+        "distance_km": 2.1,
+        "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8667660"
+      },
+      {
+        "id": "d033a3ad935b57829bb3c4500d8afa7464ba6c13",
+        "city": "العاشر من رمضان",
+        "district": null,
+        "compound": null,
+        "subtype": "مخزن",
+        "area_m2": 1000.0,
+        "price_per_m2": 1500,
+        "price_basis": "asking",
+        "date": "2026-02-19",
+        "adjustment_pct": 25.6,
+        "adjusted_price_per_m2": 1884,
+        "similarity": 0.865,
+        "distance_km": 2.1,
+        "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#52724941"
+      },
+      {
+        "id": "6a7a9cd917bf7ac8348439e5daba987c6d5c560f",
+        "city": "العاشر من رمضان",
+        "district": null,
+        "compound": null,
+        "subtype": "مصنع",
+        "area_m2": 1224.0,
+        "price_per_m2": 1176,
+        "price_basis": "asking",
+        "date": "2026-02-19",
+        "adjustment_pct": 16.7,
+        "adjusted_price_per_m2": 1368,
+        "similarity": 0.797,
+        "distance_km": 2.1,
+        "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#4010496"
+      },
+      {
+        "id": "509ff3dbc5fde5521b8d8e02df46bc6ee71f7de7",
+        "city": "العاشر من رمضان",
+        "district": "Industrial Area 10th Ramadan",
+        "compound": "Industrial Area 10th Ramadan",
+        "subtype": "مصنع",
+        "area_m2": 870.0,
+        "price_per_m2": 3036,
+        "price_basis": "asking",
+        "date": "2026-02-19",
+        "adjustment_pct": -25.0,
+        "adjusted_price_per_m2": 2280,
+        "similarity": 0.779,
+        "distance_km": 3.5,
+        "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8603378"
+      },
+      {
+        "id": "0153918454ce85fc1cc3ddaf058f8c6c0bb9a8da",
+        "city": "العاشر من رمضان",
+        "district": "Zezenia 10th of Ramadan",
+        "compound": "Belbeis 10th of Ramadan Road",
+        "subtype": "مصنع",
+        "area_m2": 1100.0,
+        "price_per_m2": 10908,
+        "price_basis": "asking",
+        "date": "2026-02-19",
+        "adjustment_pct": -28.7,
+        "adjusted_price_per_m2": 7776,
+        "similarity": 0.763,
+        "distance_km": 4.6,
+        "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8487382"
+      }
+    ],
+    "comparables_level": "area",
+    "comparables_summary": {
+      "count": 5,
+      "mean": 3564,
+      "median": 1500,
+      "min": 1176,
+      "max": 10908,
+      "p10": 1186,
+      "p90": 7759
+    },
+    "area_prices": {
+      "scope": "city",
+      "name": "العاشر من رمضان",
+      "count": 40,
+      "mean": 2431,
+      "median": 1778,
+      "min": 720,
+      "max": 10909,
+      "p10": 1119,
+      "p90": 4020,
+      "from": "2026-02-19",
+      "to": "2026-02-19"
+    },
+    "assumptions": {},
+    "reasons": [],
+    "published_prices": [
+      {
+        "city": "العاشر من رمضان",
+        "price_per_m2_min": 1200,
+        "price_per_m2_max": 1872,
+        "price_basis": "asking",
+        "date": "2026-07-20",
+        "source": "Nile Estate blog (RE/MAX Almohager)",
+        "source_url": "https://nileestate.com/en/blogs/warehouse-investment-opportunities-in-egypt",
+        "note": "Nile Estate: advertised warehouse rents, monthly EGP; sample size not stated"
+      }
+    ],
+    "data_sources": [
+      {
+        "name": "Kaggle: Property Finder Egypt adverts",
+        "url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder",
+        "price_basis": "asking",
+        "records": 191,
+        "latest_date": "2026-02-19"
+      }
+    ],
+    "inputs_not_used": [],
+    "price_trend": null,
+    "approaches": [
+      {
+        "approach": "market",
+        "role": "basis",
+        "value_low": 928548,
+        "value_mid": 1762692,
+        "value_high": 4077012,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": null
+      },
+      {
+        "approach": "income",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "القيمة الإيجارية مقدرة من إيجارات السوق مباشرة",
+          "en": "Rental value is read from market rents directly"
+        }
+      },
+      {
+        "approach": "cost",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "لا توجد في النظام بيانات تكلفة بناء أو إهلاك",
+          "en": "The system holds no construction cost or depreciation data"
+        }
+      }
+    ]
+  },
+  "market_indicators": [],
+  "model_version": "20261226-014550-ad286f8e",
+  "data_updated_at": "2026-12-26T01:39:01",
+  "valued_at": "2026-12-27",
+  "disclaimer": {
+    "ar": "تقدير استرشادي يساعد المقيّم، والقرار النهائي للجنة.",
+    "en": "Indicative estimate to assist the appraiser. The final decision rests with the committee."
+  }
+}

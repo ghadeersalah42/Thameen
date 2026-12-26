@@ -1,0 +1,10 @@
+numpy
+openpyxl
+osmium
+pandas
+psycopg2-binary
+pyarrow
+pytest
+rapidfuzz
+requests
+SQLAlchemy

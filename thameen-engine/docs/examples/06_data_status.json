@@ -1,0 +1,118 @@
+{
+  "data_updated_at": "2026-12-26T01:39:01",
+  "model_version": "20261226-014550-ad286f8e",
+  "coverage": [
+    {
+      "use_type": "commercial",
+      "deal_type": "rent",
+      "records": 1166,
+      "cities": 27,
+      "first_date": "2026-02-19",
+      "latest_date": "2026-02-19",
+      "price_basis": [
+        "asking"
+      ],
+      "has_model": true
+    },
+    {
+      "use_type": "commercial",
+      "deal_type": "sale",
+      "records": 1900,
+      "cities": 32,
+      "first_date": "2026-02-19",
+      "latest_date": "2026-12-25",
+      "price_basis": [
+        "asking",
+        "realized"
+      ],
+      "has_model": true
+    },
+    {
+      "use_type": "industrial",
+      "deal_type": "rent",
+      "records": 191,
+      "cities": 16,
+      "first_date": "2026-02-19",
+      "latest_date": "2026-02-19",
+      "price_basis": [
+        "asking"
+      ],
+      "has_model": true
+    },
+    {
+      "use_type": "industrial",
+      "deal_type": "sale",
+      "records": 87,
+      "cities": 10,
+      "first_date": "2026-02-19",
+      "latest_date": "2026-02-19",
+      "price_basis": [
+        "asking"
+      ],
+      "has_model": true
+    },
+    {
+      "use_type": "land",
+      "deal_type": "sale",
+      "records": 188,
+      "cities": 37,
+      "first_date": "2025-10-02",
+      "latest_date": "2026-12-14",
+      "price_basis": [
+        "gov_offer",
+        "realized"
+      ],
+      "has_model": true
+    },
+    {
+      "use_type": "office",
+      "deal_type": "rent",
+      "records": 5500,
+      "cities": 25,
+      "first_date": "2026-02-15",
+      "latest_date": "2026-02-19",
+      "price_basis": [
+        "asking",
+        "realized"
+      ],
+      "has_model": true
+    },
+    {
+      "use_type": "office",
+      "deal_type": "sale",
+      "records": 2924,
+      "cities": 28,
+      "first_date": "2026-02-19",
+      "latest_date": "2026-12-25",
+      "price_basis": [
+        "asking"
+      ],
+      "has_model": true
+    },
+    {
+      "use_type": "residential",
+      "deal_type": "rent",
+      "records": 11360,
+      "cities": 27,
+      "first_date": "2023-11-07",
+      "latest_date": "2026-12-25",
+      "price_basis": [
+        "asking"
+      ],
+      "has_model": true
+    },
+    {
+      "use_type": "residential",
+      "deal_type": "sale",
+      "records": 26261,
+      "cities": 34,
+      "first_date": "2022-07-02",
+      "latest_date": "2026-12-25",
+      "price_basis": [
+        "asking",
+        "gov_offer"
+      ],
+      "has_model": true
+    }
+  ]
+}

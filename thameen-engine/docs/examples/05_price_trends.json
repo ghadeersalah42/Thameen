@@ -1,0 +1,52 @@
+{
+  "use_type": "residential",
+  "deal_type": "sale",
+  "city": "القاهرة الجديدة",
+  "currency": "EGP",
+  "period": null,
+  "points": [
+    {
+      "month": "2025-08",
+      "median": 60000,
+      "count": 2391
+    },
+    {
+      "month": "2026-02",
+      "median": 60000,
+      "count": 1191
+    },
+    {
+      "month": "2026-03",
+      "median": 68323,
+      "count": 2449
+    },
+    {
+      "month": "2026-12",
+      "median": 67423,
+      "count": 740
+    }
+  ],
+  "change_pct": 12.4,
+  "same_compounds": {
+    "scope": "city",
+    "city": "القاهرة الجديدة",
+    "from": "2023-12",
+    "to": "2026",
+    "change_pct": 62.0,
+    "typical_range_pct": [
+      43.5,
+      79.5
+    ],
+    "groups": 64,
+    "source_url": "https://www.kaggle.com/datasets/ahmed121ashraf131/property-finder-egypt-data",
+    "note": {
+      "ar": "تغير أسعار الإعلانات لنفس الكمبوند ونفس نوع الوحدة، دون خصم التضخم. مؤشر للسوق فقط، ولم يدخل في حساب القيمة. إعلانات البيع في 2023 لم تذكر نظام السداد.",
+      "en": "Change in advertised prices for the same compound and unit type, not adjusted for inflation. A market indicator only, not used in the value. Sale adverts of 2023 did not state payment terms."
+    }
+  },
+  "note": {
+    "ar": "التغير بين الشهور ممكن يكون سببه اختلاف العقارات المعروضة، مش الأسعار بس.",
+    "en": "Months can differ because different properties were on offer, not only because prices moved."
+  },
+  "reasons": []
+}

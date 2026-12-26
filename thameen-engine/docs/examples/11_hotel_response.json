@@ -1,0 +1,391 @@
+{
+  "status": "ok",
+  "property": {
+    "use_type": "hotel",
+    "governorate": "البحر الأحمر",
+    "city": "الغردقة",
+    "district": null,
+    "street": null,
+    "compound": null,
+    "lat": null,
+    "lon": null,
+    "view": null,
+    "area_m2": 9000,
+    "outdoor_area_m2": null,
+    "subtype": null,
+    "rooms": 200,
+    "bathrooms": null,
+    "floor": null,
+    "total_floors": null,
+    "elevator": null,
+    "year_built": null,
+    "building_age": null,
+    "structural_condition": null,
+    "finishing": null,
+    "furnished": null,
+    "utilities": null,
+    "features": null,
+    "annual_rent": null
+  },
+  "location": {
+    "governorate": "البحر الأحمر",
+    "city": "الغردقة",
+    "lat": 27.222556,
+    "lon": 33.8307062,
+    "precision": "city_centre",
+    "nearest_km": {}
+  },
+  "market_value": {
+    "status": "ok",
+    "kind": "market_value",
+    "currency": "EGP",
+    "period": null,
+    "value_low": 1084635825,
+    "value_mid": 1750330344,
+    "value_high": 2895583781,
+    "price_per_m2": 194481,
+    "monthly": null,
+    "confidence": {
+      "level": "low",
+      "label": {
+        "ar": "منخفض",
+        "en": "Low"
+      },
+      "reasons": [
+        {
+          "ar": "القيمة محسوبة من الدخل، وليست من حالات بيع مثيلة.",
+          "en": "The value comes from income, not from comparable sales."
+        },
+        {
+          "ar": "سعر الليلة ونسبة الإشغال من فنادق كبيرة أو راقية، فالقيمة ممكن تكون أعلى من الحقيقي لو الفندق أبسط. دخّل سعر الليلة والإشغال الفعليين للفندق",
+          "en": "The nightly rate and occupancy come from large or upscale hotels, so the value can be too high for a simpler one. Enter the hotel's actual nightly rate and occupancy"
+        },
+        {
+          "ar": "بعض الأرقام افتراضات من الفريق، ويجب أن يراجعها المقيّم.",
+          "en": "Some figures are team assumptions the appraiser must review."
+        }
+      ]
+    },
+    "method": "income",
+    "data_basis": "published_assumptions",
+    "data_as_of": "2026-12-27",
+    "top_factors": [
+      {
+        "name": {
+          "ar": "إيرادات الغرف",
+          "en": "Room revenue"
+        },
+        "effect_pct": null,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "نسبة المصروفات",
+          "en": "Expense ratio"
+        },
+        "effect_pct": null,
+        "range_pct": [
+          -15.3,
+          28.3
+        ]
+      },
+      {
+        "name": {
+          "ar": "معدل الرسملة",
+          "en": "Capitalisation rate"
+        },
+        "effect_pct": null,
+        "range_pct": [
+          -10.0,
+          12.5
+        ]
+      },
+      {
+        "name": {
+          "ar": "متوسط سعر الليلة",
+          "en": "Average nightly rate"
+        },
+        "effect_pct": null,
+        "range_pct": [
+          -10.0,
+          10.0
+        ]
+      },
+      {
+        "name": {
+          "ar": "نسبة الإشغال",
+          "en": "Occupancy"
+        },
+        "effect_pct": null,
+        "range_pct": [
+          -9.7,
+          4.2
+        ]
+      }
+    ],
+    "comparables": [],
+    "comparables_level": null,
+    "comparables_summary": null,
+    "area_prices": null,
+    "assumptions": {
+      "cap_rate": {
+        "low": 0.08,
+        "mid": 0.09,
+        "high": 0.1,
+        "unit": "ratio",
+        "status": "assumption",
+        "source_url": null,
+        "note": "Team assumption, no published hotel yield for Egypt found; appraiser must review"
+      },
+      "expense_ratio": {
+        "low": 0.47,
+        "mid": 0.587,
+        "high": 0.65,
+        "unit": "ratio",
+        "status": "published_mid",
+        "source_url": "https://ent.news/2026/2/1392.pdf",
+        "note": "TMG FY2025: EBITDA margin 41.3% in four luxury hotels, 53% across the portfolio; high end is a team assumption"
+      },
+      "adr": {
+        "low": 6531.0,
+        "mid": 7257.0,
+        "high": 7983.0,
+        "unit": "EGP/night",
+        "status": "published_mid",
+        "source_url": "https://odh-space.fra1.digitaloceanspaces.com/d5aea8db1f4ac3889e230056e6cc8973.pdf",
+        "note": "Orascom Development Egypt, El Gouna, H1 2026, p. 34: average room rate EGP 7,257 over 2,528 rooms. One resort town stands in for the Red Sea governorate; the +/-10% range is a team assumption"
+      },
+      "occupancy": {
+        "low": 0.65,
+        "mid": 0.72,
+        "high": 0.75,
+        "unit": "ratio",
+        "status": "published_mid",
+        "source_url": "https://odh-space.fra1.digitaloceanspaces.com/d5aea8db1f4ac3889e230056e6cc8973.pdf",
+        "note": "Orascom Development Egypt, El Gouna, H1 2026, p. 34: 72%; the high end is its 2025 average (75%), the low end is a team assumption"
+      }
+    },
+    "reasons": [],
+    "published_prices": [],
+    "data_sources": [
+      {
+        "name": "ent.news (company disclosures and market reports)",
+        "url": "https://ent.news/2026/2/1392.pdf",
+        "price_basis": "assumption",
+        "records": 1,
+        "latest_date": null
+      },
+      {
+        "name": "Orascom Development investor documents",
+        "url": "https://odh-space.fra1.digitaloceanspaces.com/d5aea8db1f4ac3889e230056e6cc8973.pdf",
+        "price_basis": "assumption",
+        "records": 1,
+        "latest_date": null
+      }
+    ],
+    "inputs_not_used": [
+      "area_m2"
+    ],
+    "price_trend": null,
+    "approaches": [
+      {
+        "approach": "market",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "أسعار البيع لهذا النوع غير كافية",
+          "en": "Not enough sale prices of this type"
+        }
+      },
+      {
+        "approach": "income",
+        "role": "basis",
+        "value_low": 1084635825,
+        "value_mid": 1750330344,
+        "value_high": 2895583781,
+        "difference_pct": null,
+        "within_range": null,
+        "income": {
+          "gross_income": 381427920,
+          "vacancy_allowance": 0,
+          "operating_expenses": 223898189,
+          "net_operating_income": 157529731,
+          "cap_rate": 0.09
+        },
+        "note": null
+      },
+      {
+        "approach": "cost",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "لا توجد في النظام بيانات تكلفة بناء أو إهلاك",
+          "en": "The system holds no construction cost or depreciation data"
+        }
+      }
+    ]
+  },
+  "rental_value": {
+    "status": "ok",
+    "kind": "rental_value",
+    "currency": "EGP",
+    "period": "year",
+    "value_low": 86770866,
+    "value_mid": 157529731,
+    "value_high": 289558378,
+    "price_per_m2": 17503,
+    "monthly": {
+      "value_low": 7230906,
+      "value_mid": 13127478,
+      "value_high": 24129865
+    },
+    "confidence": {
+      "level": "low",
+      "label": {
+        "ar": "منخفض",
+        "en": "Low"
+      },
+      "reasons": [
+        {
+          "ar": "مفيش أسعار مباشرة، فالقيمة محسوبة من القيمة السوقية بمعدل العائد",
+          "en": "No direct prices, so this is derived from the market value through the yield"
+        },
+        {
+          "ar": "محسوبة كإيجار الفندق كله، ومن غير خصم ربح المشغّل، فهي أقرب للحد الأعلى",
+          "en": "Rent of the whole hotel before any operator's profit, so closer to an upper limit"
+        },
+        {
+          "ar": "سعر الليلة ونسبة الإشغال من فنادق كبيرة أو راقية، فالقيمة ممكن تكون أعلى من الحقيقي لو الفندق أبسط. دخّل سعر الليلة والإشغال الفعليين للفندق",
+          "en": "The nightly rate and occupancy come from large or upscale hotels, so the value can be too high for a simpler one. Enter the hotel's actual nightly rate and occupancy"
+        },
+        {
+          "ar": "بعض الأرقام افتراضات من الفريق، ويجب أن يراجعها المقيّم.",
+          "en": "Some figures are team assumptions the appraiser must review."
+        }
+      ]
+    },
+    "method": "yield",
+    "data_basis": "published_assumptions",
+    "data_as_of": "2026-12-27",
+    "top_factors": [
+      {
+        "name": {
+          "ar": "القيمة السوقية",
+          "en": "Market value"
+        },
+        "effect_pct": null,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "معدل الرسملة",
+          "en": "Capitalisation rate"
+        },
+        "effect_pct": null,
+        "range_pct": [
+          -11.1,
+          11.1
+        ]
+      }
+    ],
+    "comparables": [],
+    "comparables_level": null,
+    "comparables_summary": null,
+    "area_prices": null,
+    "assumptions": {
+      "cap_rate": {
+        "low": 0.08,
+        "mid": 0.09,
+        "high": 0.1,
+        "unit": "ratio",
+        "status": "assumption",
+        "source_url": null,
+        "note": "Team assumption, no published hotel yield for Egypt found; appraiser must review"
+      }
+    },
+    "reasons": [],
+    "published_prices": [],
+    "data_sources": [
+      {
+        "name": "ent.news (company disclosures and market reports)",
+        "url": "https://ent.news/2026/2/1392.pdf",
+        "price_basis": "assumption",
+        "records": 1,
+        "latest_date": null
+      },
+      {
+        "name": "Orascom Development investor documents",
+        "url": "https://odh-space.fra1.digitaloceanspaces.com/d5aea8db1f4ac3889e230056e6cc8973.pdf",
+        "price_basis": "assumption",
+        "records": 1,
+        "latest_date": null
+      }
+    ],
+    "inputs_not_used": [
+      "area_m2"
+    ],
+    "price_trend": null,
+    "approaches": [
+      {
+        "approach": "market",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "أسعار الإيجار لهذا النوع غير كافية",
+          "en": "Not enough rents of this type"
+        }
+      },
+      {
+        "approach": "income",
+        "role": "basis",
+        "value_low": 86770866,
+        "value_mid": 157529731,
+        "value_high": 289558378,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "مشتقة من القيمة السوقية بمعدل العائد",
+          "en": "Derived from the market value through the yield"
+        }
+      },
+      {
+        "approach": "cost",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "لا توجد في النظام بيانات تكلفة بناء أو إهلاك",
+          "en": "The system holds no construction cost or depreciation data"
+        }
+      }
+    ]
+  },
+  "market_indicators": [],
+  "model_version": "20261226-014550-ad286f8e",
+  "data_updated_at": "2026-12-26T01:39:01",
+  "valued_at": "2026-12-27",
+  "disclaimer": {
+    "ar": "تقدير استرشادي يساعد المقيّم، والقرار النهائي للجنة.",
+    "en": "Indicative estimate to assist the appraiser. The final decision rests with the committee."
+  }
+}

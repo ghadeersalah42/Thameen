@@ -1,0 +1,17 @@
+{
+  "use_type": "residential",
+  "governorate": "القاهرة",
+  "city": "القاهرة الجديدة",
+  "street": "شارع التسعين",
+  "compound": "Mivida",
+  "view": "garden",
+  "area_m2": 150,
+  "subtype": "شقة",
+  "rooms": 3,
+  "bathrooms": 2,
+  "floor": 2,
+  "year_built": 2020,
+  "finishing": "full",
+  "furnished": "no",
+  "structural_condition": "good"
+}

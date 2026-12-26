@@ -1,0 +1,1483 @@
+{
+  "version": "20261226-014550-ad286f8e",
+  "trained_at": "2026-12-26T01:45:54",
+  "models": {
+    "commercial_sale": {
+      "basis": "real",
+      "rows": 1900,
+      "first_date": "2026-02-19",
+      "last_date": "2026-12-25",
+      "price_basis": "asking",
+      "payment_unknown": 0.9089473684210526,
+      "cv": {
+        "known_area": {
+          "baseline": {
+            "n": 1900,
+            "measurable": true,
+            "median_ratio": 1.0002708333333339,
+            "cod": 51.93916336810572,
+            "prd": 1.293653987904662,
+            "within_10pct": 0.18789473684210525,
+            "median_abs_error": 0.31062031614674424,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 1900,
+            "measurable": true,
+            "median_ratio": 0.9933703923233568,
+            "cod": 47.51886104924501,
+            "prd": 1.2903354970172376,
+            "within_10pct": 0.17473684210526316,
+            "median_abs_error": 0.3040375571793651,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 1900,
+            "measurable": true,
+            "median_ratio": 0.9941161636827083,
+            "cod": 47.065264522336854,
+            "prd": 1.2874489356766323,
+            "within_10pct": 0.17210526315789473,
+            "median_abs_error": 0.29701016438802086,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          }
+        },
+        "new_compound": {
+          "baseline": {
+            "n": 1900,
+            "measurable": true,
+            "median_ratio": 0.9911892555667042,
+            "cod": 53.56883565099656,
+            "prd": 1.3395354365797933,
+            "within_10pct": 0.15842105263157893,
+            "median_abs_error": 0.3476630434782611,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 1900,
+            "measurable": true,
+            "median_ratio": 0.967637406368412,
+            "cod": 52.26350774858843,
+            "prd": 1.3189476277652212,
+            "within_10pct": 0.14105263157894737,
+            "median_abs_error": 0.34507713268761003,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 1900,
+            "measurable": true,
+            "median_ratio": 0.9521415170201604,
+            "cod": 51.89571770664581,
+            "prd": 1.315290677640315,
+            "within_10pct": 0.15842105263157893,
+            "median_abs_error": 0.33911576286764705,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          }
+        },
+        "time": {
+          "baseline": {
+            "n": 0,
+            "measurable": false
+          },
+          "lightgbm": {
+            "n": 0,
+            "measurable": false
+          },
+          "xgboost": {
+            "n": 0,
+            "measurable": false
+          }
+        }
+      },
+      "algorithm": "xgboost",
+      "beats_baseline": true,
+      "features": [
+        "log_area",
+        "rooms",
+        "lat",
+        "lon",
+        "finishing",
+        "price_basis",
+        "days",
+        "act_commercial",
+        "act_showroom",
+        "km_cairo",
+        "km_coast",
+        "density",
+        "km_metro",
+        "km_main_road",
+        "km_school",
+        "km_hospital",
+        "km_university",
+        "km_mall",
+        "km_park",
+        "km_industrial_area",
+        "zone_level",
+        "zone_30d",
+        "activity_level",
+        "district_level",
+        "compound_level"
+      ]
+    },
+    "commercial_rent": {
+      "basis": "real",
+      "rows": 1166,
+      "first_date": "2026-02-19",
+      "last_date": "2026-02-19",
+      "price_basis": "asking",
+      "payment_unknown": 0.0,
+      "cv": {
+        "known_area": {
+          "baseline": {
+            "n": 1166,
+            "measurable": true,
+            "median_ratio": 1.0,
+            "cod": 51.35653186829616,
+            "prd": 1.2883517082057236,
+            "within_10pct": 0.2307032590051458,
+            "median_abs_error": 0.28596825396825387,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 1166,
+            "measurable": true,
+            "median_ratio": 0.99644788949047,
+            "cod": 48.2303285204073,
+            "prd": 1.2891095539954,
+            "within_10pct": 0.16295025728987994,
+            "median_abs_error": 0.2893801787746733,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 1166,
+            "measurable": true,
+            "median_ratio": 1.0065423990885418,
+            "cod": 48.437401934938684,
+            "prd": 1.300331864493201,
+            "within_10pct": 0.18782161234991424,
+            "median_abs_error": 0.2903675033569337,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          }
+        },
+        "new_compound": {
+          "baseline": {
+            "n": 1166,
+            "measurable": true,
+            "median_ratio": 1.0104935064935063,
+            "cod": 52.750546543772906,
+            "prd": 1.3213812658252355,
+            "within_10pct": 0.19125214408233276,
+            "median_abs_error": 0.3333333333333333,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 1166,
+            "measurable": true,
+            "median_ratio": 0.9607077089013604,
+            "cod": 56.467208991199115,
+            "prd": 1.344280993876108,
+            "within_10pct": 0.16037735849056603,
+            "median_abs_error": 0.34851907023992196,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 1166,
+            "measurable": true,
+            "median_ratio": 0.9727017211914062,
+            "cod": 54.80961195183452,
+            "prd": 1.3456543527295655,
+            "within_10pct": 0.1595197255574614,
+            "median_abs_error": 0.3435012084960938,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          }
+        },
+        "time": {
+          "baseline": {
+            "n": 0,
+            "measurable": false
+          },
+          "lightgbm": {
+            "n": 0,
+            "measurable": false
+          },
+          "xgboost": {
+            "n": 0,
+            "measurable": false
+          }
+        }
+      },
+      "algorithm": "xgboost",
+      "beats_baseline": false,
+      "features": [
+        "log_area",
+        "lat",
+        "lon",
+        "act_commercial",
+        "act_showroom",
+        "km_cairo",
+        "km_coast",
+        "density",
+        "km_metro",
+        "km_main_road",
+        "km_school",
+        "km_hospital",
+        "km_university",
+        "km_mall",
+        "km_park",
+        "km_industrial_area",
+        "zone_level",
+        "zone_30d",
+        "activity_level",
+        "district_level",
+        "compound_level"
+      ]
+    },
+    "office_sale": {
+      "basis": "real",
+      "rows": 2924,
+      "first_date": "2026-02-19",
+      "last_date": "2026-12-25",
+      "price_basis": "asking",
+      "payment_unknown": 0.9428864569083447,
+      "cv": {
+        "known_area": {
+          "baseline": {
+            "n": 2924,
+            "measurable": true,
+            "median_ratio": 1.0058410138248848,
+            "cod": 33.565654819290074,
+            "prd": 1.1677123000180283,
+            "within_10pct": 0.3423392612859097,
+            "median_abs_error": 0.17467034013709692,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 2924,
+            "measurable": true,
+            "median_ratio": 0.9996454288551514,
+            "cod": 31.21835770868454,
+            "prd": 1.1570482199092746,
+            "within_10pct": 0.3064295485636115,
+            "median_abs_error": 0.1764833333730057,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 2924,
+            "measurable": true,
+            "median_ratio": 1.0011425478252016,
+            "cod": 31.309025321668447,
+            "prd": 1.1622860620426865,
+            "within_10pct": 0.313953488372093,
+            "median_abs_error": 0.1788733308823529,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          }
+        },
+        "new_compound": {
+          "baseline": {
+            "n": 2924,
+            "measurable": true,
+            "median_ratio": 1.0,
+            "cod": 40.40748300022266,
+            "prd": 1.2352017492665937,
+            "within_10pct": 0.20314637482900136,
+            "median_abs_error": 0.2585581243184303,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 2924,
+            "measurable": true,
+            "median_ratio": 0.9682251431683473,
+            "cod": 38.28403561755832,
+            "prd": 1.203577195718744,
+            "within_10pct": 0.22982216142270862,
+            "median_abs_error": 0.22722797777513426,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 2924,
+            "measurable": true,
+            "median_ratio": 0.9760038811831551,
+            "cod": 37.41505898842569,
+            "prd": 1.2033502576547666,
+            "within_10pct": 0.21819425444596444,
+            "median_abs_error": 0.22883577368396124,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          }
+        },
+        "time": {
+          "baseline": {
+            "n": 0,
+            "measurable": false
+          },
+          "lightgbm": {
+            "n": 0,
+            "measurable": false
+          },
+          "xgboost": {
+            "n": 0,
+            "measurable": false
+          }
+        }
+      },
+      "algorithm": "xgboost",
+      "beats_baseline": true,
+      "features": [
+        "log_area",
+        "rooms",
+        "bathrooms",
+        "lat",
+        "lon",
+        "finishing",
+        "days",
+        "act_admin",
+        "act_medical",
+        "km_cairo",
+        "km_coast",
+        "density",
+        "km_metro",
+        "km_main_road",
+        "km_school",
+        "km_hospital",
+        "km_university",
+        "km_mall",
+        "km_park",
+        "km_industrial_area",
+        "zone_level",
+        "zone_30d",
+        "activity_level",
+        "district_level",
+        "compound_level"
+      ]
+    },
+    "industrial_sale": {
+      "basis": "real",
+      "rows": 87,
+      "first_date": "2026-02-19",
+      "last_date": "2026-02-19",
+      "price_basis": "asking",
+      "payment_unknown": 1.0,
+      "cv": {
+        "known_area": {
+          "baseline": {
+            "n": 87,
+            "measurable": true,
+            "median_ratio": 1.0306553911205079,
+            "cod": 64.1911089381939,
+            "prd": 1.432330912770724,
+            "within_10pct": 0.11494252873563218,
+            "median_abs_error": 0.4259327254898444,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 87,
+            "measurable": true,
+            "median_ratio": 1.0345703342157708,
+            "cod": 47.70013357091353,
+            "prd": 1.3209373096650752,
+            "within_10pct": 0.22988505747126436,
+            "median_abs_error": 0.3323860156699927,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 87,
+            "measurable": true,
+            "median_ratio": 1.0490332118055556,
+            "cod": 47.09724316538262,
+            "prd": 1.3248101541547663,
+            "within_10pct": 0.22988505747126436,
+            "median_abs_error": 0.3338313140625,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          }
+        },
+        "new_compound": {
+          "baseline": {
+            "n": 87,
+            "measurable": true,
+            "median_ratio": 1.0512765058093252,
+            "cod": 58.73993456852714,
+            "prd": 1.3312074856014604,
+            "within_10pct": 0.13793103448275862,
+            "median_abs_error": 0.4088632789693918,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 87,
+            "measurable": true,
+            "median_ratio": 0.9833393149729983,
+            "cod": 49.93738385769478,
+            "prd": 1.3532935722979318,
+            "within_10pct": 0.13793103448275862,
+            "median_abs_error": 0.3803003331585808,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 87,
+            "measurable": true,
+            "median_ratio": 0.9873408723958333,
+            "cod": 55.00946301025305,
+            "prd": 1.3864824181235977,
+            "within_10pct": 0.14942528735632185,
+            "median_abs_error": 0.39411658203125,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          }
+        },
+        "time": {
+          "baseline": {
+            "n": 0,
+            "measurable": false
+          },
+          "lightgbm": {
+            "n": 0,
+            "measurable": false
+          },
+          "xgboost": {
+            "n": 0,
+            "measurable": false
+          }
+        }
+      },
+      "algorithm": "lightgbm",
+      "beats_baseline": true,
+      "features": [
+        "log_area",
+        "lat",
+        "lon",
+        "act_storage",
+        "act_industrial",
+        "km_cairo",
+        "km_coast",
+        "density",
+        "km_metro",
+        "km_main_road",
+        "km_school",
+        "km_hospital",
+        "km_university",
+        "km_mall",
+        "km_park",
+        "km_industrial_area",
+        "zone_level",
+        "zone_30d",
+        "activity_level",
+        "district_level",
+        "compound_level"
+      ]
+    },
+    "industrial_rent": {
+      "basis": "real",
+      "rows": 191,
+      "first_date": "2026-02-19",
+      "last_date": "2026-02-19",
+      "price_basis": "asking",
+      "payment_unknown": 0.0,
+      "cv": {
+        "known_area": {
+          "baseline": {
+            "n": 191,
+            "measurable": true,
+            "median_ratio": 1.0206207261596583,
+            "cod": 59.95477961414508,
+            "prd": 1.4225095207247611,
+            "within_10pct": 0.20418848167539266,
+            "median_abs_error": 0.33282557089695497,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 191,
+            "measurable": true,
+            "median_ratio": 0.9664516610659095,
+            "cod": 57.32612359520573,
+            "prd": 1.4290960343745287,
+            "within_10pct": 0.14136125654450263,
+            "median_abs_error": 0.3312368706415325,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 191,
+            "measurable": true,
+            "median_ratio": 0.9974884033203125,
+            "cod": 59.01342556265606,
+            "prd": 1.4433463321417097,
+            "within_10pct": 0.1518324607329843,
+            "median_abs_error": 0.3504651641845703,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          }
+        },
+        "new_compound": {
+          "baseline": {
+            "n": 191,
+            "measurable": true,
+            "median_ratio": 0.9999999999999996,
+            "cod": 67.27283804714162,
+            "prd": 1.5185626535836878,
+            "within_10pct": 0.193717277486911,
+            "median_abs_error": 0.3583333333333336,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 191,
+            "measurable": true,
+            "median_ratio": 0.8216084309983717,
+            "cod": 70.72114525457579,
+            "prd": 1.560789401581905,
+            "within_10pct": 0.09947643979057591,
+            "median_abs_error": 0.4177230410983366,
+            "passes": {
+              "median_ratio": false,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 191,
+            "measurable": true,
+            "median_ratio": 0.8484781601849725,
+            "cod": 68.26295162505711,
+            "prd": 1.549542005861126,
+            "within_10pct": 0.1099476439790576,
+            "median_abs_error": 0.423055419921875,
+            "passes": {
+              "median_ratio": false,
+              "cod": false,
+              "prd": false
+            }
+          }
+        },
+        "time": {
+          "baseline": {
+            "n": 0,
+            "measurable": false
+          },
+          "lightgbm": {
+            "n": 0,
+            "measurable": false
+          },
+          "xgboost": {
+            "n": 0,
+            "measurable": false
+          }
+        }
+      },
+      "algorithm": "xgboost",
+      "beats_baseline": false,
+      "features": [
+        "log_area",
+        "lat",
+        "lon",
+        "act_storage",
+        "act_industrial",
+        "km_cairo",
+        "km_coast",
+        "density",
+        "km_metro",
+        "km_main_road",
+        "km_school",
+        "km_hospital",
+        "km_university",
+        "km_mall",
+        "km_park",
+        "km_industrial_area",
+        "zone_level",
+        "zone_30d",
+        "activity_level",
+        "district_level",
+        "compound_level"
+      ]
+    },
+    "hotel_sale": {
+      "basis": "synthetic",
+      "rows": 219,
+      "first_date": "2025-12-02",
+      "last_date": "2026-11-29",
+      "algorithm": "lightgbm",
+      "features": [
+        "log_area",
+        "rooms",
+        "building_age",
+        "lat",
+        "lon",
+        "view",
+        "days",
+        "km_cairo",
+        "km_coast",
+        "density",
+        "km_metro",
+        "km_main_road",
+        "km_school",
+        "km_hospital",
+        "km_university",
+        "km_mall",
+        "km_park",
+        "km_industrial_area",
+        "zone_level",
+        "zone_30d"
+      ]
+    },
+    "hotel_rent": {
+      "basis": "synthetic",
+      "rows": 88,
+      "first_date": "2025-12-10",
+      "last_date": "2026-11-07",
+      "algorithm": "lightgbm",
+      "features": [
+        "log_area",
+        "rooms",
+        "building_age",
+        "lat",
+        "lon",
+        "view",
+        "days",
+        "km_cairo",
+        "km_coast",
+        "density",
+        "km_metro",
+        "km_main_road",
+        "km_school",
+        "km_hospital",
+        "km_university",
+        "km_mall",
+        "km_park",
+        "km_industrial_area",
+        "zone_level",
+        "zone_30d"
+      ]
+    },
+    "land_sale": {
+      "basis": "real",
+      "rows": 188,
+      "first_date": "2025-10-02",
+      "last_date": "2026-12-14",
+      "price_basis": "gov_offer",
+      "payment_unknown": 0.0,
+      "cv": {
+        "known_area": {
+          "baseline": {
+            "n": 188,
+            "measurable": true,
+            "median_ratio": 1.0280673909429523,
+            "cod": 58.832218220767075,
+            "prd": 1.355078269439017,
+            "within_10pct": 0.11702127659574468,
+            "median_abs_error": 0.40113394755492593,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 188,
+            "measurable": true,
+            "median_ratio": 0.9704343291019588,
+            "cod": 33.05790264419494,
+            "prd": 1.1681683168188424,
+            "within_10pct": 0.28191489361702127,
+            "median_abs_error": 0.22297862833502186,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 188,
+            "measurable": true,
+            "median_ratio": 0.9685507952644374,
+            "cod": 32.325050602823666,
+            "prd": 1.176542255846009,
+            "within_10pct": 0.26595744680851063,
+            "median_abs_error": 0.2144475177816232,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          }
+        },
+        "new_notice": {
+          "baseline": {
+            "n": 188,
+            "measurable": true,
+            "median_ratio": 1.0357763725891915,
+            "cod": 64.8386140253673,
+            "prd": 1.3937641999553063,
+            "within_10pct": 0.14361702127659576,
+            "median_abs_error": 0.4129614871467272,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 188,
+            "measurable": true,
+            "median_ratio": 0.9262590838379124,
+            "cod": 40.83691675485311,
+            "prd": 1.1986355069198245,
+            "within_10pct": 0.18617021276595744,
+            "median_abs_error": 0.25582466600031806,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 188,
+            "measurable": true,
+            "median_ratio": 0.9307806491571406,
+            "cod": 39.17262078950781,
+            "prd": 1.1922079986742355,
+            "within_10pct": 0.16489361702127658,
+            "median_abs_error": 0.24697972649750466,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          }
+        },
+        "new_area": {
+          "baseline": {
+            "n": 188,
+            "measurable": true,
+            "median_ratio": 0.991956077221704,
+            "cod": 90.16670071633095,
+            "prd": 1.8072405707847319,
+            "within_10pct": 0.07446808510638298,
+            "median_abs_error": 0.4679073303605792,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 188,
+            "measurable": true,
+            "median_ratio": 1.0206262052772126,
+            "cod": 54.38858181078772,
+            "prd": 1.378627556755207,
+            "within_10pct": 0.17553191489361702,
+            "median_abs_error": 0.3876140871140752,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 188,
+            "measurable": true,
+            "median_ratio": 1.0382355418361504,
+            "cod": 54.27805191951684,
+            "prd": 1.3830955822552389,
+            "within_10pct": 0.17553191489361702,
+            "median_abs_error": 0.4080777073067763,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          }
+        },
+        "time": {
+          "baseline": {
+            "n": 62,
+            "measurable": true,
+            "median_ratio": 1.2168398214597316,
+            "cod": 69.53808872622153,
+            "prd": 1.5368387217086943,
+            "within_10pct": 0.14516129032258066,
+            "median_abs_error": 0.44700582262847,
+            "passes": {
+              "median_ratio": false,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 62,
+            "measurable": true,
+            "median_ratio": 1.0983324225409423,
+            "cod": 39.572039111222054,
+            "prd": 1.3265706310454257,
+            "within_10pct": 0.20967741935483872,
+            "median_abs_error": 0.2694960859816598,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 62,
+            "measurable": true,
+            "median_ratio": 1.101489370194121,
+            "cod": 36.84822062561808,
+            "prd": 1.323143671115332,
+            "within_10pct": 0.16129032258064516,
+            "median_abs_error": 0.25250492686199966,
+            "passes": {
+              "median_ratio": false,
+              "cod": false,
+              "prd": false
+            }
+          }
+        }
+      },
+      "algorithm": "xgboost",
+      "beats_baseline": true,
+      "features": [
+        "log_area",
+        "lat",
+        "lon",
+        "price_basis",
+        "days",
+        "act_commercial",
+        "act_admin",
+        "act_housing",
+        "act_medical",
+        "act_education",
+        "act_nursery",
+        "act_storage",
+        "act_fuel",
+        "act_showroom",
+        "act_leisure",
+        "act_staff_housing",
+        "act_hotel",
+        "km_cairo",
+        "km_coast",
+        "density",
+        "zone_level",
+        "zone_30d",
+        "activity_level"
+      ]
+    },
+    "land_rent": {
+      "basis": "synthetic",
+      "rows": 220,
+      "first_date": "2025-12-05",
+      "last_date": "2026-12-01",
+      "algorithm": "lightgbm",
+      "features": [
+        "log_area",
+        "lat",
+        "lon",
+        "days",
+        "act_commercial",
+        "act_housing",
+        "act_industrial",
+        "km_cairo",
+        "km_coast",
+        "density",
+        "km_metro",
+        "km_main_road",
+        "km_school",
+        "km_hospital",
+        "km_university",
+        "km_mall",
+        "km_park",
+        "km_industrial_area",
+        "zone_level",
+        "zone_30d",
+        "activity_level"
+      ]
+    },
+    "residential_sale": {
+      "basis": "real",
+      "rows": 26261,
+      "first_date": "2022-07-02",
+      "last_date": "2026-12-25",
+      "price_basis": "asking",
+      "payment_unknown": 0.01089067438406763,
+      "cv": {
+        "known_area": {
+          "baseline": {
+            "n": 26261,
+            "measurable": true,
+            "median_ratio": 1.00500212436216,
+            "cod": 39.26920330542513,
+            "prd": 1.2625328116314942,
+            "within_10pct": 0.25455999390731504,
+            "median_abs_error": 0.21999354966373263,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 26261,
+            "measurable": true,
+            "median_ratio": 0.9943917392069661,
+            "cod": 30.861789689076232,
+            "prd": 1.1720198710238414,
+            "within_10pct": 0.2770267697345874,
+            "median_abs_error": 0.1926440464289998,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 26261,
+            "measurable": true,
+            "median_ratio": 0.9945817372881356,
+            "cod": 30.99139964085683,
+            "prd": 1.1732947048347644,
+            "within_10pct": 0.2787403373824302,
+            "median_abs_error": 0.19434747738486846,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          }
+        },
+        "new_compound": {
+          "baseline": {
+            "n": 26261,
+            "measurable": true,
+            "median_ratio": 0.99402697495183,
+            "cod": 51.86297745888817,
+            "prd": 1.4076911783810224,
+            "within_10pct": 0.16031377327596055,
+            "median_abs_error": 0.3414043583535108,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 26261,
+            "measurable": true,
+            "median_ratio": 0.9462809574243042,
+            "cod": 39.43679792445638,
+            "prd": 1.2584390319832603,
+            "within_10pct": 0.20261985453714634,
+            "median_abs_error": 0.2702244817366213,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 26261,
+            "measurable": true,
+            "median_ratio": 0.9517708445581896,
+            "cod": 39.80980253903549,
+            "prd": 1.261311240844252,
+            "within_10pct": 0.20071589048398766,
+            "median_abs_error": 0.2706084134615385,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          }
+        },
+        "time": {
+          "baseline": {
+            "n": 7881,
+            "measurable": true,
+            "median_ratio": 0.9137282229965162,
+            "cod": 34.47653851316141,
+            "prd": 1.2017601597267349,
+            "within_10pct": 0.22852429894683415,
+            "median_abs_error": 0.237603305785124,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 7881,
+            "measurable": true,
+            "median_ratio": 0.862924635055681,
+            "cod": 29.84463376870446,
+            "prd": 1.1603930257911073,
+            "within_10pct": 0.21862707778200735,
+            "median_abs_error": 0.23401924463319435,
+            "passes": {
+              "median_ratio": false,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 7881,
+            "measurable": true,
+            "median_ratio": 0.8419774734375,
+            "cod": 30.1304173686079,
+            "prd": 1.1638200140010708,
+            "within_10pct": 0.2178657530770207,
+            "median_abs_error": 0.24154667093749982,
+            "passes": {
+              "median_ratio": false,
+              "cod": false,
+              "prd": false
+            }
+          }
+        }
+      },
+      "algorithm": "lightgbm",
+      "beats_baseline": true,
+      "features": [
+        "log_area",
+        "rooms",
+        "bathrooms",
+        "lat",
+        "lon",
+        "finishing",
+        "furnished",
+        "price_basis",
+        "days",
+        "act_housing",
+        "act_hotel",
+        "km_cairo",
+        "km_coast",
+        "density",
+        "km_metro",
+        "km_main_road",
+        "km_school",
+        "km_hospital",
+        "km_university",
+        "km_mall",
+        "km_park",
+        "km_industrial_area",
+        "zone_level",
+        "zone_30d",
+        "activity_level",
+        "district_level",
+        "compound_level"
+      ]
+    },
+    "residential_rent": {
+      "basis": "real",
+      "rows": 11360,
+      "first_date": "2023-11-07",
+      "last_date": "2026-12-25",
+      "price_basis": "asking",
+      "payment_unknown": 0.0,
+      "cv": {
+        "known_area": {
+          "baseline": {
+            "n": 11360,
+            "measurable": true,
+            "median_ratio": 1.0045214109688574,
+            "cod": 34.386396276526796,
+            "prd": 1.1785280738813972,
+            "within_10pct": 0.21848591549295773,
+            "median_abs_error": 0.245171153702737,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 11360,
+            "measurable": true,
+            "median_ratio": 1.0074180851127077,
+            "cod": 23.242335348061623,
+            "prd": 1.1181793145832375,
+            "within_10pct": 0.31690140845070425,
+            "median_abs_error": 0.16809698290083258,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 11360,
+            "measurable": true,
+            "median_ratio": 1.0087861762893424,
+            "cod": 23.370571058768515,
+            "prd": 1.1169778744411192,
+            "within_10pct": 0.31487676056338026,
+            "median_abs_error": 0.17007750126353477,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          }
+        },
+        "new_compound": {
+          "baseline": {
+            "n": 11360,
+            "measurable": true,
+            "median_ratio": 0.9933736915490585,
+            "cod": 46.33794827763937,
+            "prd": 1.2931045557606373,
+            "within_10pct": 0.16698943661971832,
+            "median_abs_error": 0.3193905361264734,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 11360,
+            "measurable": true,
+            "median_ratio": 0.9184939534553366,
+            "cod": 32.966343132631735,
+            "prd": 1.177501842316972,
+            "within_10pct": 0.2022007042253521,
+            "median_abs_error": 0.2522265445146403,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 11360,
+            "measurable": true,
+            "median_ratio": 0.9191433209345892,
+            "cod": 32.98498966005338,
+            "prd": 1.1741095036668223,
+            "within_10pct": 0.2067781690140845,
+            "median_abs_error": 0.2513311982996323,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          }
+        },
+        "time": {
+          "baseline": {
+            "n": 3520,
+            "measurable": true,
+            "median_ratio": 0.9361920868303151,
+            "cod": 39.12494880041661,
+            "prd": 1.1489519553532281,
+            "within_10pct": 0.21079545454545454,
+            "median_abs_error": 0.2581458380402838,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 3520,
+            "measurable": true,
+            "median_ratio": 0.9037962703677113,
+            "cod": 28.16144913990046,
+            "prd": 1.1181922854278261,
+            "within_10pct": 0.26136363636363635,
+            "median_abs_error": 0.2044391931705336,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 3520,
+            "measurable": true,
+            "median_ratio": 0.9071412304473342,
+            "cod": 27.714800865988327,
+            "prd": 1.1172063664235243,
+            "within_10pct": 0.26477272727272727,
+            "median_abs_error": 0.20107163875917844,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          }
+        }
+      },
+      "algorithm": "xgboost",
+      "beats_baseline": true,
+      "features": [
+        "log_area",
+        "rooms",
+        "bathrooms",
+        "lat",
+        "lon",
+        "finishing",
+        "furnished",
+        "days",
+        "act_housing",
+        "km_cairo",
+        "km_coast",
+        "density",
+        "km_metro",
+        "km_main_road",
+        "km_school",
+        "km_hospital",
+        "km_university",
+        "km_mall",
+        "km_park",
+        "km_industrial_area",
+        "zone_level",
+        "zone_30d",
+        "activity_level",
+        "district_level",
+        "compound_level"
+      ]
+    },
+    "office_rent": {
+      "basis": "real",
+      "rows": 5500,
+      "first_date": "2026-02-15",
+      "last_date": "2026-02-19",
+      "price_basis": "asking",
+      "payment_unknown": 0.0,
+      "cv": {
+        "known_area": {
+          "baseline": {
+            "n": 5500,
+            "measurable": true,
+            "median_ratio": 1.0,
+            "cod": 40.026593784222676,
+            "prd": 1.2047715473282903,
+            "within_10pct": 0.3010909090909091,
+            "median_abs_error": 0.19999999999999996,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 5500,
+            "measurable": true,
+            "median_ratio": 0.9947847588158922,
+            "cod": 33.10228473758985,
+            "prd": 1.1767268022512987,
+            "within_10pct": 0.28745454545454546,
+            "median_abs_error": 0.1906764356338535,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 5500,
+            "measurable": true,
+            "median_ratio": 0.9918683283879206,
+            "cod": 33.13062208004963,
+            "prd": 1.1799754407284446,
+            "within_10pct": 0.2818181818181818,
+            "median_abs_error": 0.19262029266357422,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          }
+        },
+        "new_compound": {
+          "baseline": {
+            "n": 5500,
+            "measurable": true,
+            "median_ratio": 1.0,
+            "cod": 52.59858940203582,
+            "prd": 1.3222528018807325,
+            "within_10pct": 0.19454545454545455,
+            "median_abs_error": 0.26586454456718356,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "lightgbm": {
+            "n": 5500,
+            "measurable": true,
+            "median_ratio": 0.9308225421618341,
+            "cod": 42.56333398489826,
+            "prd": 1.2738858412130478,
+            "within_10pct": 0.20363636363636364,
+            "median_abs_error": 0.2680031528302732,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          },
+          "xgboost": {
+            "n": 5500,
+            "measurable": true,
+            "median_ratio": 0.9445955192268669,
+            "cod": 42.376449309338064,
+            "prd": 1.2775903660921788,
+            "within_10pct": 0.20145454545454544,
+            "median_abs_error": 0.26026702015447684,
+            "passes": {
+              "median_ratio": true,
+              "cod": false,
+              "prd": false
+            }
+          }
+        },
+        "time": {
+          "baseline": {
+            "n": 0,
+            "measurable": false
+          },
+          "lightgbm": {
+            "n": 0,
+            "measurable": false
+          },
+          "xgboost": {
+            "n": 0,
+            "measurable": false
+          }
+        }
+      },
+      "algorithm": "xgboost",
+      "beats_baseline": true,
+      "features": [
+        "log_area",
+        "lat",
+        "lon",
+        "price_basis",
+        "days",
+        "act_admin",
+        "act_medical",
+        "km_cairo",
+        "km_coast",
+        "density",
+        "km_metro",
+        "km_main_road",
+        "km_school",
+        "km_hospital",
+        "km_university",
+        "km_mall",
+        "km_park",
+        "km_industrial_area",
+        "zone_level",
+        "zone_30d",
+        "activity_level",
+        "district_level",
+        "compound_level"
+      ]
+    }
+  }
+}

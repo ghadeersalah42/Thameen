@@ -1,0 +1,13 @@
+h3
+joblib
+lightgbm
+numpy
+pandas
+psycopg2-binary
+pyarrow
+pytest
+requests
+scikit-learn
+shap
+SQLAlchemy
+xgboost

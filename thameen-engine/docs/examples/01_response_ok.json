@@ -1,0 +1,746 @@
+{
+  "status": "ok",
+  "property": {
+    "use_type": "residential",
+    "governorate": "القاهرة",
+    "city": "القاهرة الجديدة",
+    "district": null,
+    "street": "شارع التسعين",
+    "compound": "Mivida",
+    "lat": null,
+    "lon": null,
+    "view": "garden",
+    "area_m2": 150,
+    "outdoor_area_m2": null,
+    "subtype": "شقة",
+    "rooms": 3,
+    "bathrooms": 2,
+    "floor": 2,
+    "total_floors": null,
+    "elevator": null,
+    "year_built": 2020,
+    "building_age": 6.0,
+    "structural_condition": "good",
+    "finishing": "full",
+    "furnished": "no",
+    "utilities": null,
+    "features": null,
+    "annual_rent": null
+  },
+  "location": {
+    "governorate": "القاهرة",
+    "city": "القاهرة الجديدة",
+    "lat": 30.00575065612793,
+    "lon": 31.533998489379883,
+    "precision": "exact",
+    "nearest_km": {
+      "metro": 1.63,
+      "main_road": 0.43,
+      "school": 0.59,
+      "hospital": 2.68,
+      "university": 3.41,
+      "mall": 1.63,
+      "park": 0.22,
+      "industrial_area": 5.76
+    }
+  },
+  "market_value": {
+    "status": "ok",
+    "kind": "market_value",
+    "currency": "EGP",
+    "period": null,
+    "value_low": 12843040,
+    "value_mid": 20259520,
+    "value_high": 27227687,
+    "price_per_m2": 135063,
+    "monthly": null,
+    "confidence": {
+      "level": "low",
+      "label": {
+        "ar": "منخفض",
+        "en": "Low"
+      },
+      "reasons": [
+        {
+          "ar": "عرض النطاق 71% من القيمة المتوقعة",
+          "en": "Range width is 71% of the expected value"
+        },
+        {
+          "ar": "5 حالات مثل من نفس الخلية الجغرافية",
+          "en": "5 comparables from the same map cell"
+        },
+        {
+          "ar": "وسيط عمر حالات المثل 298 يوم",
+          "en": "Median age of the comparables is 298 days"
+        },
+        {
+          "ar": "مبني على أسعار معلنة في إعلانات، وسعر البيع الفعلي ممكن يبقى أقل",
+          "en": "Based on advertised asking prices; actual sale prices can be lower"
+        }
+      ]
+    },
+    "method": "hedonic_model",
+    "data_basis": "real",
+    "data_as_of": "2026-12-25",
+    "top_factors": [
+      {
+        "name": {
+          "ar": "مستوى أسعار الكمبوند",
+          "en": "Price level of the compound"
+        },
+        "effect_pct": 95.6,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "نوع الوحدة",
+          "en": "Type of unit"
+        },
+        "effect_pct": -14.4,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "تاريخ العرض",
+          "en": "Date of the offer"
+        },
+        "effect_pct": 11.3,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "التشطيب",
+          "en": "Finishing"
+        },
+        "effect_pct": 5.3,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "عدد الحمامات",
+          "en": "Bathrooms"
+        },
+        "effect_pct": -3.3,
+        "range_pct": null
+      }
+    ],
+    "comparables": [
+      {
+        "id": "a645c14cf4227930952a8e3c37bc085fc13239cf",
+        "city": "القاهرة الجديدة",
+        "district": "The 5th Settlement",
+        "compound": "The Boulevard",
+        "subtype": "شقة",
+        "area_m2": 148.0,
+        "price_per_m2": 131757,
+        "price_basis": "asking",
+        "date": "2026-12-24",
+        "adjustment_pct": 38.1,
+        "adjusted_price_per_m2": 181897,
+        "similarity": 0.962,
+        "distance_km": 0.0,
+        "source_url": "https://www.kaggle.com/datasets/zaherelsiddik/egypt-real-estate-prices-compounds-2026#pf-136570946"
+      },
+      {
+        "id": "dfe9b51829b11b880bf54db7e1a062f63131f786",
+        "city": "القاهرة الجديدة",
+        "district": "The 5th Settlement",
+        "compound": "Mivida",
+        "subtype": "شقة",
+        "area_m2": 150.0,
+        "price_per_m2": 103333,
+        "price_basis": "asking",
+        "date": "2026-03-02",
+        "adjustment_pct": 18.8,
+        "adjusted_price_per_m2": 122801,
+        "similarity": 0.949,
+        "distance_km": 0.0,
+        "source_url": "https://www.kaggle.com/datasets/waddahali/real-estate-listings#55753931"
+      },
+      {
+        "id": "5fe347f4b50fec9a17385101808127001eac1767",
+        "city": "القاهرة الجديدة",
+        "district": "The 5th Settlement",
+        "compound": "Mivida",
+        "subtype": "شقة",
+        "area_m2": 149.0,
+        "price_per_m2": 100664,
+        "price_basis": "asking",
+        "date": "2026-03-04",
+        "adjustment_pct": 23.2,
+        "adjusted_price_per_m2": 124034,
+        "similarity": 0.947,
+        "distance_km": 0.0,
+        "source_url": "https://www.kaggle.com/datasets/waddahali/real-estate-listings#56247121"
+      },
+      {
+        "id": "142269c8a8036c7b9b65f1f2eef07c652f6e06c3",
+        "city": "القاهرة الجديدة",
+        "district": "The 5th Settlement",
+        "compound": "The Boulevard",
+        "subtype": "شقة",
+        "area_m2": 192.0,
+        "price_per_m2": 112500,
+        "price_basis": "asking",
+        "date": "2026-12-24",
+        "adjustment_pct": 44.9,
+        "adjusted_price_per_m2": 163053,
+        "similarity": 0.941,
+        "distance_km": 0.0,
+        "source_url": "https://www.kaggle.com/datasets/zaherelsiddik/egypt-real-estate-prices-compounds-2026#pf-136570965"
+      },
+      {
+        "id": "100abda543e76da5d8030da778e236af0dceb54a",
+        "city": "القاهرة الجديدة",
+        "district": "The 5th Settlement",
+        "compound": "Mivida",
+        "subtype": "شقة",
+        "area_m2": 145.0,
+        "price_per_m2": 99655,
+        "price_basis": "asking",
+        "date": "2026-03-04",
+        "adjustment_pct": 19.3,
+        "adjusted_price_per_m2": 118843,
+        "similarity": 0.94,
+        "distance_km": 0.0,
+        "source_url": "https://www.kaggle.com/datasets/waddahali/real-estate-listings#56247118"
+      }
+    ],
+    "comparables_level": "h3",
+    "comparables_summary": {
+      "count": 5,
+      "mean": 109582,
+      "median": 103333,
+      "min": 99655,
+      "max": 131757,
+      "p10": 100059,
+      "p90": 124054
+    },
+    "area_prices": {
+      "scope": "compound",
+      "name": "Mivida",
+      "count": 202,
+      "mean": 140232,
+      "median": 127446,
+      "min": 68000,
+      "max": 430000,
+      "p10": 99690,
+      "p90": 192076,
+      "from": "2025-12-25",
+      "to": "2026-12-24"
+    },
+    "assumptions": {},
+    "reasons": [],
+    "published_prices": [
+      {
+        "city": "القاهرة الجديدة",
+        "price_per_m2_min": 46175,
+        "price_per_m2_max": 46175,
+        "price_basis": "gov_offer",
+        "date": "2026-11-13",
+        "source": "Masrawy (news)",
+        "source_url": "https://www.masrawy.com/news/realestate-news/details/2026/11/13/3078197",
+        "note": "Beitak fi Misr phase 3, Egyptians abroad, USD price with EGP equivalent: مدينتي B"
+      },
+      {
+        "city": "القاهرة الجديدة",
+        "price_per_m2_min": 48530,
+        "price_per_m2_max": 48530,
+        "price_basis": "gov_offer",
+        "date": "2026-11-13",
+        "source": "Masrawy (news)",
+        "source_url": "https://www.masrawy.com/news/realestate-news/details/2026/11/13/3078197",
+        "note": "Beitak fi Misr phase 3, Egyptians abroad, USD price with EGP equivalent: مدينتي B15"
+      },
+      {
+        "city": "القاهرة الجديدة",
+        "price_per_m2_min": 27400,
+        "price_per_m2_max": 27400,
+        "price_basis": "gov_offer",
+        "date": "2026-11-13",
+        "source": "Masrawy (news)",
+        "source_url": "https://www.masrawy.com/news/realestate-news/details/2026/11/13/3078197",
+        "note": "Beitak fi Misr phase 3, Egyptians abroad, USD price with EGP equivalent: جنة"
+      },
+      {
+        "city": "القاهرة الجديدة",
+        "price_per_m2_min": 25000,
+        "price_per_m2_max": 25000,
+        "price_basis": "gov_offer",
+        "date": "2026-06-29",
+        "source": "Akhbar El Yom (news)",
+        "source_url": "https://m.akhbarelyom.com/news/newdetails/4843199/1/x",
+        "note": "housing cooperatives authority, 229 flats, all sizes 68-155 m2"
+      },
+      {
+        "city": "القاهرة الجديدة",
+        "price_per_m2_min": 85150,
+        "price_per_m2_max": 85150,
+        "price_basis": "market_avg",
+        "date": "2026-01-01",
+        "source": "Knight Frank (published report)",
+        "source_url": "https://www.knightfrank.com/content-assets/f9012b7bd3784465a422696389146099/africa-report-2026-27.pdf",
+        "note": "Knight Frank Africa Report 2026/27: average apartment price; exact quarter not stated, so the date is approximate"
+      }
+    ],
+    "data_sources": [
+      {
+        "name": "Kaggle: Property Finder Egypt adverts",
+        "url": "https://www.kaggle.com/datasets/waddahali/real-estate-listings",
+        "price_basis": "asking",
+        "records": 10783,
+        "latest_date": "2026-03-04"
+      },
+      {
+        "name": "Kaggle: Property Finder Egypt adverts",
+        "url": "https://www.kaggle.com/datasets/hassankhaled21/egyptian-real-estate-listings",
+        "price_basis": "asking",
+        "records": 9389,
+        "latest_date": "2025-08-31"
+      },
+      {
+        "name": "Kaggle: Property Finder Egypt adverts",
+        "url": "https://www.kaggle.com/datasets/zaherelsiddik/egypt-real-estate-prices-compounds-2026",
+        "price_basis": "asking",
+        "records": 6086,
+        "latest_date": "2026-12-25"
+      },
+      {
+        "name": "Masrawy (news)",
+        "url": "https://www.masrawy.com/news/realestate-news/details/2026/6/27/3009071",
+        "price_basis": "gov_offer",
+        "records": 3,
+        "latest_date": "2026-06-27"
+      }
+    ],
+    "inputs_not_used": [
+      "street",
+      "view",
+      "floor",
+      "year_built",
+      "structural_condition"
+    ],
+    "price_trend": {
+      "scope": "city",
+      "city": "القاهرة الجديدة",
+      "from": "2023-12",
+      "to": "2026",
+      "change_pct": 62.0,
+      "typical_range_pct": [
+        43.5,
+        79.5
+      ],
+      "groups": 64,
+      "source_url": "https://www.kaggle.com/datasets/ahmed121ashraf131/property-finder-egypt-data",
+      "note": {
+        "ar": "تغير أسعار الإعلانات لنفس الكمبوند ونفس نوع الوحدة، دون خصم التضخم. مؤشر للسوق فقط، ولم يدخل في حساب القيمة. إعلانات البيع في 2023 لم تذكر نظام السداد.",
+        "en": "Change in advertised prices for the same compound and unit type, not adjusted for inflation. A market indicator only, not used in the value. Sale adverts of 2023 did not state payment terms."
+      }
+    },
+    "approaches": [
+      {
+        "approach": "market",
+        "role": "basis",
+        "value_low": 12843040,
+        "value_mid": 20259520,
+        "value_high": 27227687,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": null
+      },
+      {
+        "approach": "income",
+        "role": "check",
+        "value_low": 6679697,
+        "value_mid": 15510166,
+        "value_high": 30092310,
+        "difference_pct": -23.4,
+        "within_range": true,
+        "income": {
+          "gross_income": 633852,
+          "vacancy_allowance": 31693,
+          "operating_expenses": 90324,
+          "net_operating_income": 511835,
+          "cap_rate": 0.033
+        },
+        "note": {
+          "ar": "محسوبة من القيمة الإيجارية بعد الشواغر والمصروفات",
+          "en": "From the rental value, less vacancy and expenses"
+        }
+      },
+      {
+        "approach": "cost",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "لا توجد في النظام بيانات تكلفة بناء أو إهلاك",
+          "en": "The system holds no construction cost or depreciation data"
+        }
+      }
+    ]
+  },
+  "rental_value": {
+    "status": "ok",
+    "kind": "rental_value",
+    "currency": "EGP",
+    "period": "year",
+    "value_low": 402960,
+    "value_mid": 633852,
+    "value_high": 882432,
+    "price_per_m2": 4226,
+    "monthly": {
+      "value_low": 33580,
+      "value_mid": 52821,
+      "value_high": 73536
+    },
+    "confidence": {
+      "level": "low",
+      "label": {
+        "ar": "منخفض",
+        "en": "Low"
+      },
+      "reasons": [
+        {
+          "ar": "عرض النطاق 76% من القيمة المتوقعة",
+          "en": "Range width is 76% of the expected value"
+        },
+        {
+          "ar": "5 حالات مثل من نفس الخلية الجغرافية",
+          "en": "5 comparables from the same map cell"
+        },
+        {
+          "ar": "وسيط عمر حالات المثل 306 يوم",
+          "en": "Median age of the comparables is 306 days"
+        },
+        {
+          "ar": "مبني على أسعار معلنة في إعلانات، والإيجار الفعلي ممكن يبقى أقل",
+          "en": "Based on advertised asking prices; actual rents can be lower"
+        }
+      ]
+    },
+    "method": "hedonic_model",
+    "data_basis": "real",
+    "data_as_of": "2026-12-25",
+    "top_factors": [
+      {
+        "name": {
+          "ar": "مستوى أسعار الكمبوند",
+          "en": "Price level of the compound"
+        },
+        "effect_pct": 35.3,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "الفرش",
+          "en": "Furnishing"
+        },
+        "effect_pct": -25.5,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "نوع الوحدة",
+          "en": "Type of unit"
+        },
+        "effect_pct": -7.1,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "المساحة",
+          "en": "Area"
+        },
+        "effect_pct": 5.7,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "تاريخ العرض",
+          "en": "Date of the offer"
+        },
+        "effect_pct": 4.1,
+        "range_pct": null
+      }
+    ],
+    "comparables": [
+      {
+        "id": "ef86d7eac07a9f214c4e0feadcddbe67b857672c",
+        "city": "القاهرة الجديدة",
+        "district": "The 5th Settlement",
+        "compound": "The Boulevard",
+        "subtype": "شقة",
+        "area_m2": 170.0,
+        "price_per_m2": 9528,
+        "price_basis": "asking",
+        "date": "2026-12-24",
+        "adjustment_pct": -33.8,
+        "adjusted_price_per_m2": 6312,
+        "similarity": 0.968,
+        "distance_km": 0.0,
+        "source_url": "https://www.kaggle.com/datasets/zaherelsiddik/egypt-real-estate-prices-compounds-2026#pf-136570973"
+      },
+      {
+        "id": "8aa5382bdbd9604d3ed2947c5efad44ff0a87ab8",
+        "city": "القاهرة الجديدة",
+        "district": "The 5th Settlement",
+        "compound": "Mivida",
+        "subtype": "شقة",
+        "area_m2": 150.0,
+        "price_per_m2": 11196,
+        "price_basis": "asking",
+        "date": "2026-02-15",
+        "adjustment_pct": -44.5,
+        "adjusted_price_per_m2": 6204,
+        "similarity": 0.947,
+        "distance_km": 0.0,
+        "source_url": "https://www.kaggle.com/datasets/waddahali/real-estate-listings#8717173"
+      },
+      {
+        "id": "38b090f004c7f3f58b563d369288acce58e843a2",
+        "city": "القاهرة الجديدة",
+        "district": "The 5th Settlement",
+        "compound": "The Boulevard",
+        "subtype": "شقة",
+        "area_m2": 190.0,
+        "price_per_m2": 4104,
+        "price_basis": "asking",
+        "date": "2026-12-24",
+        "adjustment_pct": -26.4,
+        "adjusted_price_per_m2": 3024,
+        "similarity": 0.943,
+        "distance_km": 0.0,
+        "source_url": "https://www.kaggle.com/datasets/zaherelsiddik/egypt-real-estate-prices-compounds-2026#pf-136571095"
+      },
+      {
+        "id": "b9b3c416d340d1e1180dd874096f65b1a0ab71ff",
+        "city": "القاهرة الجديدة",
+        "district": "The 5th Settlement",
+        "compound": "Mivida",
+        "subtype": "شقة",
+        "area_m2": 140.0,
+        "price_per_m2": 10716,
+        "price_basis": "asking",
+        "date": "2026-02-14",
+        "adjustment_pct": -45.4,
+        "adjusted_price_per_m2": 5856,
+        "similarity": 0.928,
+        "distance_km": 0.0,
+        "source_url": "https://www.kaggle.com/datasets/waddahali/real-estate-listings#8711858"
+      },
+      {
+        "id": "fbf5247d4a6a5641a18eae2f54cad5fbcb7ead77",
+        "city": "القاهرة الجديدة",
+        "district": "The 5th Settlement",
+        "compound": "Mivida",
+        "subtype": "شقة",
+        "area_m2": 168.0,
+        "price_per_m2": 3720,
+        "price_basis": "asking",
+        "date": "2026-02-24",
+        "adjustment_pct": -2.1,
+        "adjusted_price_per_m2": 3648,
+        "similarity": 0.918,
+        "distance_km": 0.0,
+        "source_url": "https://www.kaggle.com/datasets/waddahali/real-estate-listings#54239340"
+      }
+    ],
+    "comparables_level": "h3",
+    "comparables_summary": {
+      "count": 5,
+      "mean": 7853,
+      "median": 9528,
+      "min": 3720,
+      "max": 11196,
+      "p10": 3874,
+      "p90": 11004
+    },
+    "area_prices": {
+      "scope": "compound",
+      "name": "Mivida",
+      "count": 491,
+      "mean": 6055,
+      "median": 5880,
+      "min": 1105,
+      "max": 14842,
+      "p10": 3600,
+      "p90": 8802,
+      "from": "2026-01-18",
+      "to": "2026-12-24"
+    },
+    "assumptions": {},
+    "reasons": [],
+    "published_prices": [],
+    "data_sources": [
+      {
+        "name": "Kaggle: Property Finder Egypt adverts",
+        "url": "https://www.kaggle.com/datasets/waddahali/real-estate-listings",
+        "price_basis": "asking",
+        "records": 8495,
+        "latest_date": "2026-03-04"
+      },
+      {
+        "name": "Kaggle: Property Finder Egypt adverts",
+        "url": "https://www.kaggle.com/datasets/zaherelsiddik/egypt-real-estate-prices-compounds-2026",
+        "price_basis": "asking",
+        "records": 2865,
+        "latest_date": "2026-12-25"
+      }
+    ],
+    "inputs_not_used": [
+      "street",
+      "view",
+      "floor",
+      "year_built",
+      "structural_condition"
+    ],
+    "price_trend": {
+      "scope": "city",
+      "city": "القاهرة الجديدة",
+      "from": "2023-12",
+      "to": "2026",
+      "change_pct": 65.1,
+      "typical_range_pct": [
+        35.9,
+        89.6
+      ],
+      "groups": 119,
+      "source_url": "https://www.kaggle.com/datasets/ahmed121ashraf131/property-finder-egypt-data",
+      "note": {
+        "ar": "تغير أسعار الإعلانات لنفس الكمبوند ونفس نوع الوحدة، دون خصم التضخم. مؤشر للسوق فقط، ولم يدخل في حساب القيمة. إعلانات البيع في 2023 لم تذكر نظام السداد.",
+        "en": "Change in advertised prices for the same compound and unit type, not adjusted for inflation. A market indicator only, not used in the value. Sale adverts of 2023 did not state payment terms."
+      }
+    },
+    "approaches": [
+      {
+        "approach": "market",
+        "role": "basis",
+        "value_low": 402960,
+        "value_mid": 633852,
+        "value_high": 882432,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": null
+      },
+      {
+        "approach": "income",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "القيمة الإيجارية مقدرة من إيجارات السوق مباشرة",
+          "en": "Rental value is read from market rents directly"
+        }
+      },
+      {
+        "approach": "cost",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "لا توجد في النظام بيانات تكلفة بناء أو إهلاك",
+          "en": "The system holds no construction cost or depreciation data"
+        }
+      }
+    ]
+  },
+  "market_indicators": [
+    {
+      "name": {
+        "ar": "المعروض القائم",
+        "en": "Existing stock"
+      },
+      "value": 362600.0,
+      "unit": "units",
+      "period": "2026 Q3",
+      "area": {
+        "ar": "القاهرة الكبرى",
+        "en": "Greater Cairo"
+      },
+      "source": "JLL (press release on Zawya)",
+      "source_url": "https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208"
+    },
+    {
+      "name": {
+        "ar": "وحدات جديدة اتسلمت في الربع",
+        "en": "Homes completed in the quarter"
+      },
+      "value": 5600.0,
+      "unit": "units",
+      "period": "2026 Q3",
+      "area": {
+        "ar": "القاهرة الكبرى",
+        "en": "Greater Cairo"
+      },
+      "source": "JLL (press release on Zawya)",
+      "source_url": "https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208"
+    },
+    {
+      "name": {
+        "ar": "وحدات متوقع تسليمها",
+        "en": "Homes scheduled for completion"
+      },
+      "value": 19600.0,
+      "unit": "units",
+      "period": "2026 Q4",
+      "area": {
+        "ar": "القاهرة الكبرى",
+        "en": "Greater Cairo"
+      },
+      "source": "JLL (press release on Zawya)",
+      "source_url": "https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208"
+    },
+    {
+      "name": {
+        "ar": "تغير أسعار البيع في سنة",
+        "en": "Sale prices, yearly change"
+      },
+      "value": 3.6,
+      "unit": "pct",
+      "period": "2026 Q3",
+      "area": {
+        "ar": "القاهرة الكبرى",
+        "en": "Greater Cairo"
+      },
+      "source": "JLL (press release on Zawya)",
+      "source_url": "https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208"
+    },
+    {
+      "name": {
+        "ar": "تغير الإيجارات في سنة",
+        "en": "Rents, yearly change"
+      },
+      "value": 15.5,
+      "unit": "pct",
+      "period": "2026 Q3",
+      "area": {
+        "ar": "القاهرة الجديدة",
+        "en": "New Cairo"
+      },
+      "source": "JLL (press release on Zawya)",
+      "source_url": "https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208"
+    }
+  ],
+  "model_version": "20261226-014550-ad286f8e",
+  "data_updated_at": "2026-12-26T01:39:01",
+  "valued_at": "2026-12-27",
+  "disclaimer": {
+    "ar": "تقدير استرشادي يساعد المقيّم، والقرار النهائي للجنة.",
+    "en": "Indicative estimate to assist the appraiser. The final decision rests with the committee."
+  }
+}

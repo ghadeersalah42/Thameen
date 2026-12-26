@@ -1,0 +1,410 @@
+{
+  "status": "ok",
+  "property": {
+    "use_type": "office",
+    "governorate": "الجيزة",
+    "city": "أكتوبر الجديدة",
+    "district": null,
+    "street": null,
+    "compound": null,
+    "lat": null,
+    "lon": null,
+    "view": null,
+    "area_m2": 200,
+    "outdoor_area_m2": null,
+    "subtype": null,
+    "rooms": null,
+    "bathrooms": null,
+    "floor": null,
+    "total_floors": null,
+    "elevator": null,
+    "year_built": null,
+    "building_age": null,
+    "structural_condition": null,
+    "finishing": null,
+    "furnished": null,
+    "utilities": null,
+    "features": null,
+    "annual_rent": null
+  },
+  "location": {
+    "governorate": "الجيزة",
+    "city": "أكتوبر الجديدة",
+    "lat": 29.891,
+    "lon": 30.914,
+    "precision": "city_centre",
+    "nearest_km": {}
+  },
+  "market_value": {
+    "status": "ok",
+    "kind": "market_value",
+    "currency": "EGP",
+    "period": null,
+    "value_low": 3220000,
+    "value_mid": 5110000,
+    "value_high": 7000000,
+    "price_per_m2": 25550,
+    "monthly": null,
+    "confidence": {
+      "level": "low",
+      "label": {
+        "ar": "منخفض",
+        "en": "Low"
+      },
+      "reasons": [
+        {
+          "ar": "مبني على 1 سعر أو متوسط منشور من نفس المدينة، مش على موديل",
+          "en": "Based on 1 published prices or averages from the same city, not on a model"
+        },
+        {
+          "ar": "ما اتعدلش حسب المساحة أو الدور أو التشطيب أو الإطلالة",
+          "en": "Not adjusted for size, floor, finishing or view"
+        },
+        {
+          "ar": "أقل هامش في النطاق 20%، وده افتراض من الفريق",
+          "en": "The range is at least 20% either side, a team assumption"
+        }
+      ]
+    },
+    "method": "published_prices",
+    "data_basis": "published_averages",
+    "data_as_of": "2026-09-30",
+    "top_factors": [
+      {
+        "name": {
+          "ar": "أسعار المتر المنشورة في المنطقة",
+          "en": "Published prices per m² in the area"
+        },
+        "effect_pct": null,
+        "range_pct": [
+          -37.0,
+          37.0
+        ]
+      }
+    ],
+    "comparables": [],
+    "comparables_level": "area",
+    "comparables_summary": null,
+    "area_prices": null,
+    "assumptions": {},
+    "reasons": [],
+    "published_prices": [
+      {
+        "city": "أكتوبر الجديدة",
+        "price_per_m2_min": 16100,
+        "price_per_m2_max": 35000,
+        "price_basis": "realized",
+        "date": "2026-09-30",
+        "source": "EgyIn (news)",
+        "source_url": "https://www.egyin.com/article/150697/",
+        "note": "auction: 4 office units; article date"
+      }
+    ],
+    "data_sources": [
+      {
+        "name": "EgyIn (news)",
+        "url": "https://www.egyin.com/article/150697/",
+        "price_basis": "realized",
+        "records": 1,
+        "latest_date": "2026-09-30"
+      }
+    ],
+    "inputs_not_used": [],
+    "price_trend": null,
+    "approaches": [
+      {
+        "approach": "market",
+        "role": "basis",
+        "value_low": 3220000,
+        "value_mid": 5110000,
+        "value_high": 7000000,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": null
+      },
+      {
+        "approach": "income",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "لا يوجد إيجار مستقل للحساب منه",
+          "en": "There is no independent rent to work from"
+        }
+      },
+      {
+        "approach": "cost",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "لا توجد في النظام بيانات تكلفة بناء أو إهلاك",
+          "en": "The system holds no construction cost or depreciation data"
+        }
+      }
+    ]
+  },
+  "rental_value": {
+    "status": "ok",
+    "kind": "rental_value",
+    "currency": "EGP",
+    "period": "year",
+    "value_low": 292905,
+    "value_mid": 632712,
+    "value_high": 1060606,
+    "price_per_m2": 3164,
+    "monthly": {
+      "value_low": 24409,
+      "value_mid": 52726,
+      "value_high": 88384
+    },
+    "confidence": {
+      "level": "low",
+      "label": {
+        "ar": "منخفض",
+        "en": "Low"
+      },
+      "reasons": [
+        {
+          "ar": "مفيش أسعار مباشرة، فالقيمة محسوبة من القيمة السوقية بمعدل العائد",
+          "en": "No direct prices, so this is derived from the market value through the yield"
+        }
+      ]
+    },
+    "method": "yield",
+    "data_basis": "published_assumptions",
+    "data_as_of": "2026-09-30",
+    "top_factors": [
+      {
+        "name": {
+          "ar": "القيمة السوقية",
+          "en": "Market value"
+        },
+        "effect_pct": null,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "معدل الرسملة",
+          "en": "Capitalisation rate"
+        },
+        "effect_pct": null,
+        "range_pct": [
+          -14.3,
+          14.3
+        ]
+      },
+      {
+        "name": {
+          "ar": "نسبة المصروفات",
+          "en": "Expense ratio"
+        },
+        "effect_pct": null,
+        "range_pct": [
+          -8.2,
+          4.0
+        ]
+      },
+      {
+        "name": {
+          "ar": "نسبة الشواغر",
+          "en": "Vacancy"
+        },
+        "effect_pct": null,
+        "range_pct": [
+          -6.6,
+          3.0
+        ]
+      }
+    ],
+    "comparables": [],
+    "comparables_level": null,
+    "comparables_summary": null,
+    "area_prices": null,
+    "assumptions": {
+      "cap_rate": {
+        "low": 0.075,
+        "mid": 0.0875,
+        "high": 0.1,
+        "unit": "ratio",
+        "status": "published",
+        "source_url": "https://www.knightfrank.com/content-assets/f9012b7bd3784465a422696389146099/africa-report-2026-27.pdf",
+        "note": "Knight Frank: 7.5% (2026, Grade A) and 10% (H2 2025 dashboard); mid is their average"
+      },
+      "vacancy": {
+        "low": 0.03,
+        "mid": 0.094,
+        "high": 0.12,
+        "unit": "ratio",
+        "status": "published_mid",
+        "source_url": "https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208",
+        "note": "JLL Cairo Q3 2026: 9.4%. Low end: Bonyan Grade A portfolio, 97% let at March 2026. High end is a team assumption"
+      },
+      "expense_ratio": {
+        "low": 0.15,
+        "mid": 0.22,
+        "high": 0.25,
+        "unit": "ratio",
+        "status": "published_mid",
+        "source_url": "https://ir.bonyanegypt.com/files/Bonyan%20Earnings%20Release%20-%20FY%202025%20-%20English%20-%2023022026.pdf",
+        "note": "Bonyan FY 2025: rental costs were 22% of rent revenue including service charges (21% to 23% by quarter). The range ends are team assumptions"
+      }
+    },
+    "reasons": [],
+    "published_prices": [],
+    "data_sources": [
+      {
+        "name": "EgyIn (news)",
+        "url": "https://www.egyin.com/article/150697/",
+        "price_basis": "realized",
+        "records": 1,
+        "latest_date": "2026-09-30"
+      },
+      {
+        "name": "Knight Frank (published report)",
+        "url": "https://www.knightfrank.com/content-assets/f9012b7bd3784465a422696389146099/africa-report-2026-27.pdf",
+        "price_basis": "assumption",
+        "records": 1,
+        "latest_date": null
+      },
+      {
+        "name": "JLL (press release on Zawya)",
+        "url": "https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208",
+        "price_basis": "assumption",
+        "records": 1,
+        "latest_date": null
+      },
+      {
+        "name": "Bonyan investor relations (earnings releases)",
+        "url": "https://ir.bonyanegypt.com/files/Bonyan%20Earnings%20Release%20-%20FY%202025%20-%20English%20-%2023022026.pdf",
+        "price_basis": "assumption",
+        "records": 1,
+        "latest_date": null
+      }
+    ],
+    "inputs_not_used": [],
+    "price_trend": null,
+    "approaches": [
+      {
+        "approach": "market",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "أسعار الإيجار لهذا النوع غير كافية",
+          "en": "Not enough rents of this type"
+        }
+      },
+      {
+        "approach": "income",
+        "role": "basis",
+        "value_low": 292905,
+        "value_mid": 632712,
+        "value_high": 1060606,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "مشتقة من القيمة السوقية بمعدل العائد",
+          "en": "Derived from the market value through the yield"
+        }
+      },
+      {
+        "approach": "cost",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "لا توجد في النظام بيانات تكلفة بناء أو إهلاك",
+          "en": "The system holds no construction cost or depreciation data"
+        }
+      }
+    ]
+  },
+  "market_indicators": [
+    {
+      "name": {
+        "ar": "المعروض القائم",
+        "en": "Existing stock"
+      },
+      "value": 3100000.0,
+      "unit": "m2",
+      "period": "2026 Q3",
+      "area": {
+        "ar": "القاهرة الكبرى",
+        "en": "Greater Cairo"
+      },
+      "source": "JLL (press release on Zawya)",
+      "source_url": "https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208"
+    },
+    {
+      "name": {
+        "ar": "مساحات متوقع تسليمها",
+        "en": "Space scheduled for completion"
+      },
+      "value": 110300.0,
+      "unit": "m2",
+      "period": "2026 Q4",
+      "area": {
+        "ar": "القاهرة الكبرى",
+        "en": "Greater Cairo"
+      },
+      "source": "JLL (press release on Zawya)",
+      "source_url": "https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208"
+    },
+    {
+      "name": {
+        "ar": "نسبة الشواغر",
+        "en": "Vacancy"
+      },
+      "value": 9.4,
+      "unit": "pct",
+      "period": "2026 Q3",
+      "area": {
+        "ar": "القاهرة الكبرى",
+        "en": "Greater Cairo"
+      },
+      "source": "JLL (press release on Zawya)",
+      "source_url": "https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208"
+    },
+    {
+      "name": {
+        "ar": "تغير إيجارات الفئة الأولى (Grade A) في سنة",
+        "en": "Grade A rents, yearly change"
+      },
+      "value": 5.5,
+      "unit": "pct",
+      "period": "2026 Q3",
+      "area": {
+        "ar": "القاهرة الكبرى",
+        "en": "Greater Cairo"
+      },
+      "source": "JLL (press release on Zawya)",
+      "source_url": "https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208"
+    }
+  ],
+  "model_version": "20261226-014550-ad286f8e",
+  "data_updated_at": "2026-12-26T01:39:01",
+  "valued_at": "2026-12-27",
+  "disclaimer": {
+    "ar": "تقدير استرشادي يساعد المقيّم، والقرار النهائي للجنة.",
+    "en": "Indicative estimate to assist the appraiser. The final decision rests with the committee."
+  }
+}

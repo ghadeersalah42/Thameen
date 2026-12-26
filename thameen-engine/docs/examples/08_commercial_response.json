@@ -1,0 +1,633 @@
+{
+  "status": "ok",
+  "property": {
+    "use_type": "commercial",
+    "governorate": "القاهرة",
+    "city": "القاهرة الجديدة",
+    "district": null,
+    "street": null,
+    "compound": null,
+    "lat": null,
+    "lon": null,
+    "view": null,
+    "area_m2": 80,
+    "outdoor_area_m2": null,
+    "subtype": "محل",
+    "rooms": null,
+    "bathrooms": null,
+    "floor": null,
+    "total_floors": null,
+    "elevator": null,
+    "year_built": null,
+    "building_age": null,
+    "structural_condition": null,
+    "finishing": null,
+    "furnished": null,
+    "utilities": null,
+    "features": null,
+    "annual_rent": null
+  },
+  "location": {
+    "governorate": "القاهرة",
+    "city": "القاهرة الجديدة",
+    "lat": 30.0277688,
+    "lon": 31.4756825,
+    "precision": "city_centre",
+    "nearest_km": {}
+  },
+  "market_value": {
+    "status": "ok",
+    "kind": "market_value",
+    "currency": "EGP",
+    "period": null,
+    "value_low": 11208455,
+    "value_mid": 19682856,
+    "value_high": 28592035,
+    "price_per_m2": 246036,
+    "monthly": null,
+    "confidence": {
+      "level": "low",
+      "label": {
+        "ar": "منخفض",
+        "en": "Low"
+      },
+      "reasons": [
+        {
+          "ar": "عرض النطاق 88% من القيمة المتوقعة",
+          "en": "Range width is 88% of the expected value"
+        },
+        {
+          "ar": "5 حالات مثل من نفس المنطقة",
+          "en": "5 comparables from the same area"
+        },
+        {
+          "ar": "وسيط عمر حالات المثل 2 يوم",
+          "en": "Median age of the comparables is 2 days"
+        },
+        {
+          "ar": "مبني على أسعار معلنة في إعلانات، وسعر البيع الفعلي ممكن يبقى أقل",
+          "en": "Based on advertised asking prices; actual sale prices can be lower"
+        },
+        {
+          "ar": "الإعلانات دي مش كاتبة كاش ولا تقسيط، فممكن يكون فيها أسعار تقسيط أعلى من الكاش",
+          "en": "These adverts do not say cash or instalments, so some may be instalment prices above cash"
+        },
+        {
+          "ar": "الموديل ده لسه ضعيف: أخطاؤه في المراجعة كبيرة، أو ما كسبش وسيط أسعار المنطقة في كل الاختبارات",
+          "en": "This model is still weak: its errors in validation are large, or it did not beat the area median in every check"
+        },
+        {
+          "ar": "مفيش موقع محدد، فالسعر محسوب عند نقطة وسط إعلانات المنطقة. تحديد الموقع بيحسّن الدقة",
+          "en": "No exact location was given, so the price is for the middle of the area's adverts. A map point makes it more accurate"
+        }
+      ]
+    },
+    "method": "hedonic_model",
+    "data_basis": "real",
+    "data_as_of": "2026-12-25",
+    "top_factors": [
+      {
+        "name": {
+          "ar": "مستوى أسعار الحي",
+          "en": "Price level of the district"
+        },
+        "effect_pct": 17.6,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "مستوى أسعار الكمبوند",
+          "en": "Price level of the compound"
+        },
+        "effect_pct": 17.6,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "أسعار المنطقة آخر 30 يوم",
+          "en": "Area prices, last 30 days"
+        },
+        "effect_pct": 7.2,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "القرب من المولات",
+          "en": "Distance to malls"
+        },
+        "effect_pct": 6.5,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "مستوى أسعار المنطقة",
+          "en": "Price level of the area"
+        },
+        "effect_pct": 5.0,
+        "range_pct": null
+      }
+    ],
+    "comparables": [
+      {
+        "id": "3e4565ca16ad6c874975dc29380220e32cf35334",
+        "city": "القاهرة الجديدة",
+        "district": null,
+        "compound": "H:RS Mall",
+        "subtype": "محل",
+        "area_m2": 88.0,
+        "price_per_m2": 303959,
+        "price_basis": "asking",
+        "date": "2026-12-25",
+        "adjustment_pct": -4.3,
+        "adjusted_price_per_m2": 290998,
+        "similarity": 0.955,
+        "distance_km": 0.6,
+        "source_url": "https://www.kaggle.com/datasets/zaherelsiddik/egypt-real-estate-prices-compounds-2026#nawy-115195"
+      },
+      {
+        "id": "bb696850215eb4ed35954d2824530d07c91386e0",
+        "city": "القاهرة الجديدة",
+        "district": null,
+        "compound": "City Hall",
+        "subtype": "محل",
+        "area_m2": 76.0,
+        "price_per_m2": 340392,
+        "price_basis": "asking",
+        "date": "2026-12-25",
+        "adjustment_pct": -12.2,
+        "adjusted_price_per_m2": 298705,
+        "similarity": 0.95,
+        "distance_km": 1.3,
+        "source_url": "https://www.kaggle.com/datasets/zaherelsiddik/egypt-real-estate-prices-compounds-2026#nawy-70500"
+      },
+      {
+        "id": "ae555edbae622d6bebee8692116044259d07c138",
+        "city": "القاهرة الجديدة",
+        "district": "The 5th Settlement",
+        "compound": "Trivium Square",
+        "subtype": "محل",
+        "area_m2": 75.0,
+        "price_per_m2": 394000,
+        "price_basis": "asking",
+        "date": "2026-02-19",
+        "adjustment_pct": -20.2,
+        "adjusted_price_per_m2": 314332,
+        "similarity": 0.922,
+        "distance_km": 0.1,
+        "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8592664"
+      },
+      {
+        "id": "6b352d5d9819bf8746a4ebf1dd013c5a623c50c3",
+        "city": "القاهرة الجديدة",
+        "district": null,
+        "compound": "Iguall",
+        "subtype": "محل",
+        "area_m2": 63.0,
+        "price_per_m2": 214286,
+        "price_basis": "asking",
+        "date": "2026-12-25",
+        "adjustment_pct": -3.7,
+        "adjusted_price_per_m2": 206401,
+        "similarity": 0.909,
+        "distance_km": 1.0,
+        "source_url": "https://www.kaggle.com/datasets/zaherelsiddik/egypt-real-estate-prices-compounds-2026#nawy-92928"
+      },
+      {
+        "id": "1b943854ab70bcd8d7a5a3784a74bf3e1fc6337b",
+        "city": "القاهرة الجديدة",
+        "district": "The 5th Settlement",
+        "compound": "G7 Mall",
+        "subtype": "محل",
+        "area_m2": 84.0,
+        "price_per_m2": 210714,
+        "price_basis": "asking",
+        "date": "2026-02-19",
+        "adjustment_pct": 24.0,
+        "adjusted_price_per_m2": 261246,
+        "similarity": 0.907,
+        "distance_km": 0.9,
+        "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8272302"
+      }
+    ],
+    "comparables_level": "area",
+    "comparables_summary": {
+      "count": 5,
+      "mean": 292670,
+      "median": 303959,
+      "min": 210714,
+      "max": 394000,
+      "p10": 212143,
+      "p90": 372557
+    },
+    "area_prices": {
+      "scope": "city",
+      "name": "القاهرة الجديدة",
+      "count": 421,
+      "mean": 239812,
+      "median": 232177,
+      "min": 17910,
+      "max": 583970,
+      "p10": 125000,
+      "p90": 367343,
+      "from": "2026-02-19",
+      "to": "2026-12-25"
+    },
+    "assumptions": {},
+    "reasons": [],
+    "published_prices": [
+      {
+        "city": "القاهرة الجديدة",
+        "price_per_m2_min": 312000,
+        "price_per_m2_max": 312000,
+        "price_basis": "market_avg",
+        "date": "2026-09-30",
+        "source": "ent.news (company disclosures and market reports)",
+        "source_url": "https://ent.news/2026/11/564.pdf",
+        "note": "Gateway Financials / KW Egypt, Q3 2026 (p.7): average of 90 advertised prices. New-project adverts, mostly sold in instalments, not converted to a cash price"
+      }
+    ],
+    "data_sources": [
+      {
+        "name": "Kaggle: Property Finder Egypt adverts",
+        "url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder",
+        "price_basis": "asking",
+        "records": 1727,
+        "latest_date": "2026-02-19"
+      },
+      {
+        "name": "Kaggle: Property Finder Egypt adverts",
+        "url": "https://www.kaggle.com/datasets/zaherelsiddik/egypt-real-estate-prices-compounds-2026",
+        "price_basis": "asking",
+        "records": 172,
+        "latest_date": "2026-12-25"
+      },
+      {
+        "name": "Al Shoala (news)",
+        "url": "https://sho3la.com/495-%D8%A3%D9%84%D9%81-%D8%AC%D9%86%D9%8A%D9%87-%D8%A3%D8%B9%D9%84%D9%89-%D8%B3%D8%B9%D8%B1-%D9%84%D9%84%D9%85%D8%AA%D8%B1-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A-%D9%81%D9%8A-%D9%85%D8%B2%D8%A7%D8%AF-%D8%A8%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%A8%D8%AF%D8%B1",
+        "price_basis": "realized",
+        "records": 1,
+        "latest_date": "2026-09-16"
+      }
+    ],
+    "inputs_not_used": [],
+    "price_trend": null,
+    "approaches": [
+      {
+        "approach": "market",
+        "role": "basis",
+        "value_low": 11208455,
+        "value_mid": 19682856,
+        "value_high": 28592035,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": null
+      },
+      {
+        "approach": "income",
+        "role": "check",
+        "value_low": 6890688,
+        "value_mid": 15305085,
+        "value_high": 31051921,
+        "difference_pct": -22.2,
+        "within_range": true,
+        "income": {
+          "gross_income": 1532424,
+          "vacancy_allowance": 91945,
+          "operating_expenses": 216072,
+          "net_operating_income": 1224407,
+          "cap_rate": 0.08
+        },
+        "note": {
+          "ar": "محسوبة من القيمة الإيجارية بعد الشواغر والمصروفات",
+          "en": "From the rental value, less vacancy and expenses"
+        }
+      },
+      {
+        "approach": "cost",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "لا توجد في النظام بيانات تكلفة بناء أو إهلاك",
+          "en": "The system holds no construction cost or depreciation data"
+        }
+      }
+    ]
+  },
+  "rental_value": {
+    "status": "ok",
+    "kind": "rental_value",
+    "currency": "EGP",
+    "period": "year",
+    "value_low": 861336,
+    "value_mid": 1532424,
+    "value_high": 2518404,
+    "price_per_m2": 19155,
+    "monthly": {
+      "value_low": 71778,
+      "value_mid": 127702,
+      "value_high": 209867
+    },
+    "confidence": {
+      "level": "low",
+      "label": {
+        "ar": "منخفض",
+        "en": "Low"
+      },
+      "reasons": [
+        {
+          "ar": "عرض النطاق 108% من القيمة المتوقعة",
+          "en": "Range width is 108% of the expected value"
+        },
+        {
+          "ar": "5 حالات مثل من نفس المنطقة",
+          "en": "5 comparables from the same area"
+        },
+        {
+          "ar": "وسيط عمر حالات المثل 311 يوم",
+          "en": "Median age of the comparables is 311 days"
+        },
+        {
+          "ar": "مبني على أسعار معلنة في إعلانات، والإيجار الفعلي ممكن يبقى أقل",
+          "en": "Based on advertised asking prices; actual rents can be lower"
+        },
+        {
+          "ar": "الموديل ده لسه ضعيف: أخطاؤه في المراجعة كبيرة، أو ما كسبش وسيط أسعار المنطقة في كل الاختبارات",
+          "en": "This model is still weak: its errors in validation are large, or it did not beat the area median in every check"
+        },
+        {
+          "ar": "مفيش موقع محدد، فالسعر محسوب عند نقطة وسط إعلانات المنطقة. تحديد الموقع بيحسّن الدقة",
+          "en": "No exact location was given, so the price is for the middle of the area's adverts. A map point makes it more accurate"
+        },
+        {
+          "ar": "القيمة بأسعار 2026-02-19، آخر تاريخ عندنا فيه إعلانات، ومن غير أي زيادة لحد النهارده",
+          "en": "Valued at prices of 2026-02-19, the last date with adverts, with no uplift to today"
+        }
+      ]
+    },
+    "method": "hedonic_model",
+    "data_basis": "real",
+    "data_as_of": "2026-02-19",
+    "top_factors": [
+      {
+        "name": {
+          "ar": "أسعار المنطقة آخر 30 يوم",
+          "en": "Area prices, last 30 days"
+        },
+        "effect_pct": 17.2,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "مستوى أسعار الكمبوند",
+          "en": "Price level of the compound"
+        },
+        "effect_pct": 15.7,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "مستوى أسعار المنطقة",
+          "en": "Price level of the area"
+        },
+        "effect_pct": 9.3,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "مستوى أسعار الحي",
+          "en": "Price level of the district"
+        },
+        "effect_pct": 8.3,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "الموقع الجغرافي",
+          "en": "Geographic location"
+        },
+        "effect_pct": 6.1,
+        "range_pct": null
+      }
+    ],
+    "comparables": [
+      {
+        "id": "94c2bbdb3b8d8f15cebba166740b352bb1a0265a",
+        "city": "القاهرة الجديدة",
+        "district": "El Banafseg",
+        "compound": "El Banafseg Apartment Buildings",
+        "subtype": "محل",
+        "area_m2": 87.0,
+        "price_per_m2": 6204,
+        "price_basis": "asking",
+        "date": "2026-02-19",
+        "adjustment_pct": 54.9,
+        "adjusted_price_per_m2": 9612,
+        "similarity": 0.907,
+        "distance_km": 0.5,
+        "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8345739"
+      },
+      {
+        "id": "5807414378333048fc01b078d9a6ad6c6fdffb6c",
+        "city": "القاهرة الجديدة",
+        "district": "The 5th Settlement",
+        "compound": "The 5th Settlement",
+        "subtype": "محل",
+        "area_m2": 80.0,
+        "price_per_m2": 6000,
+        "price_basis": "asking",
+        "date": "2026-02-19",
+        "adjustment_pct": 145.0,
+        "adjusted_price_per_m2": 14700,
+        "similarity": 0.904,
+        "distance_km": 1.5,
+        "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#6737390"
+      },
+      {
+        "id": "368d864d09e865a8fee2a533f304fb83169ca314",
+        "city": "القاهرة الجديدة",
+        "district": "North Investors Area",
+        "compound": "Mohamed Naguib Axis",
+        "subtype": "محل",
+        "area_m2": 90.0,
+        "price_per_m2": 21996,
+        "price_basis": "asking",
+        "date": "2026-02-19",
+        "adjustment_pct": 9.7,
+        "adjusted_price_per_m2": 24132,
+        "similarity": 0.904,
+        "distance_km": 0.3,
+        "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8626423"
+      },
+      {
+        "id": "aa41743307f27f03f5809488a0561209c1460e61",
+        "city": "القاهرة الجديدة",
+        "district": "El Banafseg",
+        "compound": "El Banafseg Apartment Buildings",
+        "subtype": "محل",
+        "area_m2": 90.0,
+        "price_per_m2": 17328,
+        "price_basis": "asking",
+        "date": "2026-02-19",
+        "adjustment_pct": 50.4,
+        "adjusted_price_per_m2": 26052,
+        "similarity": 0.897,
+        "distance_km": 0.5,
+        "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8372577"
+      },
+      {
+        "id": "e4cfdb80c0663aed8d4f7a5a80fcf2f8d81fb590",
+        "city": "القاهرة الجديدة",
+        "district": "North Investors Area",
+        "compound": "Sway Mall",
+        "subtype": "محل",
+        "area_m2": 85.0,
+        "price_per_m2": 22584,
+        "price_basis": "asking",
+        "date": "2026-02-19",
+        "adjustment_pct": -4.6,
+        "adjusted_price_per_m2": 21552,
+        "similarity": 0.896,
+        "distance_km": 1.1,
+        "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8282984"
+      }
+    ],
+    "comparables_level": "area",
+    "comparables_summary": {
+      "count": 5,
+      "mean": 14822,
+      "median": 17328,
+      "min": 6000,
+      "max": 22584,
+      "p10": 6082,
+      "p90": 22349
+    },
+    "area_prices": {
+      "scope": "city",
+      "name": "القاهرة الجديدة",
+      "count": 440,
+      "mean": 17102,
+      "median": 16772,
+      "min": 800,
+      "max": 42300,
+      "p10": 9600,
+      "p90": 24566,
+      "from": "2026-02-19",
+      "to": "2026-02-19"
+    },
+    "assumptions": {},
+    "reasons": [],
+    "published_prices": [],
+    "data_sources": [
+      {
+        "name": "Kaggle: Property Finder Egypt adverts",
+        "url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder",
+        "price_basis": "asking",
+        "records": 1166,
+        "latest_date": "2026-02-19"
+      }
+    ],
+    "inputs_not_used": [],
+    "price_trend": null,
+    "approaches": [
+      {
+        "approach": "market",
+        "role": "basis",
+        "value_low": 861336,
+        "value_mid": 1532424,
+        "value_high": 2518404,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": null
+      },
+      {
+        "approach": "income",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "القيمة الإيجارية مقدرة من إيجارات السوق مباشرة",
+          "en": "Rental value is read from market rents directly"
+        }
+      },
+      {
+        "approach": "cost",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "لا توجد في النظام بيانات تكلفة بناء أو إهلاك",
+          "en": "The system holds no construction cost or depreciation data"
+        }
+      }
+    ]
+  },
+  "market_indicators": [
+    {
+      "name": {
+        "ar": "مساحات متوقع تسليمها",
+        "en": "Space scheduled for completion"
+      },
+      "value": 191200.0,
+      "unit": "m2",
+      "period": "2026 Q4",
+      "area": {
+        "ar": "القاهرة الكبرى",
+        "en": "Greater Cairo"
+      },
+      "source": "JLL (press release on Zawya)",
+      "source_url": "https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208"
+    },
+    {
+      "name": {
+        "ar": "نسبة الشواغر في المولات الكبرى",
+        "en": "Vacancy in super-regional malls"
+      },
+      "value": 4.1,
+      "unit": "pct",
+      "period": "2026 Q3",
+      "area": {
+        "ar": "القاهرة الكبرى",
+        "en": "Greater Cairo"
+      },
+      "source": "JLL (press release on Zawya)",
+      "source_url": "https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208"
+    },
+    {
+      "name": {
+        "ar": "تغير الإيجارات المميزة في سنة",
+        "en": "Prime rents, yearly change"
+      },
+      "value": 7.9,
+      "unit": "pct",
+      "period": "2026 Q3",
+      "area": {
+        "ar": "القاهرة الكبرى",
+        "en": "Greater Cairo"
+      },
+      "source": "JLL (press release on Zawya)",
+      "source_url": "https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208"
+    }
+  ],
+  "model_version": "20261226-014550-ad286f8e",
+  "data_updated_at": "2026-12-26T01:39:01",
+  "valued_at": "2026-12-27",
+  "disclaimer": {
+    "ar": "تقدير استرشادي يساعد المقيّم، والقرار النهائي للجنة.",
+    "en": "Indicative estimate to assist the appraiser. The final decision rests with the committee."
+  }
+}

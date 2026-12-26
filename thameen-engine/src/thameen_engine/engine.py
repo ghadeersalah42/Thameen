@@ -1,0 +1,301 @@
+"""valuate(property): the single entry point for the backend."""
+import datetime as dt
+import json
+import threading
+
+import numpy as np
+import pandas as pd
+
+from . import comparables as cmp
+from . import income
+from .config import DATABASE_URL, DEAL_TYPES, FINISHING, FURNISHED, LABELS, LOGS, MIN_COMPARABLES, MIN_REAL_ROWS, MODELS, USE_TYPES, VIEW
+from .data import add_features, load_ranges, load_training, places
+from .model import PriceContext, place_key
+from .train import load_current, subset
+
+DEFAULT_KIND = {"commercial": "محل", "office": "مكتب إداري", "industrial": "مصنع"}  # assumed when no subtype is given: the most common advert
+WEAK_COD = 40  # cross-validated COD above this: low confidence whatever the comparables (team choice)
+LEVEL_TEXT = {"h3": ("نفس الخلية الجغرافية", "same map cell"), "area": ("نفس المنطقة", "same area"),
+              "neighbours": ("المناطق المجاورة", "neighbouring areas"), "none": ("لا يوجد", "none")}
+
+
+# the published nightly rates come from branded or resort hotels, and the engine does not know the hotel's class
+HOTEL_CLASS_NOTE = {"ar": "سعر الليلة ونسبة الإشغال من فنادق كبيرة أو راقية، فالقيمة ممكن تكون أعلى من الحقيقي لو الفندق أبسط. دخّل سعر الليلة والإشغال الفعليين للفندق",
+                    "en": "The nightly rate and occupancy come from large or upscale hotels, so the value can be too high for a simpler one. Enter the hotel's actual nightly rate and occupancy"}
+
+
+class InvalidProperty(ValueError):
+    pass
+
+
+def _num(p, k, low=None, high=None, required=False):
+    v = p.get(k)
+    if v is None or v == "":
+        if required:
+            raise InvalidProperty(f"{k} is required")
+        return None
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        raise InvalidProperty(f"{k} must be a number") from None
+    if not np.isfinite(v) or (low is not None and v < low) or (high is not None and v > high):
+        raise InvalidProperty(f"{k} is out of range")
+    return v
+
+
+def _text(v):
+    return v if isinstance(v, str) else None
+
+
+class Engine:
+    def __init__(self, url=DATABASE_URL, models=MODELS):
+        self.url = url
+        self.version, self.models, self.meta = load_current(models)
+        self.refresh()
+
+    def refresh(self):
+        """Reload prices. Call after the daily data update: estimates then use the latest rows."""
+        df = load_training(self.url)
+        featured, _ = add_features(df)
+        self.rows, self.ranges = featured, load_ranges(self.url)
+        named = featured[featured.compound.notna() & (featured.geocode_precision == "exact") & ~featured.is_synthetic]
+        points = named.groupby(place_key(named, "compound"))[["lat", "lon"]].median()
+        self.compound_points = dict(zip(points.index, points.itertuples(index=False, name=None)))
+        self.compounds = {c: sorted(set(g.compound)) for c, g in named.groupby("city")}  # for the form's drop-down list
+        self.contexts = {}
+        for name in self.models:
+            d, basis = subset(self.rows, *name.rsplit("_", 1))
+            if basis == self.meta["models"][name]["basis"]:
+                self.contexts[name] = PriceContext(d)
+
+    def _subject(self, p):
+        use, deal = p.get("use_type"), p.get("deal_type", "sale")
+        if use not in USE_TYPES:
+            raise InvalidProperty(f"use_type must be one of {', '.join(USE_TYPES)}")
+        if deal not in DEAL_TYPES:
+            raise InvalidProperty("deal_type must be sale or rent")
+        city = places().city(p.get("city") or "")
+        if not city:
+            raise InvalidProperty("city is missing or not in cities.csv")
+        for k, codes in (("finishing", FINISHING), ("view", VIEW), ("furnished", FURNISHED)):
+            if p.get(k) not in (None, *codes):
+                raise InvalidProperty(f"{k} must be one of {', '.join(codes)}")
+        lat, lon = _num(p, "lat", 21, 33), _num(p, "lon", 24, 38)
+        compound = _text(p.get("compound"))
+        if compound and (lat is None or lon is None):  # a known compound gives the point
+            lat, lon = self.compound_points.get(place_key(pd.DataFrame([{"city": city, "compound": compound}]), "compound")[0], (None, None))
+        exact = lat is not None and lon is not None
+        compound = next((c for c in self.compounds.get(city, ()) if compound and c.casefold() == compound.casefold().strip()), compound)
+        if not exact:
+            lat, lon = places().coords.get(city, (np.nan, np.nan))
+        return {"use_type": use, "deal_type": deal, "city": city, "governorate": places().governorate.get(city),
+                "area_m2": _num(p, "area_m2", 1, 5e7, required=True), "subtype": p.get("subtype"), "rooms": _num(p, "rooms", 0, 5000),
+                "district": _text(p.get("district")), "compound": compound, "bathrooms": _num(p, "bathrooms", 0, 5000), "furnished": p.get("furnished") or ("no" if use == "residential" else None),  # unfurnished unless stated
+                "floor": _num(p, "floor", -5, 200), "building_age": _num(p, "building_age", 0, 300),
+                "finishing": p.get("finishing"), "view": p.get("view"), "price_basis": p.get("price_basis", "gov_offer" if use == "land" else "asking"),
+                "lat": lat, "lon": lon, "exact_location": exact, "geocode_precision": "exact" if exact else "city"}
+
+    def _typical_place(self, s, d):
+        """Homes, shops, offices and industrial units given without a point: price them where the adverts of the district or city are.
+
+        Every advert the model learned from has a point, so without one it guesses badly (office rents in Nasr City came out three times
+        the median, and home rents twice the advert when only the city was given). Every home advert also states its type and bathrooms,
+        so those left empty are taken from homes of about the same size in the city. Used for the price only: the location shown to the
+        user stays the city centre.
+        """
+        if s["use_type"] == "residential":
+            alike = d[(d.city == s["city"]) & d.area_m2.between(0.8 * s["area_m2"], 1.25 * s["area_m2"])]
+            out = {}
+            if len(alike) >= MIN_COMPARABLES:
+                if not s["subtype"]:
+                    out["subtype"] = alike.subtype.mode().iloc[0]
+                    alike = alike[alike.subtype == out["subtype"]]
+                if s["bathrooms"] is None and alike.bathrooms.notna().any():
+                    out["bathrooms"] = float(alike.bathrooms.median())
+        elif s["use_type"] in DEFAULT_KIND:
+            out = {} if s["subtype"] else {"subtype": DEFAULT_KIND[s["use_type"]]}
+        else:
+            return {}
+        if s["exact_location"]:
+            return out
+        near = d[(d.city == s["city"]) & (d.geocode_precision == "exact")]
+        if s["district"]:
+            same = near[near.district.astype(object).astype(str).str.casefold() == s["district"].casefold().strip()]
+            near = same if len(same) >= MIN_COMPARABLES else near
+        if len(near) < MIN_COMPARABLES:
+            return out
+        return {**out, "lat": float(near.lat.median()), "lon": float(near.lon.median()), "geocode_precision": "exact"}
+
+    def _reference(self, s):
+        r = self.ranges[(self.ranges.city == s["city"]) & (self.ranges.use_type == s["use_type"]) & (self.ranges.deal_type == s["deal_type"])]
+        r = r.sort_values("date", ascending=False)
+        return [{"ppm2_min": None if pd.isna(x.ppm2_min) else x.ppm2_min, "ppm2_max": None if pd.isna(x.ppm2_max) else x.ppm2_max,
+                 "price_basis": x.price_basis, "date": str(x.date)[:10], "source_url": x.source_url, "note": x.note} for x in r.itertuples()][:5]
+
+    def valuate(self, prop, as_of=None, allow_synthetic=False):
+        """Return the agreed contract. Never invents a price: with too little data, status is insufficient_data.
+
+        allow_synthetic=True is for demos and interface work: the figures then come from generated rows,
+        are marked data_basis="synthetic" and must not be shown as market values.
+        """
+        s, now = self._subject(prop), pd.Timestamp(as_of or dt.date.today()).normalize()
+        key = f"{s['use_type']}_{s['deal_type']}"
+        out = {"status": "insufficient_data", "use_type": s["use_type"], "deal_type": s["deal_type"], "city": s["city"], "compound": s["compound"], "area_m2": s["area_m2"],
+               "currency": "EGP", "period": "month" if s["deal_type"] == "rent" else None, "value_low": None, "value_mid": None, "value_high": None,
+               "price_per_m2": None, "confidence": None, "method": None, "data_basis": None, "top_factors": [], "comparables": [],
+               "comparables_level": None, "reasons": [], "assumptions": {}, "market_reference": self._reference(s),
+               "model_version": self.version, "data_as_of": None, "valued_at": str(now.date()),
+               "disclaimer": {"ar": "تقدير استرشادي يساعد المقيّم، والقرار النهائي للجنة.",
+                              "en": "Indicative estimate to assist the appraiser. The final decision rests with the committee."}}
+        rent = _num(prop, "annual_rent", 0)
+        if s["deal_type"] == "sale" and (rent or (s["use_type"] == "hotel" and s["rooms"])) and not (allow_synthetic and not rent):
+            return self._income(out, s, rent, prop.get("assumptions"))
+
+        ctx, info = self.contexts.get(key), self.meta["models"].get(key)
+        basis = info["basis"] if info else None
+        real = self.rows[(self.rows.use_type == s["use_type"]) & (self.rows.deal_type == s["deal_type"]) & ~self.rows.is_synthetic]
+        if ctx is None or (basis == "synthetic" and not allow_synthetic):
+            out["reasons"].append({"ar": f"بيانات غير كافية لهذا النوع: {len(real)} سعر حقيقي فقط، والحد الأدنى للموديل {MIN_REAL_ROWS}.",
+                                   "en": f"Not enough data for this type: only {len(real)} real prices, and a model needs {MIN_REAL_ROWS}."})
+            return out
+        pool = self.rows[self.rows.is_synthetic == (basis == "synthetic")]
+        found, level = cmp.find(s, pool, now)
+        out["comparables_level"], out["data_basis"] = level, basis
+        out["comparables"] = [{"id": r.id, "city": r.city, "district": _text(r.district), "compound": _text(r.compound), "subtype": _text(r.subtype), "area_m2": r.area_m2,
+                               "price_per_m2": round(r.price_per_m2), "price_basis": r.price_basis, "date": str(r.listing_date.date()),
+                               "adjustment_pct": None, "adjusted_price_per_m2": None, "similarity": round(float(r.similarity), 3), "distance_km": None if pd.isna(r.distance_km) else round(float(r.distance_km), 1),
+                               "source_url": _text(r.source_url)} for r in found.itertuples()]
+        out["data_as_of"] = str(pool[(pool.use_type == s["use_type"]) & (pool.deal_type == s["deal_type"])].listing_date.max().date())
+        if level == "none":
+            out["reasons"].append({"ar": f"بيانات غير كافية لهذا النوع في المنطقة: {len(found)} من {MIN_COMPARABLES} حالات مثل على الأقل.",
+                                   "en": f"Not enough data for this type in the area: {len(found)} of at least {MIN_COMPARABLES} comparables."})
+            return out
+        priced_at = now
+        if info.get("price_basis") == "asking":
+            # Adverts stop at a date: price at that date instead of asking the model about months it has no prices for.
+            last = ctx.df.listing_date[ctx.df.price_basis == "asking"].max()
+            priced_at, out["data_as_of"] = min(now, last), str(min(now, last).date())
+        place = self._typical_place(s, ctx.df)
+        row = pd.DataFrame([{**s, **place, "listing_date": priced_at}])
+        m = self.models[key]
+        p = m.predict(row, ctx).iloc[0]
+        out.update(status="ok", method="hedonic_model", price_per_m2=round(float(p.mid)),
+                   **{f"value_{k}": round(float(p[k]) * s["area_m2"]) for k in ("low", "mid", "high")})
+        expected = m.predict_known([c["id"] for c in out["comparables"]], ctx)
+        for c in out["comparables"]:  # how far the property differs from the comparable, priced by the model: area, type, place, date and so on
+            if c["id"] in expected:
+                f = float(p.mid) / float(expected[c["id"]])
+                c["adjustment_pct"], c["adjusted_price_per_m2"] = round(100 * (f - 1), 1), round(c["price_per_m2"] * f)
+        shap_values, _ = m.explain(row, ctx)
+        out["top_factors"] = _factors(shap_values.iloc[0], s)
+        out["confidence"] = _confidence(p, found, level, now, basis, s["city"] in m.cities, info, s["deal_type"])
+        if "lat" in place:
+            out["confidence"]["reasons"].append({"ar": "مفيش موقع محدد، فالسعر محسوب عند نقطة وسط إعلانات المنطقة. تحديد الموقع بيحسّن الدقة",
+                                                 "en": "No exact location was given, so the price is for the middle of the area's adverts. A map point makes it more accurate"})
+        if "subtype" in place:
+            out["confidence"]["reasons"].append({"ar": f"نوع الوحدة مش مكتوب، فافترضنا: {place['subtype']}", "en": "No kind of unit was given, so the most common one was assumed"})
+        if "bathrooms" in place:
+            out["confidence"]["reasons"].append({"ar": f"عدد الحمامات مش مكتوب، فافترضنا {place['bathrooms']:g} زي أغلب الوحدات القريبة في المساحة", "en": f"The number of bathrooms was not given, so {place['bathrooms']:g} was assumed, as in homes of about this size"})
+        if (now - priced_at).days > 60:
+            out["confidence"]["reasons"].append({"ar": f"القيمة بأسعار {priced_at.date()}، آخر تاريخ عندنا فيه إعلانات، ومن غير أي زيادة لحد النهارده",
+                                                 "en": f"Valued at prices of {priced_at.date()}, the last date with adverts, with no uplift to today"})
+        return out
+
+    def _income(self, out, s, rent, overrides):
+        try:
+            a = income.assumptions(s["use_type"], s["governorate"], overrides, s["furnished"])
+        except ValueError as e:
+            raise InvalidProperty(str(e)) from None
+        if not a or s["use_type"] == "land":  # the land rate is a government rent rule, not a market yield for a leased plot
+            raise InvalidProperty("the income approach does not cover this use type")
+        if s["use_type"] == "hotel" and not rent:
+            v = income.hotel_value(s["rooms"], a)
+        else:
+            if "vacancy" not in a:  # a hotel leased as a whole
+                a["vacancy"] = {"low": 0.0, "mid": 0.0, "high": 0.0, "unit": "ratio", "status": "assumption", "source_url": None, "note": "Leased as a whole"}
+                a["expense_ratio"] = {"low": 0.0, "mid": 0.0, "high": 0.0, "unit": "ratio", "status": "assumption", "source_url": None, "note": "Paid by the tenant"}
+            a = {k: a[k] for k in ("vacancy", "expense_ratio", "cap_rate")}
+            v = income.rented_value(rent, a)
+        open_ = [k for k, x in a.items() if x["status"] == "assumption"]
+        reasons = [{"ar": "القيمة محسوبة من الدخل، وليست من حالات بيع مثيلة.", "en": "The value comes from income, not from comparable sales."}]
+        if any(a[k]["status"] != "appraiser" for k in ("adr", "occupancy") if k in a):
+            reasons.append(HOTEL_CLASS_NOTE)
+        if open_:
+            reasons.append({"ar": "بعض الأرقام افتراضات من الفريق، ويجب أن يراجعها المقيّم.", "en": "Some figures are team assumptions the appraiser must review."})
+        out.update(status="ok", method="income", data_basis="published_assumptions", assumptions=a, net_operating_income=round(v["noi"]),
+                   price_per_m2=round(v["mid"] / s["area_m2"]), confidence={"level": "low", "label": {"ar": "منخفض", "en": "Low"}, "reasons": reasons},
+                   **{f"value_{k}": round(v[k]) for k in ("low", "mid", "high")})
+        return out
+
+
+def _factors(v, s, k=5):
+    """Largest SHAP effects as a percentage of price. Activities the plot does not have are grouped."""
+    text = str(s.get("subtype") or "")
+    from .config import ACTIVITIES
+    import re
+    named = {}
+    for f, x in v.items():
+        ar, en = LABELS.get(f, (f, f))
+        if s["use_type"] == "residential" and (f.startswith("act_") or f == "activity_level"):
+            ar, en = "نوع الوحدة", "Type of unit"
+        elif f.startswith("act_") and not re.search(ACTIVITIES[f[4:]], text) or f == "activity_level":
+            ar, en = "نوع النشاط", "Type of activity"
+        named.setdefault((ar, en), 0.0)
+        named[(ar, en)] += float(x)
+    top = sorted(named.items(), key=lambda i: -abs(i[1]))[:k]
+    return [{"name": {"ar": a, "en": e}, "effect_pct": round(100 * (np.exp(x) - 1), 1)} for (a, e), x in top]
+
+
+def _confidence(p, found, level, now, basis, known_city, info, deal):
+    width = float((p.high - p.low) / p.mid)
+    age = float((now - found.listing_date).dt.days.median())
+    pts, why = 0, []
+    pts += 2 if width <= 0.4 else 1 if width <= 0.8 else 0
+    pts += 2 if len(found) >= 5 and level in ("h3", "area") else 1
+    pts += 2 if age <= 90 else 1 if age <= 180 else 0
+    why.append({"ar": f"عرض النطاق {width:.0%} من القيمة المتوقعة", "en": f"Range width is {width:.0%} of the expected value"})
+    why.append({"ar": f"{len(found)} حالات مثل من {LEVEL_TEXT[level][0]}", "en": f"{len(found)} comparables from the {LEVEL_TEXT[level][1]}"})
+    why.append({"ar": f"وسيط عمر حالات المثل {age:.0f} يوم", "en": f"Median age of the comparables is {age:.0f} days"})
+    lvl = "high" if pts >= 6 else "medium" if pts >= 4 else "low"
+    cod = info.get("cv", {}).get("known_area", {}).get(info["algorithm"], {}).get("cod")
+    if cod and cod > 15 and lvl == "high":
+        lvl = "medium"
+        why.append({"ar": "الموديل لم يصل بعد إلى معيار IAAO، لذلك أعلى درجة متاحة هي متوسط", "en": "The model does not meet the IAAO limit yet, so confidence is capped at medium"})
+    if info.get("price_basis") == "asking":
+        lvl = "medium" if lvl == "high" else lvl
+        real = ("الإيجار الفعلي", "actual rents") if deal == "rent" else ("سعر البيع الفعلي", "actual sale prices")
+        why.append({"ar": f"مبني على أسعار معلنة في إعلانات، و{real[0]} ممكن يبقى أقل", "en": f"Based on advertised asking prices; {real[1]} can be lower"})
+        if deal == "sale" and info.get("payment_unknown", 0) > 0.5:
+            why.append({"ar": "الإعلانات دي مش كاتبة كاش ولا تقسيط، فممكن يكون فيها أسعار تقسيط أعلى من الكاش", "en": "These adverts do not say cash or instalments, so some may be instalment prices above cash"})
+    if not known_city:
+        lvl = "low"
+        why.append({"ar": "المنطقة جديدة على الموديل", "en": "The model has not seen this area"})
+    if width > 1.2:
+        lvl = "low"
+    if cod and cod > WEAK_COD or info.get("basis") == "real" and not info.get("beats_baseline", True):
+        lvl = "low"
+        why.append({"ar": "الموديل ده لسه ضعيف: أخطاؤه في المراجعة كبيرة، أو ما كسبش وسيط أسعار المنطقة في كل الاختبارات", "en": "This model is still weak: its errors in validation are large, or it did not beat the area median in every check"})
+    if basis == "synthetic":
+        lvl = "low"
+        why = [{"ar": "بيانات تجريبية: الرقم لاختبار النظام فقط وليس قيمة سوقية", "en": "Synthetic data: for testing the system only, not a market value"}]
+    return {"level": lvl, "label": {"high": {"ar": "عالي", "en": "High"}, "medium": {"ar": "متوسط", "en": "Medium"}, "low": {"ar": "منخفض", "en": "Low"}}[lvl],
+            "reasons": why}
+
+
+_engine, _lock = None, threading.Lock()
+
+
+def valuate(prop, **kw):
+    """Module-level shortcut. Appends each estimate and its model version to logs/audit.jsonl."""
+    global _engine
+    with _lock:
+        _engine = _engine or Engine()
+    out = _engine.valuate(prop, **kw)
+    LOGS.mkdir(exist_ok=True)
+    line = {"at": dt.datetime.now().isoformat(timespec="seconds"), "input": {k: prop.get(k) for k in (
+        "city", "area_m2", "subtype", "rooms", "bathrooms", "furnished", "floor", "finishing", "view", "building_age", "annual_rent", "assumptions")},
+        "compound": out["compound"] if out["compound"] in _engine.compounds.get(out["city"], ()) else None,  # known names only, no free text
+        **{k: out[k] for k in ("use_type", "deal_type", "status", "method", "data_basis", "value_low", "value_mid", "value_high", "model_version", "data_as_of")}}
+    with _lock, open(LOGS / "audit.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps(line, ensure_ascii=False) + "\n")
+    return out
