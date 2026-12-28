@@ -169,7 +169,7 @@ APPENDICES = (("صور الموقع والمعاينة", "Photos of the site and
               ("حسابات الدخل أو الإهلاك", "Income or depreciation calculations"))
 APPROACHES = {"market": ("السوق (المقارنة)", "Market (comparison)"), "income": ("الدخل", "Income"), "cost": ("التكلفة", "Cost")}
 ROLES = {"basis": ("الأساس", "Basis of the value"), "check": ("للمراجعة فقط", "Check only"), "not_used": ("لم يُستخدم", "Not used")}
-PROPERTY = {"subtype": ("النوع", "Type"), "rooms": ("الغرف", "Rooms"), "bathrooms": ("الحمامات", "Bathrooms"), "floor": ("الدور", "Floor"), "total_floors": ("أدوار المبنى", "Floors in the building"),
+PROPERTY = {"subtype": ("النوع", "Type"), "rooms": ("الغرف", "Rooms"), "star_rating": ("عدد النجوم", "Star rating"), "bathrooms": ("الحمامات", "Bathrooms"), "floor": ("الدور", "Floor"), "total_floors": ("أدوار المبنى", "Floors in the building"),
             "elevator": ("أسانسير", "Lift"), "outdoor_area_m2": ("مساحة خارجية م²", "Outdoor area m²"), "year_built": ("سنة البناء", "Year built"), "building_age": ("عمر المبنى", "Building age"),
             "structural_condition": ("الحالة الإنشائية", "Structural condition"), "finishing": ("التشطيب", "Finishing"), "furnished": ("الفرش", "Furnishing"), "view": ("الإطلالة", "View"),
             "utilities": ("المرافق", "Utilities"), "annual_rent": ("الإيجار السنوي الفعلي", "Actual yearly rent"), "features": ("تجهيزات وعناصر تميز", "Features")}
@@ -242,7 +242,8 @@ def appraiser_section(r, details=None, lang="ar"):
     named = ((sale, T("القيمة السوقية", "Market value")), (rent, T("القيمة الإيجارية السنوية", "Yearly rental value")))
     used = {v["method"] for v, _ in named}
     basis = {v["data_basis"] for v, _ in named} | {x["price_basis"] for v, _ in named for x in v["data_sources"]}
-    checked = any(x["role"] == "check" for x in sale.get("approaches") or [])
+    roles = {x["approach"]: x["role"] for x in sale.get("approaches") or []}
+    checked = any(roles.get(k) == "check" for k in ("market", "income"))  # the cost check rests on assumptions, so it does not count as a second approach here
     given = [f"- {n[i]}: {show(k, p[k])}" for k, n in PROPERTY.items() if p.get(k) not in (None, "", [])]
     L = [T("== وصف العقار كما أدخله المستخدم ==", "== Property as entered =="), *(given or [T("- لم تُدخل خصائص إضافية.", "- No further characteristics were entered.")]), "",
          T("== أساس القيمة والأسلوب ==", "== Basis of value and approach =="),
@@ -255,7 +256,10 @@ def appraiser_section(r, details=None, lang="ar"):
         L.append(T("- أسلوب السوق: مقارنة بأسعار عقارات من نفس الاستخدام.", "- Market approach: comparison with prices of properties of the same use."))
     if used & {"income", "yield"} or checked:
         L.append(T("- أسلوب الدخل: رسملة الدخل السنوي بمعدل عائد.", "- Income approach: yearly income capitalised at a yield."))
-    L.append(T("- أسلوب التكلفة: لم يُستخدم، لأن بيانات تكلفة البناء غير متاحة في النظام.", "- Cost approach: not used, because the system holds no construction cost data."))
+    if roles.get("cost") == "check":
+        L.append(T("- أسلوب التكلفة: للمراجعة فقط، من متوسطات منشورة للأرض والبناء وليس من مقايسة للعقار.", "- Cost approach: a check only, from published averages for land and building, not from a survey of the property."))
+    else:
+        L.append(T("- أسلوب التكلفة: لم يُستخدم، لعدم توفر تكلفة بناء موثقة لهذا النوع في هذه المدينة.", "- Cost approach: not used, because no sourced construction cost is held for this type in this city."))
     for v, name in named:
         if v["status"] == "ok" and v["comparables"]:
             L += ["", T(f"== جدول المقارنات: {name} ==", f"== Comparables: {name} =="), *_comparables_table(v, lang)]

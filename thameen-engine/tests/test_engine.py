@@ -302,3 +302,54 @@ def test_missing_location_files_are_reported(monkeypatch, tmp_path):
     finally:
         monkeypatch.undo()
         data.places.cache_clear()
+
+
+def test_homes_keep_a_yield_when_the_advert_rows_are_removed(monkeypatch):
+    t = income._table()
+    assert income.assumptions("residential")["cap_rate"]["status"] == "own_data"
+    monkeypatch.setattr(income, "_table", lambda: t[~t.status.eq("own_data")])
+    for f in (None, "yes", "partly"):
+        a = income.assumptions("residential", furnished=f)["cap_rate"]
+        assert a["status"] == "published" and a["source_url"] and 0 < a["low"] < a["mid"] < a["high"]
+
+
+def test_ratio_measures_follow_the_2026_standard():
+    from thameen_engine.metrics import trimmed_cod, vei
+    q = np.array([.611, .756, .762, .853, .867, .909, .925, .944, 1.014, 1.052, 1.178, 1.367, 1.850, 2.500])  # the standard's own example, Table C.4.2
+    cod, share = trimmed_cod(np.r_[q[:12], np.repeat(.93, 20), 9.0])
+    assert share == pytest.approx(3 / 33, abs=.07) and cod < 20
+    r = np.linspace(1e6, 5e7, 600)
+    assert vei(r, r)[0] == pytest.approx(0) and vei(r, r)[1] <= 0 <= vei(r, r)[2]
+    assert vei(3e7 + 0.2 * (r - 3e7), r)[2] < -10  # every estimate pulled to the middle: dear homes come out low
+    assert vei(r[:19], r[:19]) is None
+
+
+def test_a_question_without_a_district_takes_the_level_of_similar_adverts(eng):
+    ask = lambda **k: eng.valuate({"use_type": "residential", "deal_type": "rent", "city": "القاهرة الجديدة", "area_m2": 150, "subtype": "شقة", "furnished": "no"} | k, as_of="2026-12-28")
+    d = eng.contexts["residential_rent"].df
+    d = d[(d.city == "القاهرة الجديدة") & (d.subtype == "شقة") & d.area_m2.between(112.5, 199.5) & (d.furnished != "yes")]
+    plain = ask()
+    assert plain["value_mid"] == pytest.approx(150 * d.price_per_m2.median(), rel=0.01)
+    assert plain["value_low"] < plain["value_mid"] < plain["value_high"]
+    assert any(f"{len(d)} إعلان" in r["ar"] for r in plain["confidence"]["reasons"])
+    assert ask(finishing="luxury")["value_mid"] != plain["value_mid"]  # a detail still counts
+    assert not any("مستوى السعر من" in r["ar"] for r in ask(compound="Mivida")["confidence"]["reasons"])
+
+
+def test_hotel_rates_follow_the_stars_and_the_city():
+    rate = lambda gov, city, stars=None: income.assumptions("hotel", gov, None, None, city, stars)["adr"]
+    assert rate("القاهرة", "القاهرة الجديدة")["mid"] == 7934 and rate("البحر الأحمر", "الغردقة")["mid"] == 7257  # published averages stay
+    three, four, five = (rate("البحر الأحمر", "الغردقة", s) for s in (3, 4, 5))
+    assert three["mid"] < four["mid"] < five["mid"] and three["low"] <= three["mid"] <= three["high"] and "3 stars" in three["note"]
+    assert rate("الأقصر", "الأقصر")["mid"] < 6471 and "Luxor" in rate("الأقصر", "الأقصر")["note"]
+    assert "in Egypt" in rate("سوهاج", "سوهاج الجديدة", 5)["note"]  # too few five-star hotels there
+    assert rate("بورسعيد", "بورسعيد")["mid"] == 6471  # no adverts of its own
+
+
+def test_star_rating_is_for_hotels_only(eng):
+    with pytest.raises(engine.InvalidProperty):
+        eng.valuate({"use_type": "residential", "city": "القاهرة الجديدة", "area_m2": 100, "star_rating": 4})
+    with pytest.raises(engine.InvalidProperty):
+        eng.valuate({"use_type": "hotel", "city": "القاهرة الجديدة", "area_m2": 100, "rooms": 20, "star_rating": 7})
+    h = [eng.valuate({"use_type": "hotel", "city": "شرم الشيخ", "area_m2": 9000, "rooms": 100, "star_rating": s})["value_mid"] for s in (3, 4, 5)]
+    assert h == sorted(h)

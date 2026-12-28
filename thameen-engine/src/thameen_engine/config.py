@@ -27,10 +27,15 @@ FURNISHED = {"no": 0, "partly": 1, "yes": 2}
 VIEW = {"street": 0, "main_road": 1, "garden": 2, "water": 3}
 BASIS = {"asking": 0, "gov_offer": 1, "realized": 2}
 
+MIN_SIMILAR = 5  # adverts of the same city, type and size needed to set the price level of a question that names no district
+# A detail stated by fewer adverts than this is left out of the model: from a handful of adverts it learns who states it, not what it is worth
+MIN_STATED = 0.05
+
 # feature -> (Arabic, English)
 LABELS = {
     "log_area": ("المساحة", "Area"), "rooms": ("عدد الغرف", "Rooms"), "floor": ("الدور", "Floor"),
     "finishing": ("التشطيب", "Finishing"), "view": ("الإطلالة", "View"), "building_age": ("عمر المبنى", "Building age"),
+    "outdoor": ("المساحة الخارجية", "Outdoor area"),
     "price_basis": ("نوع السعر", "Price basis"), "days": ("تاريخ العرض", "Date of the offer"),
     "zone_level": ("مستوى أسعار المنطقة", "Price level of the area"),
     "district_level": ("مستوى أسعار الحي", "Price level of the district"),

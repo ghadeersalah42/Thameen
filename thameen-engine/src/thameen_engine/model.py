@@ -16,7 +16,7 @@ from lightgbm import LGBMRegressor
 from sklearn.model_selection import GroupKFold
 from xgboost import XGBRegressor
 
-from .config import TARGET_COVERAGE
+from .config import MIN_STATED, TARGET_COVERAGE
 from .data import add_features
 
 SHRINK = 2.0  # an area level built from n prices gets weight n / (n + SHRINK)
@@ -170,7 +170,8 @@ class UseModel:
         d, f = add_features(df)
         ctx, y = PriceContext(d), np.log(d.price_per_m2)
         full = pd.concat([f, ctx.features(d, own=True)], axis=1)
-        self.columns = [c for c in full.columns if full[c].nunique(dropna=True) > 1]
+        rare = {c for c in ("floor", "finishing", "view", "building_age", "outdoor") if full[c].notna().mean() <= MIN_STATED}
+        self.columns = [c for c in full.columns if c not in rare and full[c].nunique(dropna=True) > 1]
         x, n = full[self.columns], len(d)
         self.cities = set(d.city)
         self.mid = make(self.algorithm, n).fit(x, y)

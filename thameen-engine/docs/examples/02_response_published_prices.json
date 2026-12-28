@@ -14,6 +14,7 @@
     "outdoor_area_m2": null,
     "subtype": null,
     "rooms": null,
+    "star_rating": null,
     "bathrooms": null,
     "floor": null,
     "total_floors": null,
@@ -25,7 +26,8 @@
     "furnished": null,
     "utilities": null,
     "features": null,
-    "annual_rent": null
+    "annual_rent": null,
+    "known_sales": null
   },
   "location": {
     "governorate": "الجيزة",
@@ -147,8 +149,8 @@
         "within_range": null,
         "income": null,
         "note": {
-          "ar": "لا توجد في النظام بيانات تكلفة بناء أو إهلاك",
-          "en": "The system holds no construction cost or depreciation data"
+          "ar": "لا توجد في النظام تكلفة بناء أو إهلاك موثقة لهذا النوع في هذه المدينة",
+          "en": "The system holds no sourced construction cost or depreciation for this type in this city"
         }
       }
     ]
@@ -332,8 +334,8 @@
         "within_range": null,
         "income": null,
         "note": {
-          "ar": "لا توجد في النظام بيانات تكلفة بناء أو إهلاك",
-          "en": "The system holds no construction cost or depreciation data"
+          "ar": "تكلفة البناء لا تُستخدم لتقدير الإيجار في النظام",
+          "en": "The system does not use building cost to estimate rent"
         }
       }
     ]
@@ -400,9 +402,9 @@
       "source_url": "https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208"
     }
   ],
-  "model_version": "20261226-014550-ad286f8e",
-  "data_updated_at": "2026-12-26T01:39:01",
-  "valued_at": "2026-12-27",
+  "model_version": "20261228-223243-1c373263",
+  "data_updated_at": "2026-12-29T00:30:47",
+  "valued_at": "2026-12-29",
   "disclaimer": {
     "ar": "تقدير استرشادي يساعد المقيّم، والقرار النهائي للجنة.",
     "en": "Indicative estimate to assist the appraiser. The final decision rests with the committee."

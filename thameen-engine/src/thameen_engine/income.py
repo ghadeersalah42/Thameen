@@ -7,6 +7,11 @@ from .config import ROOT
 
 GREATER_CAIRO = {"القاهرة", "الجيزة", "القليوبية"}
 RED_SEA = {"البحر الأحمر"}
+RATES_URL = "https://www.kaggle.com/datasets/abdoahmed77/egypt-hotels-dataset-from-booking-com-2026"
+MIN_HOTELS = 5
+# our city or governorate -> the place in config/hotel_rates.csv
+PLACES = {"القاهرة": "Cairo", "الجيزة": "Cairo", "القليوبية": "Cairo", "العين السخنة": "Ain Sokhna", "الغردقة": "Hurghada", "شرم الشيخ": "Sharm El Sheikh", "العلمين الجديدة": "El Alamein",
+          "مارينا العلمين": "El Alamein", "الساحل الشمالي": "El Alamein", "الإسكندرية": "Alexandria", "الأقصر": "Luxor", "أسوان": "Aswan", "المنيا": "Al Minya", "أسيوط": "Assyut", "سوهاج": "Sohag", "الفيوم": "Fayoum"}
 
 
 @functools.lru_cache(maxsize=1)
@@ -14,9 +19,32 @@ def _table():
     return pd.read_csv(ROOT / "config/income_assumptions.csv", encoding="utf-8")
 
 
-def assumptions(use_type, governorate=None, overrides=None, furnished=None):
+@functools.lru_cache(maxsize=1)
+def _rates():
+    return pd.read_csv(ROOT / "config/hotel_rates.csv").set_index(["place", "stars"])
+
+
+def advertised_rate(city, governorate, stars=None):
+    """Median advertised nightly rate of hotels of this class in this place, or None where the published average is the better source.
+
+    With a star rating: hotels of that rating in the place, or in all of Egypt where the place has fewer than MIN_HOTELS of them.
+    Without one: the place's own median, only where no published average covers the area. Greater Cairo and the Red Sea have one.
+    """
+    t, place = _rates(), PLACES.get(city) or PLACES.get(governorate)
+    if stars is None and (governorate in GREATER_CAIRO | RED_SEA):
+        return None
+    for where in (place, "all") if stars else (place,):
+        if (where, stars or 0) in t.index and t.at[(where, stars or 0), "hotels"] >= MIN_HOTELS:
+            r = t.loc[(where, stars or 0)]
+            return {"low": float(r.p25), "mid": float(r["median"]), "high": float(r.p75), "unit": "EGP/night", "status": "own_data", "source_url": RATES_URL,
+                    "note": f"Booking.com adverts: median of {int(r.hotels)} hotels{f' with {stars} stars' if stars else ''} in {'Egypt' if where == 'all' else where}, one room for two, one night (1 June 2026)"}
+    return None
+
+
+def assumptions(use_type, governorate=None, overrides=None, furnished=None, city=None, stars=None):
     t = _table()
     out = {}
+    measured = "cap_rate_unfurnished" in set(t[t.use_type == use_type].parameter)  # these rows come from the adverts; without them the published yield is used
     for r in t[t.use_type == use_type].itertuples():
         name = r.parameter
         if name.startswith(("adr_", "occupancy_")):
@@ -25,10 +53,13 @@ def assumptions(use_type, governorate=None, overrides=None, furnished=None):
                 continue
         if name.startswith("cap_rate_"):  # furniture raises the rent, so furnished homes have their own yield
             name, kind = "cap_rate", name.removeprefix("cap_rate_")
-            if kind != {"yes": "furnished", "partly": "partly"}.get(furnished, "unfurnished"):
+            if kind != ({"yes": "furnished", "partly": "partly"}.get(furnished, "unfurnished") if measured else "published"):
                 continue
         out[name] = {"low": r.low, "mid": r.mid, "high": r.high, "unit": r.unit, "status": r.status,
                      "source_url": r.source_url if isinstance(r.source_url, str) else None, "note": r.note}
+    rate = advertised_rate(city, governorate, stars) if use_type == "hotel" and city else None
+    if rate:
+        out["adr"] = rate
     for k, v in (overrides or {}).items():
         if k not in out:
             raise ValueError(f"unknown assumption: {k}")

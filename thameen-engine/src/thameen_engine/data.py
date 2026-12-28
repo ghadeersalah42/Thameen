@@ -104,7 +104,7 @@ def add_features(df):
     d = df.reset_index(drop=True).copy()
     num = lambda c: pd.to_numeric(d[c], errors="coerce").astype(float) if c in d else pd.Series(np.nan, d.index)
     f = pd.DataFrame({"log_area": np.log(num("area_m2")), "rooms": num("rooms"), "bathrooms": num("bathrooms"), "floor": num("floor"),
-                      "building_age": num("building_age"), "lat": num("lat"), "lon": num("lon")}, index=d.index)
+                      "building_age": num("building_age"), "outdoor": np.log1p(num("outdoor_area_m2") / num("area_m2")), "lat": num("lat"), "lon": num("lon")}, index=d.index)
     for name, codes in (("finishing", FINISHING), ("view", VIEW), ("furnished", FURNISHED), ("price_basis", BASIS)):
         f[name] = d[name].map(codes).astype(float) if name in d else np.nan
     f["days"] = (d.listing_date - pd.Timestamp("2026-01-01")).dt.days.astype(float)

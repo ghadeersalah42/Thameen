@@ -17,7 +17,7 @@ COLUMNS = {
     "price_per_m2": ["سعر المتر"], "payment_type": ["طريقة الدفع"], "down_payment": ["المقدم"],
     "installment_years": ["سنوات التقسيط"], "use_type": ["نوع الاستخدام"], "subtype": ["النوع الفرعي", "activity"],
     "area_m2": ["المساحة"], "rooms": ["الغرف"], "bathrooms": ["الحمامات"], "floor": ["الدور"],
-    "finishing": ["التشطيب"], "furnished": ["مفروش"], "view": ["الإطلالة"], "building_age": ["عمر المبنى"], "city": ["المدينة"],
+    "finishing": ["التشطيب"], "furnished": ["مفروش"], "view": ["الإطلالة"], "building_age": ["عمر المبنى"], "outdoor_area_m2": ["مساحة خارجية"], "city": ["المدينة"],
     "district": ["الحي", "المنطقة"], "compound": ["الكمبوند"], "lat": [], "lon": [],
     "description": ["الوصف"], "is_synthetic": [],
 }
@@ -33,7 +33,7 @@ VALUES = {
 ALLOWED = {"deal_type": DEAL_TYPES, "price_basis": PRICE_BASES, "payment_type": PAYMENT_TYPES, "use_type": USE_TYPES}
 HEADERS = {normalize(n): k for k, v in COLUMNS.items() for n in [k, *v]}
 NUMERIC = ["price_egp", "price_per_m2", "down_payment", "installment_years", "area_m2", "rooms", "bathrooms",
-           "floor", "building_age", "lat", "lon"]
+           "floor", "building_age", "outdoor_area_m2", "lat", "lon"]
 UNITS = {"فدان": 4200.83, "قيراط": 175.03}
 _PHONE = re.compile(r"(?:\+?20[\s-]?|0)1[0125](?:[\s-]?\d){8}")
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")

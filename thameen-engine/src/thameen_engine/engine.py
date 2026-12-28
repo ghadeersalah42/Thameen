@@ -8,7 +8,7 @@ import pandas as pd
 
 from . import comparables as cmp
 from . import income
-from .config import DATABASE_URL, DEAL_TYPES, FINISHING, FURNISHED, LABELS, LOGS, MIN_COMPARABLES, MIN_REAL_ROWS, MODELS, USE_TYPES, VIEW
+from .config import MIN_SIMILAR, DATABASE_URL, DEAL_TYPES, FINISHING, FURNISHED, LABELS, LOGS, MIN_COMPARABLES, MIN_REAL_ROWS, MODELS, USE_TYPES, VIEW
 from .data import add_features, load_ranges, load_training, places
 from .model import PriceContext, place_key
 from .train import load_current, subset
@@ -22,6 +22,9 @@ LEVEL_TEXT = {"h3": ("نفس الخلية الجغرافية", "same map cell"),
 # the published nightly rates come from branded or resort hotels, and the engine does not know the hotel's class
 HOTEL_CLASS_NOTE = {"ar": "سعر الليلة ونسبة الإشغال من فنادق كبيرة أو راقية، فالقيمة ممكن تكون أعلى من الحقيقي لو الفندق أبسط. دخّل سعر الليلة والإشغال الفعليين للفندق",
                     "en": "The nightly rate and occupancy come from large or upscale hotels, so the value can be too high for a simpler one. Enter the hotel's actual nightly rate and occupancy"}
+
+ADVERTISED_NOTE = {"ar": "سعر الليلة وسيط أسعار معلنة على Booking.com لفنادق المدينة أو نفس عدد النجوم، لليلة واحدة في يونيو 2026، ونسبة الإشغال من فنادق كبيرة. دخّل سعر الليلة والإشغال الفعليين للفندق",
+                   "en": "The nightly rate is the median advertised on Booking.com for hotels of the city or of the same star rating, for one night in June 2026, and the occupancy comes from large hotels. Enter the hotel's actual nightly rate and occupancy"}
 
 
 class InvalidProperty(ValueError):
@@ -80,6 +83,9 @@ class Engine:
         for k, codes in (("finishing", FINISHING), ("view", VIEW), ("furnished", FURNISHED)):
             if p.get(k) not in (None, *codes):
                 raise InvalidProperty(f"{k} must be one of {', '.join(codes)}")
+        stars = _num(p, "star_rating", 1, 5)
+        if stars is not None and (use != "hotel" or stars != int(stars)):
+            raise InvalidProperty("star_rating is a whole number from 1 to 5, for hotels only")
         lat, lon = _num(p, "lat", 21, 33), _num(p, "lon", 24, 38)
         compound = _text(p.get("compound"))
         if compound and (lat is None or lon is None):  # a known compound gives the point
@@ -91,7 +97,9 @@ class Engine:
         return {"use_type": use, "deal_type": deal, "city": city, "governorate": places().governorate.get(city),
                 "area_m2": _num(p, "area_m2", 1, 5e7, required=True), "subtype": p.get("subtype"), "rooms": _num(p, "rooms", 0, 5000),
                 "district": _text(p.get("district")), "compound": compound, "bathrooms": _num(p, "bathrooms", 0, 5000), "furnished": p.get("furnished") or ("no" if use == "residential" else None),  # unfurnished unless stated
+                "star_rating": None if stars is None else int(stars),
                 "floor": _num(p, "floor", -5, 200), "building_age": _num(p, "building_age", 0, 300),
+                "outdoor_area_m2": _num(p, "outdoor_area_m2", 0, 5e7) or None,  # 0 means none, which adverts leave unsaid
                 "finishing": p.get("finishing"), "view": p.get("view"), "price_basis": p.get("price_basis", "gov_offer" if use == "land" else "asking"),
                 "lat": lat, "lon": lon, "exact_location": exact, "geocode_precision": "exact" if exact else "city"}
 
@@ -125,6 +133,30 @@ class Engine:
         if len(near) < MIN_COMPARABLES:
             return out
         return {**out, "lat": float(near.lat.median()), "lon": float(near.lon.median()), "geocode_precision": "exact"}
+
+    def _city_level(self, s, place, m, ctx, at, p):
+        """(low, mid, high, adverts used) for a property given by its city, size and type only, or None.
+
+        The model learned from adverts that name their compound and point, so a question without them is pulled off the city's level
+        (cross-validation on training rows: home rents came out at 0.77 of the advert, offices at 0.93). The level is then taken from the
+        adverts of the same city, type and about the same size, which gives 0.98 to 1.00 and a smaller error. The model still says
+        how much each detail the user did give is worth against those adverts.
+        """
+        if s["district"] or s["compound"] or s["exact_location"]:
+            return None
+        d = ctx.df
+        d = d[(d.city == s["city"]) & (d.subtype == (s["subtype"] or place.get("subtype"))) & d.area_m2.between(0.75 * s["area_m2"], 1.33 * s["area_m2"])]
+        if s["use_type"] == "residential" and s["deal_type"] == "rent":
+            d = d[(d.furnished == "yes") == (s["furnished"] == "yes")]
+        if len(d) < MIN_SIMILAR:
+            return None
+        usual = {}
+        for f in ("rooms", "bathrooms", "floor", "outdoor_area_m2", "finishing", "view"):
+            if s[f] is not None and d[f].notna().any():
+                usual[f] = d[f].mode().iloc[0] if f in ("finishing", "view") else float(d[f].median())
+        f = float(p.mid) / float(m.predict_mid(pd.DataFrame([{**s, **place, **usual, "listing_date": at}]), ctx)[0])
+        mid, (lo, hi) = float(d.price_per_m2.median()), d.price_per_m2.quantile([0.1, 0.9])
+        return f * min(lo, mid * p.low / p.mid), f * mid, f * max(hi, mid * p.high / p.mid), len(d)
 
     def _reference(self, s):
         r = self.ranges[(self.ranges.city == s["city"]) & (self.ranges.use_type == s["use_type"]) & (self.ranges.deal_type == s["deal_type"])]
@@ -178,7 +210,10 @@ class Engine:
         place = self._typical_place(s, ctx.df)
         row = pd.DataFrame([{**s, **place, "listing_date": priced_at}])
         m = self.models[key]
-        p = m.predict(row, ctx).iloc[0]
+        p = m.predict(row, ctx).iloc[0].copy()
+        similar = self._city_level(s, place, m, ctx, priced_at, p) if basis == "real" and info.get("price_basis") == "asking" else None
+        if similar:
+            p["low"], p["mid"], p["high"] = similar[:3]
         out.update(status="ok", method="hedonic_model", price_per_m2=round(float(p.mid)),
                    **{f"value_{k}": round(float(p[k]) * s["area_m2"]) for k in ("low", "mid", "high")})
         expected = m.predict_known([c["id"] for c in out["comparables"]], ctx)
@@ -192,6 +227,9 @@ class Engine:
         if "lat" in place:
             out["confidence"]["reasons"].append({"ar": "مفيش موقع محدد، فالسعر محسوب عند نقطة وسط إعلانات المنطقة. تحديد الموقع بيحسّن الدقة",
                                                  "en": "No exact location was given, so the price is for the middle of the area's adverts. A map point makes it more accurate"})
+        if similar:
+            out["confidence"]["reasons"].append({"ar": f"الحي أو الكمبوند مش مكتوب، فمستوى السعر من {similar[3]} إعلان لنفس النوع ومساحة قريبة في المدينة",
+                                                 "en": f"No district or compound was given, so the price level comes from {similar[3]} adverts of the same type and about the same size in the city"})
         if "subtype" in place:
             out["confidence"]["reasons"].append({"ar": f"نوع الوحدة مش مكتوب، فافترضنا: {place['subtype']}", "en": "No kind of unit was given, so the most common one was assumed"})
         if "bathrooms" in place:
@@ -203,7 +241,7 @@ class Engine:
 
     def _income(self, out, s, rent, overrides):
         try:
-            a = income.assumptions(s["use_type"], s["governorate"], overrides, s["furnished"])
+            a = income.assumptions(s["use_type"], s["governorate"], overrides, s["furnished"], s["city"], s["star_rating"])
         except ValueError as e:
             raise InvalidProperty(str(e)) from None
         if not a or s["use_type"] == "land":  # the land rate is a government rent rule, not a market yield for a leased plot
@@ -219,7 +257,7 @@ class Engine:
         open_ = [k for k, x in a.items() if x["status"] == "assumption"]
         reasons = [{"ar": "القيمة محسوبة من الدخل، وليست من حالات بيع مثيلة.", "en": "The value comes from income, not from comparable sales."}]
         if any(a[k]["status"] != "appraiser" for k in ("adr", "occupancy") if k in a):
-            reasons.append(HOTEL_CLASS_NOTE)
+            reasons.append(ADVERTISED_NOTE if a.get("adr", {}).get("status") == "own_data" else HOTEL_CLASS_NOTE)
         if open_:
             reasons.append({"ar": "بعض الأرقام افتراضات من الفريق، ويجب أن يراجعها المقيّم.", "en": "Some figures are team assumptions the appraiser must review."})
         out.update(status="ok", method="income", data_basis="published_assumptions", assumptions=a, net_operating_income=round(v["noi"]),
@@ -293,7 +331,7 @@ def valuate(prop, **kw):
     out = _engine.valuate(prop, **kw)
     LOGS.mkdir(exist_ok=True)
     line = {"at": dt.datetime.now().isoformat(timespec="seconds"), "input": {k: prop.get(k) for k in (
-        "city", "area_m2", "subtype", "rooms", "bathrooms", "furnished", "floor", "finishing", "view", "building_age", "annual_rent", "assumptions")},
+        "city", "area_m2", "subtype", "rooms", "bathrooms", "furnished", "floor", "finishing", "view", "building_age", "outdoor_area_m2", "star_rating", "annual_rent", "assumptions")},
         "compound": out["compound"] if out["compound"] in _engine.compounds.get(out["city"], ()) else None,  # known names only, no free text
         **{k: out[k] for k in ("use_type", "deal_type", "status", "method", "data_basis", "value_low", "value_mid", "value_high", "model_version", "data_as_of")}}
     with _lock, open(LOGS / "audit.jsonl", "a", encoding="utf-8") as f:

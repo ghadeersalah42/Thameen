@@ -6,7 +6,7 @@ import pandas as pd
 
 from .config import DATABASE_URL, ROOT, TARGET_COVERAGE, USE_NAMES
 from .data import add_features, load_test, load_training
-from .metrics import LIMITS, psi, ratio_study
+from .metrics import IAAO_2026, LIMITS, psi, ratio_study
 from .model import PriceContext
 from .train import load_current, subset
 
@@ -48,6 +48,41 @@ def drift(url=DATABASE_URL):
     return out
 
 
+def _standard_2026(by_use):
+    """The same held-out prices against the 2026 edition: both its general and its emerging-market limits, and the two weakest points said openly."""
+    L = ["## نفس النتايج بنسخة المعيار الجديدة (سبتمبر 2026)", "",
+         "[معيار IAAO](https://www.iaao.org/wp-content/uploads/Standard_on_Ratio_Studies.pdf) اتحدّث: بقى فيه حد لكل نوع عقار، وحدود منفصلة للأسواق الناشئة (اللي مفيهاش بيانات بيع سابقة موثوقة ومتاحة). "
+         "**اعتبار مصر سوق ناشئة قرارنا إحنا مش قرار الوزارة**، والحد العام مكتوب جنبه دايمًا. والمعيار معمول لأسعار بيع فعلية وإحنا بنقيس على أسعار معلنة، فالنجاح هنا مؤشر مش شهادة.", "",
+         "| النوع | COD | الحد العام | حد السوق الناشئة | COD من غير القيم الشاذة (نسبتها) | VEI (المطلوب ±10%) |", "|---|---|---|---|---|---|"]
+
+    for name, r in by_use.items():
+        if not r["measurable"]:
+            continue
+        use, deal = name.rsplit("_", 1)
+        general, emerging = IAAO_2026[use]
+        mark = lambda ok: "العدد أقل من 30، مش حكم" if r["n"] < 30 else "ناجح" if ok else "لسه"
+        vei = "—" if r["vei"] is None else f"{r['vei']:+.0f}%: {mark(r['vei_ok'])}"
+        L.append(f"| {USE_NAMES[use][0]} {'بيع' if deal == 'sale' else 'إيجار'} | {r['cod']:.1f} ({r['n']} سعر) | {general}: {mark(r['cod'] <= general)} | {emerging}: {mark(r['cod'] <= emerging)} | "
+                 f"{r['cod_trimmed']:.1f} ({r['trimmed_share']:.1%}) | {vei} |")
+    return L + ["", "القيم الشاذة: برّه 1.5 من المدى الربيعي، وبحد أقصى 10% من العينة. النجاح محسوب على COD الكامل، مش على اللي من غير القيم الشاذة. "
+                "VEI بالسالب معناه إن العقار الغالي بيطلع أقل من سعره، والرخيص أعلى. بيتحسب ناجح لو نطاق الثقة بتاعه لمس ±10%.", ""]
+
+
+def _advert_check():
+    """What checking the adverts against their own words did, old and new model on the same rows (docs/advert_check.json)."""
+    f = ROOT / "docs/advert_check.json"
+    if not f.exists():
+        return []
+    L = ["## تأثير مراجعة الإعلانات (28/12/2026)", "",
+         "اتشالت الإعلانات اللي **كلامها هي نفسها** بيقول إن السعر مقدم أو تقسيط، أو إن المساحة أو السعر أو النوع غير المكتوب. القاعدة ما بتشوفش تقدير الموديل، واتطبقت على التدريب والاختبار بالتساوي. "
+         "فجزء من التحسّن جاي من إن مجموعة الاختبار نفسها بقت أنضف، والجدول بيفصل ده.", "",
+         "| النوع | COD الموديل القديم على كل الإعلانات | COD الموديل الجديد على كل الإعلانات | COD القديم على المراجَعة | COD الجديد على المراجَعة | العدد قبل/بعد |", "|---|---|---|---|---|---|"]
+    for name, r in json.loads(f.read_text(encoding="utf-8")).items():
+        use, deal = name.rsplit("_", 1)
+        L.append(f"| {USE_NAMES[use][0]} {'بيع' if deal == 'sale' else 'إيجار'} | " + " | ".join(f"{x['cod']:.1f}" for x in r) + f" | {r[0]['n']} / {r[2]['n']} |")
+    return L + [""]
+
+
 def report(result, meta):
     f = lambda s, k, pct=False: "—" if not s.get("measurable") else f"{100 * s[k]:.0f}%" if pct else f"{s[k]:.2f}"
     L = ["# تقرير الدقة بمعايير IAAO", "", f"إصدار الموديل: `{result['version']}`", "",
@@ -66,7 +101,7 @@ def report(result, meta):
                      f"{f(s, 'median_abs_error', True)} | {format(s['coverage'], '.0%') if 'coverage' in s else ''} |")
         ok = r["passes"]
         checks += ["", f"{label}: " + "، ".join(f"{k} {'ناجح' if v else 'لسه'}" for k, v in (("Median Ratio", ok["median_ratio"]), ("COD", ok["cod"]), ("PRD", ok["prd"]))) + "."]
-    L += checks + ["", "أي نوع مش ظاهر في الجدول مالوش ولا سعر حقيقي محجوز، فمفيش دقة نقدر نعلنها ليه.", "",
+    L += checks + ["", *_standard_2026(result["by_use"]), *_advert_check(), "أي نوع مش ظاهر في الجدول مالوش ولا سعر حقيقي محجوز، فمفيش دقة نقدر نعلنها ليه.", "",
           "## المراجعة المتقاطعة على بيانات التدريب", "", "| الموديل | الطريقة | الـ baseline COD | الموديل COD | الموديل Median | وسيط الخطأ |", "|---|---|---|---|---|---|"]
     names = {"known_area": "منطقة معروفة", "new_notice": "إعلان جديد بالكامل", "new_area": "مدينة جديدة بالكامل", "new_compound": "كمبوند جديد بالكامل", "time": "القديم يتوقع الأحدث"}
     for name, i in meta["models"].items():

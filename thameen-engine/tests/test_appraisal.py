@@ -54,7 +54,7 @@ def test_rental_value_is_per_year(svc, flat):
 
 def test_fields_without_data_are_declared(flat):
     unused = set(flat["market_value"]["inputs_not_used"])
-    assert {"street", "view", "floor", "year_built", "elevator", "structural_condition", "utilities"} <= unused and not unused & {"compound", "rooms", "area_m2", "city"}
+    assert {"street", "year_built", "elevator", "structural_condition", "utilities"} <= unused and not unused & {"compound", "rooms", "area_m2", "city", "floor", "view"}
 
 
 @pytest.mark.parametrize("p", [{"use_type": "residential", "area_m2": 120}, {"use_type": "commercial", "area_m2": 60}, {"use_type": "office", "area_m2": 200},
@@ -86,8 +86,13 @@ def test_actual_rent_is_used_for_market_value(svc):
     assert r["market_value"]["method"] == "income" and r["market_value"]["value_mid"] == 9_000_000
 
 
-def test_nearby_cities_must_be_similar(published):
-    r = published.appraise({"use_type": "office", "city": "بدر", "area_m2": 100}, as_of=AS_OF)  # auctions in Badr stopped at 45,000 per m2
+def test_nearby_cities_must_be_similar(published, monkeypatch):
+    badr = {"use_type": "office", "city": "بدر", "area_m2": 100}
+    own = published.appraise(badr, as_of=AS_OF)["market_value"]
+    assert own["method"] == "published_prices" and own["value_high"] <= 45_000 * 100  # completed office auctions in Badr itself
+    ranges = published.eng.ranges
+    monkeypatch.setattr(published.eng, "ranges", ranges[~((ranges.city == "بدر") & (ranges.use_type == "office") & ranges.ppm2_min.notna())])
+    r = published.appraise(badr, as_of=AS_OF)  # only the notice that auctions stopped at 45,000 per m2 is left
     assert r["status"] == "insufficient_data" and r["market_value"]["reasons"] and r["market_value"]["value_mid"] is None
     assert not published._similar("بدر", "القاهرة الجديدة", "office")
 
@@ -262,6 +267,21 @@ def test_second_approach_is_a_check_and_never_moves_the_value(svc, flat):
     assert hotel["market_value"]["approaches"][0]["role"] == "not_used" and "4-6-3" in llm.write_report(hotel)["text"] and "4-6-3" not in llm.write_report(flat)["text"]
 
 
+def test_factory_cost_is_a_check_and_never_moves_the_value(svc, monkeypatch):
+    p = {"use_type": "industrial", "city": "العاشر من رمضان", "area_m2": 1000}
+    v = svc.appraise(p, as_of=AS_OF)["market_value"]
+    c = v["approaches"][2]
+    assert c["role"] == "check" and c["value_mid"] == 33_000_000 and c["value_low"] < c["value_mid"] < c["value_high"]  # 11,000 / 0.5 + 11,000
+    assert any("egyin" in x["url"] for x in v["data_sources"]) and "أسلوب التكلفة: للمراجعة فقط" in llm.write_report(svc.appraise(p, as_of=AS_OF))["text"]
+    old = svc.appraise({**p, "year_built": int(AS_OF[:4]) - 25}, as_of=AS_OF)["market_value"]["approaches"][2]
+    assert old["value_mid"] == 27_500_000  # half of the building is worn, the land is not
+    monkeypatch.setattr("thameen_engine.costs.new_building", lambda *a, **k: None)
+    bare = svc.appraise(p, as_of=AS_OF)["market_value"]
+    assert (bare["value_low"], bare["value_mid"], bare["value_high"], bare["confidence"]) == (v["value_low"], v["value_mid"], v["value_high"], v["confidence"])
+    for other in ({**p, "city": "العبور"}, {**p, "use_type": "commercial"}):  # no sourced land price, or no sourced building cost
+        assert svc.appraise(other, as_of=AS_OF)["market_value"]["approaches"][2]["role"] == "not_used"
+
+
 def test_neighbours_must_be_alike(svc):
     """The guide widens the search to nearby areas with similar characteristics, not to any nearby area."""
     badr = svc.appraise({"use_type": "residential", "city": "بدر", "area_m2": 100}, as_of=AS_OF)  # no rents of its own, and dearer cities around it
@@ -397,3 +417,36 @@ def test_a_factory_in_upper_egypt_uses_the_official_offer_of_its_own_size(svc, c
     assert (v["status"], v["method"], v["confidence"]["level"]) == ("ok", "published_prices", "low")
     assert v["value_mid"] == pytest.approx(price * area)
     assert any("official offer price" in r["en"] for r in v["confidence"]["reasons"])
+
+
+def test_factory_land_uses_the_industrial_tariff_only(svc):
+    """Shops and flats pay many times the factory price for a plot in the same city, so neither may set the other's value."""
+    ask = lambda city, use: svc.appraise({"use_type": "land", "city": city, "area_m2": 3000, "subtype": use}, as_of="2026-12-28")
+    for city, price in (("بدر", 3695), ("برج العرب الجديدة", 2440)):
+        factory, shop = ask(city, "صناعي")["market_value"], ask(city, "تجاري")["market_value"]
+        assert factory["method"] == "published_prices" and factory["price_per_m2"] == price
+        assert shop["method"] == "hedonic_model" and shop["price_per_m2"] > 2 * price
+        assert not any("industrial" in (x["note"] or "") for x in shop["published_prices"])
+    none = ask("الزمالك", "صناعي")["market_value"]
+    assert none["status"] == "insufficient_data"
+
+
+def test_a_usufruct_fee_counts_for_its_own_activity_only(svc):
+    ask = lambda use: svc.appraise({"use_type": "land", "city": "حدائق أكتوبر", "area_m2": 16000, "subtype": use}, as_of="2026-12-28")["rental_value"]
+    club, shop = ask("نادي"), ask("تجاري")
+    assert club["method"] == "published_prices" and club["price_per_m2"] == 29  # EGP 478,674 a year for 16,506 m2
+    assert shop["method"] == "yield" and shop["price_per_m2"] > 10 * club["price_per_m2"]
+
+
+def test_a_detail_moves_the_price_only_where_enough_adverts_state_it(svc):
+    office = {"use_type": "office", "city": "القاهرة الجديدة", "area_m2": 120, "subtype": "مكتب"}
+    plain, stated = (svc.appraise(p, as_of=AS_OF)["market_value"] for p in (office, office | {"floor": 3, "view": "garden"}))
+    assert plain["value_mid"] == stated["value_mid"] and {"floor", "view"} <= set(stated["inputs_not_used"])
+    home = {"use_type": "residential", "city": "القاهرة الجديدة", "area_m2": 150, "subtype": "شقة", "rooms": 3, "bathrooms": 2}
+    ground, fifth = (svc.appraise(home | {"floor": f}, as_of=AS_OF)["market_value"] for f in (0, 5))
+    assert ground["value_mid"] != fifth["value_mid"] and "floor" not in ground["inputs_not_used"]
+
+
+def test_an_estimate_outside_the_completed_auctions_says_so(svc):
+    says = lambda use, city: any("المزادات الفعلية" in x["ar"] for x in svc.appraise({"use_type": use, "city": city, "area_m2": 45}, as_of=AS_OF)["market_value"]["confidence"]["reasons"])
+    assert says("office", "بدر") and not says("commercial", "العاشر من رمضان") and not says("office", "الإسكندرية")  # no auctions there

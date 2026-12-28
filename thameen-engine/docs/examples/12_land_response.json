@@ -14,6 +14,7 @@
     "outdoor_area_m2": null,
     "subtype": "تجاري إداري",
     "rooms": null,
+    "star_rating": null,
     "bathrooms": null,
     "floor": null,
     "total_floors": null,
@@ -25,7 +26,8 @@
     "furnished": null,
     "utilities": null,
     "features": null,
-    "annual_rent": null
+    "annual_rent": null,
+    "known_sales": null
   },
   "location": {
     "governorate": "القاهرة",
@@ -40,10 +42,10 @@
     "kind": "market_value",
     "currency": "EGP",
     "period": null,
-    "value_low": 20123632,
-    "value_mid": 53208289,
-    "value_high": 74306125,
-    "price_per_m2": 53208,
+    "value_low": 18632517,
+    "value_mid": 55673125,
+    "value_high": 84831952,
+    "price_per_m2": 55673,
     "monthly": null,
     "confidence": {
       "level": "medium",
@@ -53,16 +55,16 @@
       },
       "reasons": [
         {
-          "ar": "عرض النطاق 102% من القيمة المتوقعة",
-          "en": "Range width is 102% of the expected value"
+          "ar": "عرض النطاق 119% من القيمة المتوقعة",
+          "en": "Range width is 119% of the expected value"
         },
         {
           "ar": "5 حالات مثل من نفس المنطقة",
           "en": "5 comparables from the same area"
         },
         {
-          "ar": "وسيط عمر حالات المثل 13 يوم",
-          "en": "Median age of the comparables is 13 days"
+          "ar": "وسيط عمر حالات المثل 15 يوم",
+          "en": "Median age of the comparables is 15 days"
         }
       ]
     },
@@ -75,7 +77,7 @@
           "ar": "مستوى أسعار المنطقة",
           "en": "Price level of the area"
         },
-        "effect_pct": 55.7,
+        "effect_pct": 113.9,
         "range_pct": null
       },
       {
@@ -83,7 +85,7 @@
           "ar": "نوع النشاط",
           "en": "Type of activity"
         },
-        "effect_pct": 25.1,
+        "effect_pct": 24.7,
         "range_pct": null
       },
       {
@@ -91,7 +93,15 @@
           "ar": "الموقع الجغرافي",
           "en": "Geographic location"
         },
-        "effect_pct": 22.3,
+        "effect_pct": 13.4,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "النشاط التجاري",
+          "en": "Commercial activity"
+        },
+        "effect_pct": 12.3,
         "range_pct": null
       },
       {
@@ -99,15 +109,7 @@
           "ar": "البعد عن وسط القاهرة",
           "en": "Distance to central Cairo"
         },
-        "effect_pct": 13.6,
-        "range_pct": null
-      },
-      {
-        "name": {
-          "ar": "المساحة",
-          "en": "Area"
-        },
-        "effect_pct": 8.2,
+        "effect_pct": 6.1,
         "range_pct": null
       }
     ],
@@ -122,11 +124,27 @@
         "price_per_m2": 54025,
         "price_basis": "gov_offer",
         "date": "2025-12-13",
-        "adjustment_pct": 9.3,
-        "adjusted_price_per_m2": 59024,
+        "adjustment_pct": 10.7,
+        "adjusted_price_per_m2": 59829,
         "similarity": 0.907,
         "distance_km": 0.0,
         "source_url": "https://almalnews.com/2089134/"
+      },
+      {
+        "id": "37811c1e466dbd124378e9116b8befb52e77d2ac",
+        "city": "القاهرة الجديدة",
+        "district": "خدمات الأندلس 2/2، التجمع الثالث",
+        "compound": null,
+        "subtype": "تجاري",
+        "area_m2": 1100.0,
+        "price_per_m2": 76585,
+        "price_basis": "gov_offer",
+        "date": "2026-09-12",
+        "adjustment_pct": -13.1,
+        "adjusted_price_per_m2": 66524,
+        "similarity": 0.858,
+        "distance_km": 0.0,
+        "source_url": "https://www.osoulmisrmagazine.com/447737"
       },
       {
         "id": "adef471df6e00bda66c50b2d7f2c78e77ae6a9e4",
@@ -138,9 +156,9 @@
         "price_per_m2": 61875,
         "price_basis": "gov_offer",
         "date": "2026-12-14",
-        "adjustment_pct": -2.2,
-        "adjusted_price_per_m2": 60533,
-        "similarity": 0.802,
+        "adjustment_pct": -5.9,
+        "adjusted_price_per_m2": 58198,
+        "similarity": 0.801,
         "distance_km": 0.0,
         "source_url": "https://www.osoulmisrmagazine.com/454872"
       },
@@ -154,9 +172,9 @@
         "price_per_m2": 50000,
         "price_basis": "gov_offer",
         "date": "2026-12-14",
-        "adjustment_pct": 0.8,
-        "adjusted_price_per_m2": 50416,
-        "similarity": 0.774,
+        "adjustment_pct": 15.6,
+        "adjusted_price_per_m2": 57782,
+        "similarity": 0.773,
         "distance_km": 0.0,
         "source_url": "https://www.osoulmisrmagazine.com/454872"
       },
@@ -170,49 +188,33 @@
         "price_per_m2": 50265,
         "price_basis": "gov_offer",
         "date": "2026-12-14",
-        "adjustment_pct": 5.4,
-        "adjusted_price_per_m2": 52988,
+        "adjustment_pct": 19.9,
+        "adjusted_price_per_m2": 60260,
         "similarity": 0.768,
         "distance_km": 0.0,
         "source_url": "https://www.osoulmisrmagazine.com/454872"
-      },
-      {
-        "id": "a03eb67f57b78b50d2a95370327e6752f632b18e",
-        "city": "القاهرة الجديدة",
-        "district": "الحي الخامس بمشروع بيت الوطن بالامتداد الشرقي - قطعة 4",
-        "compound": null,
-        "subtype": "تجاري",
-        "area_m2": 2262.0,
-        "price_per_m2": 57530,
-        "price_basis": "gov_offer",
-        "date": "2026-11-05",
-        "adjustment_pct": -2.3,
-        "adjusted_price_per_m2": 56207,
-        "similarity": 0.729,
-        "distance_km": 0.0,
-        "source_url": "https://www.osoulmisrmagazine.com/451829"
       }
     ],
     "comparables_level": "area",
     "comparables_summary": {
       "count": 5,
-      "mean": 54739,
+      "mean": 58550,
       "median": 54025,
       "min": 50000,
-      "max": 61875,
+      "max": 76585,
       "p10": 50106,
-      "p90": 60137
+      "p90": 70701
     },
     "area_prices": {
       "scope": "city",
       "name": "القاهرة الجديدة",
-      "count": 11,
-      "mean": 44318,
-      "median": 44105,
-      "min": 23900,
-      "max": 62545,
-      "p10": 26520,
-      "p90": 61875,
+      "count": 18,
+      "mean": 43976,
+      "median": 40898,
+      "min": 8165,
+      "max": 96755,
+      "p10": 21692,
+      "p90": 66757,
       "from": "2026-01-12",
       "to": "2026-12-14"
     },
@@ -235,22 +237,29 @@
         "name": "Osoul Misr (news)",
         "url": "https://www.osoulmisrmagazine.com",
         "price_basis": "gov_offer",
-        "records": 137,
+        "records": 296,
         "latest_date": "2026-12-14"
-      },
-      {
-        "name": "Al-Eqaria (news)",
-        "url": "https://www.aleqaria.com.eg",
-        "price_basis": "gov_offer",
-        "records": 21,
-        "latest_date": "2026-12-03"
       },
       {
         "name": "Al Mal (news)",
         "url": "https://almalnews.com",
         "price_basis": "gov_offer",
-        "records": 15,
+        "records": 88,
         "latest_date": "2026-11-16"
+      },
+      {
+        "name": "Al-Eqaria (news)",
+        "url": "https://www.aleqaria.com.eg",
+        "price_basis": "gov_offer",
+        "records": 24,
+        "latest_date": "2026-12-03"
+      },
+      {
+        "name": "Al-Eqaria (news)",
+        "url": "https://aleqaria.com.eg",
+        "price_basis": "gov_offer",
+        "records": 16,
+        "latest_date": "2026-03-12"
       },
       {
         "name": "Egypt Telegraph (news)",
@@ -260,32 +269,18 @@
         "latest_date": "2026-01-20"
       },
       {
+        "name": "Al Mal (news)",
+        "url": "https://almalnews.com",
+        "price_basis": "realized",
+        "records": 4,
+        "latest_date": "2026-11-28"
+      },
+      {
         "name": "EgyIn (news)",
         "url": "https://www.egyin.com/article/160697/",
         "price_basis": "gov_offer",
         "records": 4,
         "latest_date": "2026-11-16"
-      },
-      {
-        "name": "Al Mal (news)",
-        "url": "https://almalnews.com/2140627/",
-        "price_basis": "realized",
-        "records": 1,
-        "latest_date": "2026-10-11"
-      },
-      {
-        "name": "Al Mal (news)",
-        "url": "https://almalnews.com/2142008/",
-        "price_basis": "realized",
-        "records": 1,
-        "latest_date": "2026-10-18"
-      },
-      {
-        "name": "Al Mal (news)",
-        "url": "https://almalnews.com/2150249/",
-        "price_basis": "realized",
-        "records": 1,
-        "latest_date": "2026-11-28"
       },
       {
         "name": "EgyIn (news)",
@@ -300,6 +295,13 @@
         "price_basis": "gov_offer",
         "records": 1,
         "latest_date": "2026-11-16"
+      },
+      {
+        "name": "Sada El Balad (news)",
+        "url": "https://www.elbalad.news/6895456",
+        "price_basis": "gov_offer",
+        "records": 1,
+        "latest_date": "2026-03-08"
       }
     ],
     "inputs_not_used": [],
@@ -308,9 +310,9 @@
       {
         "approach": "market",
         "role": "basis",
-        "value_low": 20123632,
-        "value_mid": 53208289,
-        "value_high": 74306125,
+        "value_low": 18632517,
+        "value_mid": 55673125,
+        "value_high": 84831952,
         "difference_pct": null,
         "within_range": null,
         "income": null,
@@ -340,8 +342,8 @@
         "within_range": null,
         "income": null,
         "note": {
-          "ar": "لا توجد في النظام بيانات تكلفة بناء أو إهلاك",
-          "en": "The system holds no construction cost or depreciation data"
+          "ar": "لا توجد في النظام تكلفة بناء أو إهلاك موثقة لهذا النوع في هذه المدينة",
+          "en": "The system holds no sourced construction cost or depreciation for this type in this city"
         }
       }
     ]
@@ -351,14 +353,14 @@
     "kind": "rental_value",
     "currency": "EGP",
     "period": "year",
-    "value_low": 1006182,
-    "value_mid": 2660414,
-    "value_high": 3715306,
-    "price_per_m2": 2660,
+    "value_low": 931626,
+    "value_mid": 2783656,
+    "value_high": 4241598,
+    "price_per_m2": 2784,
     "monthly": {
-      "value_low": 83848,
-      "value_mid": 221701,
-      "value_high": 309609
+      "value_low": 77636,
+      "value_mid": 231971,
+      "value_high": 353466
     },
     "confidence": {
       "level": "low",
@@ -402,7 +404,7 @@
           "ar": "مستوى أسعار المنطقة",
           "en": "Price level of the area"
         },
-        "effect_pct": 55.7,
+        "effect_pct": 113.9,
         "range_pct": null
       },
       {
@@ -410,7 +412,7 @@
           "ar": "نوع النشاط",
           "en": "Type of activity"
         },
-        "effect_pct": 25.1,
+        "effect_pct": 24.7,
         "range_pct": null
       },
       {
@@ -418,15 +420,15 @@
           "ar": "الموقع الجغرافي",
           "en": "Geographic location"
         },
-        "effect_pct": 22.3,
+        "effect_pct": 13.4,
         "range_pct": null
       },
       {
         "name": {
-          "ar": "البعد عن وسط القاهرة",
-          "en": "Distance to central Cairo"
+          "ar": "النشاط التجاري",
+          "en": "Commercial activity"
         },
-        "effect_pct": 13.6,
+        "effect_pct": 12.3,
         "range_pct": null
       }
     ],
@@ -452,22 +454,29 @@
         "name": "Osoul Misr (news)",
         "url": "https://www.osoulmisrmagazine.com",
         "price_basis": "gov_offer",
-        "records": 137,
+        "records": 296,
         "latest_date": "2026-12-14"
-      },
-      {
-        "name": "Al-Eqaria (news)",
-        "url": "https://www.aleqaria.com.eg",
-        "price_basis": "gov_offer",
-        "records": 21,
-        "latest_date": "2026-12-03"
       },
       {
         "name": "Al Mal (news)",
         "url": "https://almalnews.com",
         "price_basis": "gov_offer",
-        "records": 15,
+        "records": 88,
         "latest_date": "2026-11-16"
+      },
+      {
+        "name": "Al-Eqaria (news)",
+        "url": "https://www.aleqaria.com.eg",
+        "price_basis": "gov_offer",
+        "records": 24,
+        "latest_date": "2026-12-03"
+      },
+      {
+        "name": "Al-Eqaria (news)",
+        "url": "https://aleqaria.com.eg",
+        "price_basis": "gov_offer",
+        "records": 16,
+        "latest_date": "2026-03-12"
       },
       {
         "name": "Egypt Telegraph (news)",
@@ -477,32 +486,18 @@
         "latest_date": "2026-01-20"
       },
       {
+        "name": "Al Mal (news)",
+        "url": "https://almalnews.com",
+        "price_basis": "realized",
+        "records": 4,
+        "latest_date": "2026-11-28"
+      },
+      {
         "name": "EgyIn (news)",
         "url": "https://www.egyin.com/article/160697/",
         "price_basis": "gov_offer",
         "records": 4,
         "latest_date": "2026-11-16"
-      },
-      {
-        "name": "Al Mal (news)",
-        "url": "https://almalnews.com/2140627/",
-        "price_basis": "realized",
-        "records": 1,
-        "latest_date": "2026-10-11"
-      },
-      {
-        "name": "Al Mal (news)",
-        "url": "https://almalnews.com/2142008/",
-        "price_basis": "realized",
-        "records": 1,
-        "latest_date": "2026-10-18"
-      },
-      {
-        "name": "Al Mal (news)",
-        "url": "https://almalnews.com/2150249/",
-        "price_basis": "realized",
-        "records": 1,
-        "latest_date": "2026-11-28"
       },
       {
         "name": "EgyIn (news)",
@@ -517,6 +512,13 @@
         "price_basis": "gov_offer",
         "records": 1,
         "latest_date": "2026-11-16"
+      },
+      {
+        "name": "Sada El Balad (news)",
+        "url": "https://www.elbalad.news/6895456",
+        "price_basis": "gov_offer",
+        "records": 1,
+        "latest_date": "2026-03-08"
       },
       {
         "name": "Masrawy (news)",
@@ -546,9 +548,9 @@
       {
         "approach": "income",
         "role": "basis",
-        "value_low": 1006182,
-        "value_mid": 2660414,
-        "value_high": 3715306,
+        "value_low": 931626,
+        "value_mid": 2783656,
+        "value_high": 4241598,
         "difference_pct": null,
         "within_range": null,
         "income": null,
@@ -567,16 +569,16 @@
         "within_range": null,
         "income": null,
         "note": {
-          "ar": "لا توجد في النظام بيانات تكلفة بناء أو إهلاك",
-          "en": "The system holds no construction cost or depreciation data"
+          "ar": "تكلفة البناء لا تُستخدم لتقدير الإيجار في النظام",
+          "en": "The system does not use building cost to estimate rent"
         }
       }
     ]
   },
   "market_indicators": [],
-  "model_version": "20261226-014550-ad286f8e",
-  "data_updated_at": "2026-12-26T01:39:01",
-  "valued_at": "2026-12-27",
+  "model_version": "20261228-223243-1c373263",
+  "data_updated_at": "2026-12-29T00:30:47",
+  "valued_at": "2026-12-29",
   "disclaimer": {
     "ar": "تقدير استرشادي يساعد المقيّم، والقرار النهائي للجنة.",
     "en": "Indicative estimate to assist the appraiser. The final decision rests with the committee."

@@ -38,6 +38,7 @@ listings = Table(
     Column("finishing", String(20)),
     Column("view", String(20)),
     Column("building_age", Integer),
+    Column("outdoor_area_m2", Float),
     Column("governorate", String(60)),
     Column("city", String(80), nullable=False),
     Column("district", String(200)),
@@ -113,8 +114,12 @@ def init_db(url=DATABASE_URL):
         if pg:
             c.execute(text("CREATE EXTENSION IF NOT EXISTS postgis"))
         metadata.create_all(c)
-        if "furnished" not in {x["name"] for x in inspect(c).get_columns("listings")}:  # database made before this column
-            c.execute(text("ALTER TABLE listings ADD COLUMN furnished VARCHAR(8)"))
+        have = {x["name"] for x in inspect(c).get_columns("listings")}
+        for name, kind in (("furnished", "VARCHAR(8)"), ("outdoor_area_m2", "FLOAT")):  # database made before these columns
+            if name not in have:
+                c.execute(text(f"ALTER TABLE listings ADD COLUMN {name} {kind}"))
+                if not pg:  # the view keeps the columns it had when it was made
+                    c.execute(text("DROP VIEW IF EXISTS listings_train"))
         old = [x["name"] for x in inspect(c).get_check_constraints("listings") if x["name"] == "ck_payment_type" and "unknown" not in x["sqltext"]]
         if old and pg:  # database made before payment_type could be unknown
             c.execute(text("ALTER TABLE listings DROP CONSTRAINT ck_payment_type"))

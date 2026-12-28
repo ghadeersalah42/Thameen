@@ -2,7 +2,7 @@
 حدائق العاصمة,commercial,sale,realized,171000,330000,18,38,2026-11-29,https://www.egyin.com/article/163549/,"auction: 7 shops, total above EGP 30.322m"
 أكتوبر الجديدة,commercial,sale,realized,55000,147000,10,66,2026-09-30,https://www.egyin.com/article/150697/,auction: 10 shops; article date
 أكتوبر الجديدة,office,sale,realized,16100,35000,30,51,2026-09-30,https://www.egyin.com/article/150697/,auction: 4 office units; article date
-العاشر من رمضان,land,sale,gov_offer,3300,3300,,,2026-07-01,https://www.egyin.com/article/161980/,"industrial land, Cabinet decision 66/2026, city-wide price"
+العاشر من رمضان,land,sale,gov_offer,3300,3300,,,2026-07-01,https://www.egyin.com/article/161980/,"activity: صناعي; industrial land, Cabinet decision 66/2026, city-wide price"
 المنصورة الجديدة,residential,sale,gov_offer,28000,28000,360,504,2026-11-13,https://www.masrawy.com/news/realestate-news/details/2026/11/13/3078197,"Beitak fi Misr phase 3, Egyptians abroad, USD price with EGP equivalent: زاهية, semi-finished"
 المنصورة الجديدة,residential,sale,gov_offer,36630,36630,360,504,2026-11-13,https://www.masrawy.com/news/realestate-news/details/2026/11/13/3078197,"Beitak fi Misr phase 3, Egyptians abroad, USD price with EGP equivalent: زاهية, fully finished"
 العلمين الجديدة,residential,sale,gov_offer,23900,23900,104,154,2026-11-13,https://www.masrawy.com/news/realestate-news/details/2026/11/13/3078197,"Beitak fi Misr phase 3, Egyptians abroad, USD price with EGP equivalent: ديارنا"
@@ -98,8 +98,8 @@
 6 أكتوبر,office,sale,market_avg,70000,325000,,,2026-07-07,https://www.knightfrank.ae/newsroom/article/2026/7/cairo-office-market-review-h2-2025,"Knight Frank, Q2 2026 office sales: range across the district"
 القاهرة الجديدة,residential,sale,market_avg,85150,85150,,,2026-01-01,https://www.knightfrank.com/content-assets/f9012b7bd3784465a422696389146099/africa-report-2026-27.pdf,"Knight Frank Africa Report 2026/27: average apartment price; exact quarter not stated, so the date is approximate"
 الشيخ زايد,residential,sale,market_avg,102000,102000,,,2026-01-01,https://www.knightfrank.com/content-assets/f9012b7bd3784465a422696389146099/africa-report-2026-27.pdf,"Knight Frank Africa Report 2026/27: New Zayed average; exact quarter not stated, so the date is approximate"
-6 أكتوبر,land,sale,market_avg,10000,10000,,,2026-01-01,https://www.knightfrank.com/content-assets/f9012b7bd3784465a422696389146099/africa-report-2026-27.pdf,Knight Frank Africa Report 2026/27: average industrial land; date approximate
-العاشر من رمضان,land,sale,market_avg,11000,11000,,,2026-01-01,https://www.knightfrank.com/content-assets/f9012b7bd3784465a422696389146099/africa-report-2026-27.pdf,Knight Frank Africa Report 2026/27: average industrial land; date approximate
+6 أكتوبر,land,sale,market_avg,10000,10000,,,2026-01-01,https://www.knightfrank.com/content-assets/f9012b7bd3784465a422696389146099/africa-report-2026-27.pdf,activity: صناعي; Knight Frank Africa Report 2026/27: average industrial land; date approximate
+العاشر من رمضان,land,sale,market_avg,11000,11000,,,2026-01-01,https://www.knightfrank.com/content-assets/f9012b7bd3784465a422696389146099/africa-report-2026-27.pdf,activity: صناعي; Knight Frank Africa Report 2026/27: average industrial land; date approximate
 القاهرة الجديدة,office,rent,market_avg,1508,1508,,,2026-06-30,https://circleheadquarters.com/guides/office-rents-in-egypt/,"Knight Frank Q2 2026 Grade A business parks, USD 348/m2/year at the 51.99 rate implied by the same source; monthly EGP"
 الشيخ زايد,office,rent,market_avg,1534,1534,,,2026-06-30,https://circleheadquarters.com/guides/office-rents-in-egypt/,"Knight Frank Q2 2026 Grade A business parks, West Cairo, USD 354/m2/year at the 51.99 rate implied by the same source; monthly EGP"
 الشيخ زايد,commercial,sale,realized,94982,94982,,,2026-09-30,https://ir.bonyanegypt.com/files/Bonyan%20Earnings%20Release%20-%209M%202026%20-%20English%20-%2011112026.pdf,"Bonyan, Walk of Cairo: 5 units sold Jan-Sep 2026, 1,674 m2 in total for EGP 159m present value (p.4). Mostly basement: 2 storage and 3 office units, so below street-level shops"
@@ -140,3 +140,74 @@
 بني سويف,industrial,sale,gov_offer,12010,12010,432,648,2026-10-18,https://www.egyin.com/article/154510/,"Industrial Development Authority, Bayad El Arab complex: 28 ready units; price set by the authority, not a market sale; payment terms not stated"
 الفيوم الجديدة,industrial,sale,gov_offer,11090,11090,648,648,2026-10-18,https://www.egyin.com/article/154520/,"Industrial Development Authority, Fayoum metal-structure complex: 3 ready units; price set by the authority, not a market sale; payment terms not stated"
 الفيوم الجديدة,industrial,sale,gov_offer,32345,32345,48,48,2026-10-18,https://www.egyin.com/article/154516/,"Industrial Development Authority, Fayoum concrete complex: 45 ready units; price set by the authority, not a market sale; payment terms not stated"
+المنيا الجديدة,residential,sale,gov_offer,16900,16900,104,154,2026-01-18,https://www.osoulmisrmagazine.com/428101,"Diyarna, New Urban Communities Authority: finished flats, official price per m2"
+بدر,residential,sale,gov_offer,18300,18300,104,154,2026-01-18,https://www.osoulmisrmagazine.com/428101,"Diyarna, New Urban Communities Authority: finished flats, official price per m2"
+برج العرب الجديدة,residential,sale,gov_offer,17700,17700,104,154,2026-01-18,https://www.osoulmisrmagazine.com/428101,"Diyarna, New Urban Communities Authority: finished flats, official price per m2"
+بني سويف الجديدة,residential,sale,gov_offer,17000,17000,104,154,2026-01-18,https://www.osoulmisrmagazine.com/428101,"Diyarna, New Urban Communities Authority: finished flats, official price per m2"
+سوهاج الجديدة,residential,sale,gov_offer,16500,16500,104,154,2026-01-18,https://www.osoulmisrmagazine.com/428101,"Diyarna, New Urban Communities Authority: finished flats, official price per m2"
+15 مايو,residential,sale,gov_offer,18400,18400,104,154,2026-01-18,https://www.osoulmisrmagazine.com/428101,"Diyarna, New Urban Communities Authority: finished flats, official price per m2"
+السادات,residential,sale,gov_offer,17500,17500,104,154,2026-01-18,https://www.osoulmisrmagazine.com/428101,"Diyarna, New Urban Communities Authority: finished flats, official price per m2"
+السويس الجديدة,residential,sale,gov_offer,17500,17500,104,154,2026-01-18,https://www.osoulmisrmagazine.com/428101,"Diyarna, New Urban Communities Authority: finished flats, official price per m2"
+العبور الجديدة,residential,sale,gov_offer,18700,18700,104,154,2026-01-18,https://www.osoulmisrmagazine.com/428101,"Diyarna, New Urban Communities Authority: finished flats, official price per m2"
+دمياط الجديدة,residential,sale,gov_offer,21500,21500,104,154,2026-01-18,https://www.osoulmisrmagazine.com/428101,"Diyarna, New Urban Communities Authority: finished flats, official price per m2"
+قنا الجديدة,residential,sale,gov_offer,15900,15900,104,154,2026-01-18,https://www.osoulmisrmagazine.com/428101,"Diyarna, New Urban Communities Authority: finished flats, official price per m2"
+ناصر الجديدة,residential,sale,gov_offer,16000,16000,104,154,2026-01-18,https://www.osoulmisrmagazine.com/428101,"Diyarna, New Urban Communities Authority: finished flats, official price per m2"
+العلمين الجديدة,residential,sale,gov_offer,19000,19000,104,154,2026-01-18,https://www.osoulmisrmagazine.com/428101,"Diyarna, New Urban Communities Authority: finished flats, official price per m2"
+أكتوبر الجديدة,residential,sale,gov_offer,18500,18500,104,154,2026-01-18,https://www.osoulmisrmagazine.com/428101,"Diyarna, New Urban Communities Authority: finished flats, official price per m2"
+حدائق أكتوبر,residential,sale,gov_offer,22000,22000,104,154,2026-01-18,https://www.osoulmisrmagazine.com/428101,"Diyarna, New Urban Communities Authority: finished flats, official price per m2"
+أسيوط الجديدة,residential,sale,gov_offer,16830,16830,117,117,2025-10-08,https://www.elbalad.news/6724584,"Diyarna, New Urban Communities Authority: price of one flat size"
+قنا الجديدة,residential,sale,gov_offer,16854,16854,104,104,2025-10-08,https://www.elbalad.news/6724584,"Diyarna, New Urban Communities Authority: price of one flat size"
+سوهاج الجديدة,residential,sale,gov_offer,17490,17490,104,104,2025-10-08,https://www.elbalad.news/6724584,"Diyarna, New Urban Communities Authority: price of one flat size"
+القاهرة الجديدة,residential,sale,gov_offer,20400,20400,117,117,2025-10-08,https://www.elbalad.news/6724584,"Diyarna, New Urban Communities Authority: price of one flat size"
+دمياط الجديدة,residential,sale,gov_offer,18258,18258,117,117,2025-10-08,https://www.elbalad.news/6724584,"Diyarna, New Urban Communities Authority: price of one flat size"
+6 أكتوبر,residential,sale,gov_offer,13700,17810,70,80,2026-11-15,https://www.elbalad.news/7182206,Engineers Syndicate flats: starting price semi-finished to fully finished
+حدائق أكتوبر,land,sale,gov_offer,5550,5550,,,2026-09-10,https://www.banker.news/151847,أراضي سكنية للأفراد - منصة مسكن
+السادات,land,sale,gov_offer,4750,4750,,,2026-09-10,https://www.banker.news/151847,أراضي سكنية للأفراد - منصة مسكن
+حدائق العاشر,land,sale,gov_offer,6270,6270,,,2026-09-10,https://www.banker.news/151847,أراضي سكنية للأفراد - منصة مسكن
+السويس الجديدة,land,sale,gov_offer,3405,3405,,,2026-09-10,https://www.banker.news/151847,أراضي سكنية للأفراد - منصة مسكن
+برج العرب الجديدة,land,sale,gov_offer,4580,4580,,,2026-09-10,https://www.banker.news/151847,أراضي سكنية للأفراد - منصة مسكن
+الفيوم الجديدة,land,sale,gov_offer,4410,4410,,,2026-09-10,https://www.banker.news/151847,أراضي سكنية للأفراد - منصة مسكن
+بني سويف الجديدة,land,sale,gov_offer,3280,3280,,,2026-09-10,https://www.banker.news/151847,أراضي سكنية للأفراد - منصة مسكن
+أسوان الجديدة,land,sale,gov_offer,4165,4165,,,2026-09-10,https://www.banker.news/151847,أراضي سكنية للأفراد - منصة مسكن
+أخميم الجديدة,land,sale,gov_offer,2270,2270,,,2026-09-10,https://www.banker.news/151847,أراضي سكنية للأفراد - منصة مسكن
+القاهرة الجديدة,land,sale,gov_offer,6435,8520,,,2026-08-20,https://enterpriseam.com/egypt/2026/08/20/govt-raises-industrial-land-prices-again-as-it-widens-payment-and-tenure-options/,"activity: صناعي; industrial land, Cabinet decision 66/2026, city-wide price; the higher price is Qatameya"
+بدر,land,sale,gov_offer,3695,3695,,,2026-08-20,https://enterpriseam.com/egypt/2026/08/20/govt-raises-industrial-land-prices-again-as-it-widens-payment-and-tenure-options/,"activity: صناعي; industrial land, Cabinet decision 66/2026, city-wide price"
+15 مايو,land,sale,gov_offer,3165,3180,,,2026-08-20,https://enterpriseam.com/egypt/2026/08/20/govt-raises-industrial-land-prices-again-as-it-widens-payment-and-tenure-options/,"activity: صناعي; industrial land, Cabinet decision 66/2026, city-wide price"
+الشروق,land,sale,gov_offer,3695,3695,,,2026-08-20,https://enterpriseam.com/egypt/2026/08/20/govt-raises-industrial-land-prices-again-as-it-widens-payment-and-tenure-options/,"activity: صناعي; industrial land, Cabinet decision 66/2026, city-wide price"
+6 أكتوبر,land,sale,gov_offer,3220,3220,,,2026-08-20,https://enterpriseam.com/egypt/2026/08/20/govt-raises-industrial-land-prices-again-as-it-widens-payment-and-tenure-options/,"activity: صناعي; industrial land, Cabinet decision 66/2026, city-wide price"
+أكتوبر الجديدة,land,sale,gov_offer,3270,3270,,,2026-08-20,https://enterpriseam.com/egypt/2026/08/20/govt-raises-industrial-land-prices-again-as-it-widens-payment-and-tenure-options/,"activity: صناعي; industrial land, Cabinet decision 66/2026, city-wide price"
+برج العرب الجديدة,land,sale,gov_offer,2440,2440,,,2026-08-20,https://enterpriseam.com/egypt/2026/08/20/govt-raises-industrial-land-prices-again-as-it-widens-payment-and-tenure-options/,"activity: صناعي; industrial land, Cabinet decision 66/2026, city-wide price"
+العلمين الجديدة,land,sale,gov_offer,2965,2965,,,2026-08-20,https://enterpriseam.com/egypt/2026/08/20/govt-raises-industrial-land-prices-again-as-it-widens-payment-and-tenure-options/,"activity: صناعي; industrial land, Cabinet decision 66/2026, city-wide price"
+الفيوم الجديدة,land,sale,gov_offer,2200,2200,,,2026-08-20,https://enterpriseam.com/egypt/2026/08/20/govt-raises-industrial-land-prices-again-as-it-widens-payment-and-tenure-options/,"activity: صناعي; industrial land, Cabinet decision 66/2026, city-wide price"
+بني سويف الجديدة,land,sale,gov_offer,2245,2245,,,2026-08-20,https://enterpriseam.com/egypt/2026/08/20/govt-raises-industrial-land-prices-again-as-it-widens-payment-and-tenure-options/,"activity: صناعي; industrial land, Cabinet decision 66/2026, city-wide price"
+الفشن الجديدة,land,sale,gov_offer,2160,2160,,,2026-08-20,https://enterpriseam.com/egypt/2026/08/20/govt-raises-industrial-land-prices-again-as-it-widens-payment-and-tenure-options/,"activity: صناعي; industrial land, Cabinet decision 66/2026, city-wide price"
+المنيا الجديدة,land,sale,gov_offer,1720,1720,,,2026-08-20,https://enterpriseam.com/egypt/2026/08/20/govt-raises-industrial-land-prices-again-as-it-widens-payment-and-tenure-options/,"activity: صناعي; industrial land, Cabinet decision 66/2026, city-wide price"
+السادات,land,sale,gov_offer,1800,2500,,,2026-11-22,https://www.egyin.com/article/161978/,"activity: صناعي; industrial land, official price"
+السادات,land,sale,market_avg,4500,7500,,,2026-11-22,https://www.egyin.com/article/161978/,"activity: صناعي; industrial land, free market range"
+السادات,industrial,sale,market_avg,19000,19000,,,2026-11-22,https://www.egyin.com/article/161978/,"ready factories, average price per m2; sample size not given"
+المنيا,industrial,sale,gov_offer,7080,7080,432,792,2026-10-18,https://www.egyin.com/article/154522/,"Industrial Development Authority, El Mathara complex: 19 ready units"
+العاشر من رمضان,industrial,sale,realized,24732,24732,702,702,2026-10-28,https://www.iskanmisr.com/88509/,"auction: 11 workshops of 702 m2 sold for more than EGP 190,979,000 in total. Average, so slightly low"
+أخميم الجديدة,commercial,sale,realized,50100,50100,33,33,2026-10-12,https://www.iskanmisr.com/88357/,auction: one shop
+حدائق العاصمة,commercial,sale,realized,112000,311000,17,35,2026-09-23,https://www.iskanmisr.com/88205/,auction: 6 shops
+الشروق,commercial,sale,realized,122000,462000,,,2026-08-12,https://www.cairo24.com/2475533,auction: shops
+القاهرة الجديدة,land,rent,gov_offer,83.3333,83.3333,4200,4200,2026-08-10,https://www.osoulmisrmagazine.com/445140,"activity: تجاري ترفيهي; usufruct, yearly fee EGP 4,200,000 for 4,200 m2"
+القاهرة الجديدة,land,rent,gov_offer,83.3333,83.3333,7960,7960,2026-09-12,https://www.osoulmisrmagazine.com/447737,"activity: تجاري ترفيهي; usufruct, yearly fee EGP 7,960,000 for 7,960 m2"
+القاهرة الجديدة,land,rent,gov_offer,416.6667,416.6667,1935,1935,2026-12-10,https://www.osoulmisrmagazine.com/454545,"activity: نادي; usufruct, yearly fee EGP 9,675,000 for 1,935 m2"
+حدائق أكتوبر,land,rent,gov_offer,2.4167,2.4167,16506,16506,2026-08-10,https://www.osoulmisrmagazine.com/445140,"activity: نادي; usufruct, yearly fee EGP 478,674 for 16,506 m2"
+15 مايو,land,rent,gov_offer,4.6251,4.6251,525,525,2026-09-12,https://www.osoulmisrmagazine.com/447737,"activity: ترفيهي; usufruct, yearly fee EGP 29,138 for 525 m2"
+السادات,land,rent,gov_offer,6.875,6.875,6815,6815,2026-10-07,https://www.osoulmisrmagazine.com/449662,"activity: تجاري; usufruct, yearly fee EGP 562,238 for 6,815 m2"
+غرب قنا الجديدة,land,rent,gov_offer,1.5417,1.5417,3102,3102,2026-11-08,https://www.osoulmisrmagazine.com/452115,"activity: نادي; usufruct, yearly fee EGP 57,387 for 3,102 m2"
+العاشر من رمضان,commercial,sale,realized,56500,77000,15.64,44.82,2025-12-01,https://www.gomhuriaonline.com/Gomhuria/1733944.html,"auction, 6 shops, southern developers zone; areas are of the whole auction; session date from elmuashir.com/34874"
+العاشر من رمضان,commercial,sale,realized,89000,121000,15.64,44.82,2025-12-01,https://www.gomhuriaonline.com/Gomhuria/1733944.html,"auction, 5 shops and a pharmacy, neighbourhood 48; areas are of the whole auction; session date from elmuashir.com/34874"
+العاشر من رمضان,commercial,sale,realized,102000,166000,15.64,44.82,2025-12-01,https://www.gomhuriaonline.com/Gomhuria/1733944.html,"auction, 6 shops, district 16 (Lotus); areas are of the whole auction; session date from elmuashir.com/34874"
+العاشر من رمضان,commercial,sale,realized,117000,206000,15.64,44.82,2025-12-01,https://www.gomhuriaonline.com/Gomhuria/1733944.html,"auction, 5 shops and a pharmacy, neighbourhood 75; areas are of the whole auction; session date from elmuashir.com/34874"
+العاشر من رمضان,commercial,sale,realized,59500,115000,15,46,2025-08-08,https://www.gomhuriaonline.com/Gomhuria/1679711.html,"auction, 8 shops, district 12; article date"
+الشروق,commercial,sale,realized,105000,215000,9.75,23.2,2025-02-13,https://www.gomhuriaonline.com/Gomhuria/1595785.html,"auction, 14 shops, total about EGP 46.4m; article date"
+بدر,commercial,sale,realized,207000,220250,32.5,32.5,2025-03-01,https://www.gomhuriaonline.com/1603639,"auction, 3 shops, Zahrat El Asema; article date"
+بدر,commercial,sale,realized,115000,120000,32.5,32.5,2025-05-08,https://www.gomhuriaonline.com/Gomhuria/1636387.html,"auction, 3 of 13 shops sold, El Banafseg; article date"
+بدر,office,sale,realized,27100,34000,,,2025-03-01,https://www.gomhuriaonline.com/1603639,"auction, 12 offices and clinics, Zahrat El Asema; article date"
+أكتوبر الجديدة,commercial,sale,realized,,405000,,,2026-04-28,https://www.vetogate.com/5644325,"auction, highest price only, total about EGP 41m; article date"
+طيبة الجديدة,commercial,sale,realized,,98000,15,80,2026-04-20,https://www.vetogate.com/5638991,"auction, highest price only: 4 shops sold; article date"
+طيبة الجديدة,office,sale,realized,,34500,31,63,2026-04-20,https://www.vetogate.com/5638991,"auction, highest price only: 5 offices sold; article date"
+العبور الجديدة,commercial,sale,realized,,200000,14,40,2025-12-07,https://www.elmuashir.com/35227/,"auction, highest price only: 8 shops, a restaurant and a pharmacy, total EGP 28.7m"
+حدائق العاشر,commercial,sale,realized,119051,207379,31,54,2026-12-22,https://www.vetogate.com/5796835,"auction: 7 shops and a pharmacy sold for EGP 51,429,871 in total, areas 31 to 54 m2; the two figures bound the average price per m2 and are our division, not single sales"

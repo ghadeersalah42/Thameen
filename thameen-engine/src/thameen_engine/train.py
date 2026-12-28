@@ -21,7 +21,8 @@ def folds(df, how):
     if how == "time":  # train on the older 70%, check on the newer 30%
         cut = df.listing_date.sort_values().iloc[int(len(df) * 0.7)]
         old = (df.listing_date < cut).to_numpy()
-        return [(np.flatnonzero(old), np.flatnonzero(~old))] if min(old.sum(), (~old).sum()) >= MIN_REAL_ROWS else []  # adverts read on one day have no older part
+        enough = min(old.sum(), (~old).sum()) >= MIN_REAL_ROWS and old.mean() >= 0.5  # adverts read on one day have no older part, and a few old ones from another source are not one
+        return [(np.flatnonzero(old), np.flatnonzero(~old))] if enough else []
     groups = {"new_area": df.city, "known_area": price_group(df), "new_notice": df.source_url,
               "new_compound": place_key(df, "compound").fillna(df.city)}[how]
     k = min(5, groups.nunique())

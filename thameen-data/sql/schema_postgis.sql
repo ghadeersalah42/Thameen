@@ -84,6 +84,7 @@ CREATE TABLE IF NOT EXISTS listings (
 	finishing VARCHAR(20), 
 	view VARCHAR(20), 
 	building_age INTEGER, 
+	outdoor_area_m2 FLOAT, 
 	governorate VARCHAR(60), 
 	city VARCHAR(80) NOT NULL, 
 	district VARCHAR(200), 

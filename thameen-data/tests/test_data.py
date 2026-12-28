@@ -242,3 +242,46 @@ def test_developer_prices_are_sourced(places):
     assert df.city.map(places.city).eq(df.city).all()
     assert {cl.source_status(u, cl.load_sources())[1] for u in df.source_url} == {"allowed"}
     assert not df.duplicated(["project", "period"]).any() and df.avg_price_m2.gt(0).all() and df.page.gt(0).all()
+
+
+@pytest.fixture(scope="module")
+def judge():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("advert_details", REF.parents[1] / "tools/advert_details.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+
+    def run(text, **k):
+        row = dict(text=text, deal_type="sale", use_type="residential", payment_type="cash", pay="cash", area_m2=150.0, price_egp=6_000_000.0, city="القاهرة الجديدة", amenities=None) | k
+        return m.judge(pd.Series(row))
+    return run
+
+
+@pytest.mark.parametrize("text, extra, why", [
+    ("Apartment 150 m, ready, price 6,000,000", {}, None),
+    ("Apartment 150 m, 6 million down payment and the rest over 6 years", {}, "price over years or a down payment"),
+    ("شقة ١٥٠ م مقدم ٦ مليون والباقي على ٥ سنين", {}, "price over years or a down payment"),
+    ("Apartment 90 m, price 6,000,000", {}, "text states another area"),
+    ("Apartment 150 m, cash 3,500,000", {}, "text states another price"),
+    ("Apartment 150 m. Call 01012345678", {}, None),  # a phone number is not a price
+    ("Chalet for rent, 5000 per day", {"deal_type": "rent"}, "rent per day"),
+    ("Industrial land for sale", {"use_type": "industrial"}, "title names another kind of property"),
+    ("Factory for sale", {"use_type": "industrial"}, None),
+    ("Store for rent, logistics", {"use_type": "industrial", "deal_type": "rent"}, None),  # a store room
+    ("فرصة مخزن بدروم علي شارع 60م", {"use_type": "industrial"}, None),  # the width of the street
+    ("Office 150 m in Top 90 Building + VIP parking", {"use_type": "office"}, None),
+    ("Shop at Sway Mall for sale, frontage 12 m", {"use_type": "commercial"}, None),
+    ("Shop 110 m + 40 m basement", {"use_type": "commercial"}, None),
+    ("شقة 150 م خالصة بدون أقساط", {}, None),
+    ("Apartment 150 m by a company with more than 25 years of experience, all dues paid", {}, None),
+    ("Apartment 150 m, 6,000,000 cash, remaining balance: 892,000", {}, "price over years or a down payment"),
+    ("مكتب للبيع", {"use_type": "commercial"}, "title names another kind of property"),
+    ("Office in New Capital", {"use_type": "office"}, "title names another town"),
+])
+def test_an_advert_is_checked_against_its_own_words(judge, text, extra, why):
+    assert judge(text, **extra)[0] == why
+
+
+def test_details_come_from_the_advert(judge):
+    assert judge("شقة 150 م الدور الثالث سوبر لوكس فيو جاردن")[1:4] == (3, "full", "garden")
+    assert judge("Ground floor 150 m + garden 60 m, semi finished, sea view")[1:] == (0, "semi", "water", 60)

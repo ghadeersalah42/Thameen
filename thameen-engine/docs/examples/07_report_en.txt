@@ -1,69 +1,67 @@
 Indicative valuation report
 
 Property: Residential, القاهرة, القاهرة الجديدة, Mivida, شارع التسعين, 150 m²
-Valued on: 2026-12-27
+Valued on: 2026-12-29
 Nearest services (km): metro 1.63, main road 0.43, school 0.59, hospital 2.68, university 3.41, mall 1.63, park 0.22, industrial area 5.76
 
 == Market value ==
-Expected: EGP 20,259,520
-Range: EGP 12,843,040 – EGP 27,227,687
-Price per m²: EGP 135,063
+Expected: EGP 20,203,956
+Range: EGP 13,132,953 – EGP 24,232,188
+Price per m²: EGP 134,693
+Method: model on real prices
+Latest data: 2026-12-25
+Confidence: Medium
+- Range width is 55% of the expected value
+- 5 comparables from the same map cell
+- Median age of the comparables is 5 days
+- Based on advertised asking prices; actual sale prices can be lower
+Main factors:
+- Price level of the compound: +82.0%
+- Type of unit: -13.9%
+- Date of the offer: +12.3%
+- Distance to an industrial area: +6.0%
+- Price level of the district: +5.4%
+- Comparable: القاهرة الجديدة, The Boulevard, 148 m², EGP 131,757/m², 2026-12-24
+- Comparable: القاهرة الجديدة, The Boulevard, 192 m², EGP 112,500/m², 2026-12-24
+- Comparable: القاهرة الجديدة, The Boulevard, 189 m², EGP 97,884/m², 2026-12-24
+- Comparable: القاهرة الجديدة, Mivida, 156 m², EGP 102,564/m², 2026-03-04
+- Comparable: القاهرة الجديدة, Mivida, 156 m², EGP 99,359/m², 2025-08-31
+Area price per m²: average 139,770, median 131,369, range 102,341 – 191,340 (152 prices)
+Price trend (القاهرة الجديدة, 2023-12 to 2026): +62.0%, half of the groups between +43.5% and +79.5% (64 groups). Change in advertised prices for the same compound and unit type, not adjusted for inflation. A market indicator only, not used in the value. Sale adverts of 2023 did not state payment terms.
+Data sources:
+- Kaggle: Property Finder Egypt adverts: https://www.kaggle.com
+- Masrawy (news): https://www.masrawy.com/news/realestate-news/details/2026/6/27/3009071
+Recorded but did not affect the figure: street, year_built, structural_condition
+
+== Yearly rental value ==
+Expected: EGP 552,816
+Range: EGP 369,012 – EGP 759,480
+Price per m²: EGP 3,685
+Per month: EGP 46,068
 Method: model on real prices
 Latest data: 2026-12-25
 Confidence: Low
 - Range width is 71% of the expected value
 - 5 comparables from the same map cell
-- Median age of the comparables is 298 days
-- Based on advertised asking prices; actual sale prices can be lower
-Main factors:
-- Price level of the compound: +95.6%
-- Type of unit: -14.4%
-- Date of the offer: +11.3%
-- Finishing: +5.3%
-- Bathrooms: -3.3%
-- Comparable: القاهرة الجديدة, The Boulevard, 148 m², EGP 131,757/m², 2026-12-24
-- Comparable: القاهرة الجديدة, Mivida, 150 m², EGP 103,333/m², 2026-03-02
-- Comparable: القاهرة الجديدة, Mivida, 149 m², EGP 100,664/m², 2026-03-04
-- Comparable: القاهرة الجديدة, The Boulevard, 192 m², EGP 112,500/m², 2026-12-24
-- Comparable: القاهرة الجديدة, Mivida, 145 m², EGP 99,655/m², 2026-03-04
-Area price per m²: average 140,232, median 127,446, range 99,690 – 192,076 (202 prices)
-Price trend (القاهرة الجديدة, 2023-12 to 2026): +62.0%, half of the groups between +43.5% and +79.5% (64 groups). Change in advertised prices for the same compound and unit type, not adjusted for inflation. A market indicator only, not used in the value. Sale adverts of 2023 did not state payment terms.
-Data sources:
-- Kaggle: Property Finder Egypt adverts: https://www.kaggle.com/datasets/waddahali/real-estate-listings
-- Kaggle: Property Finder Egypt adverts: https://www.kaggle.com/datasets/hassankhaled21/egyptian-real-estate-listings
-- Kaggle: Property Finder Egypt adverts: https://www.kaggle.com/datasets/zaherelsiddik/egypt-real-estate-prices-compounds-2026
-- Masrawy (news): https://www.masrawy.com/news/realestate-news/details/2026/6/27/3009071
-Recorded but did not affect the figure: street, view, floor, year_built, structural_condition
-
-== Yearly rental value ==
-Expected: EGP 633,852
-Range: EGP 402,960 – EGP 882,432
-Price per m²: EGP 4,226
-Per month: EGP 52,821
-Method: model on real prices
-Latest data: 2026-12-25
-Confidence: Low
-- Range width is 76% of the expected value
-- 5 comparables from the same map cell
-- Median age of the comparables is 306 days
+- Median age of the comparables is 301 days
 - Based on advertised asking prices; actual rents can be lower
 Main factors:
-- Price level of the compound: +35.3%
+- Price level of the compound: +37.1%
 - Furnishing: -25.5%
-- Type of unit: -7.1%
-- Area: +5.7%
-- Date of the offer: +4.1%
+- Type of unit: -6.8%
+- Distance to an industrial area: +4.8%
+- Bathrooms: -4.6%
 - Comparable: القاهرة الجديدة, The Boulevard, 170 m², EGP 9,528/m², 2026-12-24
-- Comparable: القاهرة الجديدة, Mivida, 150 m², EGP 11,196/m², 2026-02-15
 - Comparable: القاهرة الجديدة, The Boulevard, 190 m², EGP 4,104/m², 2026-12-24
 - Comparable: القاهرة الجديدة, Mivida, 140 m², EGP 10,716/m², 2026-02-14
-- Comparable: القاهرة الجديدة, Mivida, 168 m², EGP 3,720/m², 2026-02-24
-Area price per m²: average 6,055, median 5,880, range 3,600 – 8,802 (491 prices)
+- Comparable: القاهرة الجديدة, Mivida, 170 m², EGP 4,236/m², 2026-03-03
+- Comparable: القاهرة الجديدة, Mivida, 170 m², EGP 8,472/m², 2026-03-02
+Area price per m²: average 6,040, median 5,852, range 3,600 – 8,861 (454 prices)
 Price trend (القاهرة الجديدة, 2023-12 to 2026): +65.1%, half of the groups between +35.9% and +89.6% (119 groups). Change in advertised prices for the same compound and unit type, not adjusted for inflation. A market indicator only, not used in the value. Sale adverts of 2023 did not state payment terms.
 Data sources:
 - Kaggle: Property Finder Egypt adverts: https://www.kaggle.com/datasets/waddahali/real-estate-listings
 - Kaggle: Property Finder Egypt adverts: https://www.kaggle.com/datasets/zaherelsiddik/egypt-real-estate-prices-compounds-2026
-Recorded but did not affect the figure: street, view, floor, year_built, structural_condition
+Recorded but did not affect the figure: street, year_built, structural_condition
 
 == Supply and demand (for information, not used in the values) ==
 - Existing stock (Greater Cairo, 2026 Q3): 362,600 homes. JLL (press release on Zawya): https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208
@@ -72,8 +70,8 @@ Recorded but did not affect the figure: street, view, floor, year_built, structu
 - Sale prices, yearly change (Greater Cairo, 2026 Q3): 3.6 %. JLL (press release on Zawya): https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208
 - Rents, yearly change (New Cairo, 2026 Q3): 15.5 %. JLL (press release on Zawya): https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208
 
-Model version: 20261226-014550-ad286f8e
-Data updated: 2026-12-26T01:39:01
+Model version: 20261228-223243-1c373263
+Data updated: 2026-12-29T00:30:47
 Indicative estimate to assist the appraiser. The final decision rests with the committee.
 
 == Property as entered ==
@@ -95,45 +93,45 @@ Indicative estimate to assist the appraiser. The final decision rests with the c
 - The estimate is for the use entered. The system does not analyse the highest and best use.
 - Market approach: comparison with prices of properties of the same use.
 - Income approach: yearly income capitalised at a yield.
-- Cost approach: not used, because the system holds no construction cost data.
+- Cost approach: not used, because no sourced construction cost is held for this type in this city.
 
 == Comparables: Market value ==
 No. | Location | Area m² | Price per m² | Adjustment % | Adjusted price | Price basis and date
-1 | القاهرة الجديدة, The Boulevard | 148 | 131,757 | +38.1% | 181,897 | asking price, 2026-12-24
-2 | القاهرة الجديدة, Mivida | 150 | 103,333 | +18.8% | 122,801 | asking price, 2026-03-02
-3 | القاهرة الجديدة, Mivida | 149 | 100,664 | +23.2% | 124,034 | asking price, 2026-03-04
-4 | القاهرة الجديدة, The Boulevard | 192 | 112,500 | +44.9% | 163,053 | asking price, 2026-12-24
-5 | القاهرة الجديدة, Mivida | 145 | 99,655 | +19.3% | 118,843 | asking price, 2026-03-04
+1 | القاهرة الجديدة, The Boulevard | 148 | 131,757 | +32.3% | 174,333 | asking price, 2026-12-24
+2 | القاهرة الجديدة, The Boulevard | 192 | 112,500 | +32.3% | 148,821 | asking price, 2026-12-24
+3 | القاهرة الجديدة, The Boulevard | 189 | 97,884 | +30.0% | 127,227 | asking price, 2026-12-24
+4 | القاهرة الجديدة, Mivida | 156 | 102,564 | +23.4% | 126,539 | asking price, 2026-03-04
+5 | القاهرة الجديدة, Mivida | 156 | 99,359 | +18.5% | 117,692 | asking price, 2025-08-31
 The model works out the adjustment from the differences between the property and the comparable: area, type, place, date and others. It is not evidence independent of the model, and the appraiser must review it.
 
 == Comparables: Yearly rental value ==
 No. | Location | Area m² | Price per m² | Adjustment % | Adjusted price | Price basis and date
-1 | القاهرة الجديدة, The Boulevard | 170 | 9,528 | -33.8% | 6,312 | asking price, 2026-12-24
-2 | القاهرة الجديدة, Mivida | 150 | 11,196 | -44.5% | 6,204 | asking price, 2026-02-15
-3 | القاهرة الجديدة, The Boulevard | 190 | 4,104 | -26.4% | 3,024 | asking price, 2026-12-24
-4 | القاهرة الجديدة, Mivida | 140 | 10,716 | -45.4% | 5,856 | asking price, 2026-02-14
-5 | القاهرة الجديدة, Mivida | 168 | 3,720 | -2.1% | 3,648 | asking price, 2026-02-24
+1 | القاهرة الجديدة, The Boulevard | 170 | 9,528 | -42.6% | 5,472 | asking price, 2026-12-24
+2 | القاهرة الجديدة, The Boulevard | 190 | 4,104 | -39.0% | 2,496 | asking price, 2026-12-24
+3 | القاهرة الجديدة, Mivida | 140 | 10,716 | -49.0% | 5,460 | asking price, 2026-02-14
+4 | القاهرة الجديدة, Mivida | 170 | 4,236 | -17.9% | 3,480 | asking price, 2026-03-03
+5 | القاهرة الجديدة, Mivida | 170 | 8,472 | -43.8% | 4,764 | asking price, 2026-03-02
 The model works out the adjustment from the differences between the property and the comparable: area, type, place, date and others. It is not evidence independent of the model, and the appraiser must review it.
 
 == Income approach ==
-- Gross yearly income: EGP 633,852
-- Vacancy allowance: EGP 31,693
-- Operating expenses: EGP 90,324
-- Net operating income: EGP 511,835
+- Gross yearly income: EGP 552,816
+- Vacancy allowance: EGP 27,641
+- Operating expenses: EGP 78,776
+- Net operating income: EGP 446,399
 - Capitalisation rate: 3.30%
-- Estimated value: EGP 15,510,166
+- Estimated value: EGP 13,527,240
 
 == Reconciliation: Market value ==
 Approach | Estimated value | Reliance | Notes
-Market (comparison) | 20,259,520 | Basis of the value | -
-Income | 15,510,166 | Check only | From the rental value, less vacancy and expenses; -23.4% from the estimate
-Cost | - | Not used | The system holds no construction cost or depreciation data
+Market (comparison) | 20,203,956 | Basis of the value | -
+Income | 13,527,240 | Check only | From the rental value, less vacancy and expenses; -33.0% from the estimate
+Cost | - | Not used | The system holds no sourced construction cost or depreciation for this type in this city
 
 == Reconciliation: Yearly rental value ==
 Approach | Estimated value | Reliance | Notes
-Market (comparison) | 633,852 | Basis of the value | -
+Market (comparison) | 552,816 | Basis of the value | -
 Income | - | Not used | Rental value is read from market rents directly
-Cost | - | Not used | The system holds no construction cost or depreciation data
+Cost | - | Not used | The system does not use building cost to estimate rent
 
 == Limiting conditions ==
 - Some of the prices used are asking prices from adverts, not completed sales or lettings. The standards do not accept offers as the only evidence (standard 103, annex 10-2); the appraiser should support them with completed deals where there are any.
@@ -151,7 +149,7 @@ Cost | - | Not used | The system holds no construction cost or depreciation data
 - Inspection date: (to be completed by the appraiser)
 - Report issue date: (to be completed by the appraiser)
 - Issue number: (to be completed by the appraiser)
-- Purpose of the valuation: مثال للعرض: تحديد القيمة لأغراض الإقراض
+- Purpose of the valuation: (to be completed by the appraiser)
 - Intended users: (to be completed by the appraiser)
 - Property rights (from the owner's documents): (to be completed by the appraiser)
 - Legal documents: (to be completed by the appraiser)

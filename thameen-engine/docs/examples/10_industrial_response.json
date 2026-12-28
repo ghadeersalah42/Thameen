@@ -14,6 +14,7 @@
     "outdoor_area_m2": null,
     "subtype": null,
     "rooms": null,
+    "star_rating": null,
     "bathrooms": null,
     "floor": null,
     "total_floors": null,
@@ -25,7 +26,8 @@
     "furnished": null,
     "utilities": null,
     "features": null,
-    "annual_rent": null
+    "annual_rent": null,
+    "known_sales": null
   },
   "location": {
     "governorate": "الشرقية",
@@ -40,10 +42,10 @@
     "kind": "market_value",
     "currency": "EGP",
     "period": null,
-    "value_low": 18172140,
-    "value_mid": 32778120,
-    "value_high": 53750840,
-    "price_per_m2": 32778,
+    "value_low": 17767355,
+    "value_mid": 28584034,
+    "value_high": 52436446,
+    "price_per_m2": 28584,
     "monthly": null,
     "confidence": {
       "level": "low",
@@ -53,16 +55,16 @@
       },
       "reasons": [
         {
-          "ar": "عرض النطاق 109% من القيمة المتوقعة",
-          "en": "Range width is 109% of the expected value"
+          "ar": "عرض النطاق 121% من القيمة المتوقعة",
+          "en": "Range width is 121% of the expected value"
         },
         {
           "ar": "5 حالات مثل من نفس المنطقة",
           "en": "5 comparables from the same area"
         },
         {
-          "ar": "وسيط عمر حالات المثل 311 يوم",
-          "en": "Median age of the comparables is 311 days"
+          "ar": "وسيط عمر حالات المثل 313 يوم",
+          "en": "Median age of the comparables is 313 days"
         },
         {
           "ar": "مبني على أسعار معلنة في إعلانات، وسعر البيع الفعلي ممكن يبقى أقل",
@@ -83,23 +85,19 @@
         {
           "ar": "نوع الوحدة مش مكتوب، فافترضنا: مصنع",
           "en": "No kind of unit was given, so the most common one was assumed"
-        },
-        {
-          "ar": "القيمة بأسعار 2026-02-19، آخر تاريخ عندنا فيه إعلانات، ومن غير أي زيادة لحد النهارده",
-          "en": "Valued at prices of 2026-02-19, the last date with adverts, with no uplift to today"
         }
       ]
     },
     "method": "hedonic_model",
     "data_basis": "real",
-    "data_as_of": "2026-02-19",
+    "data_as_of": "2026-12-15",
     "top_factors": [
       {
         "name": {
           "ar": "الموقع الجغرافي",
           "en": "Geographic location"
         },
-        "effect_pct": 28.9,
+        "effect_pct": 27.4,
         "range_pct": null
       },
       {
@@ -107,15 +105,7 @@
           "ar": "نوع النشاط",
           "en": "Type of activity"
         },
-        "effect_pct": 10.3,
-        "range_pct": null
-      },
-      {
-        "name": {
-          "ar": "المساحة",
-          "en": "Area"
-        },
-        "effect_pct": 7.4,
+        "effect_pct": 10.2,
         "range_pct": null
       },
       {
@@ -128,10 +118,18 @@
       },
       {
         "name": {
+          "ar": "المساحة",
+          "en": "Area"
+        },
+        "effect_pct": 5.6,
+        "range_pct": null
+      },
+      {
+        "name": {
           "ar": "أسعار المنطقة آخر 30 يوم",
           "en": "Area prices, last 30 days"
         },
-        "effect_pct": 7.0,
+        "effect_pct": -4.1,
         "range_pct": null
       }
     ],
@@ -146,8 +144,8 @@
         "price_per_m2": 27778,
         "price_basis": "asking",
         "date": "2026-02-19",
-        "adjustment_pct": 11.9,
-        "adjusted_price_per_m2": 31086,
+        "adjustment_pct": -5.6,
+        "adjusted_price_per_m2": 26233,
         "similarity": 0.748,
         "distance_km": 3.9,
         "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8392781"
@@ -162,8 +160,8 @@
         "price_per_m2": 28595,
         "price_basis": "asking",
         "date": "2026-02-19",
-        "adjustment_pct": 35.5,
-        "adjusted_price_per_m2": 38753,
+        "adjustment_pct": 16.3,
+        "adjusted_price_per_m2": 33252,
         "similarity": 0.744,
         "distance_km": 4.0,
         "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8131807"
@@ -178,9 +176,9 @@
         "price_per_m2": 35714,
         "price_basis": "asking",
         "date": "2026-02-19",
-        "adjustment_pct": -12.0,
-        "adjusted_price_per_m2": 31420,
-        "similarity": 0.687,
+        "adjustment_pct": -24.1,
+        "adjusted_price_per_m2": 27104,
+        "similarity": 0.686,
         "distance_km": 4.6,
         "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8517878"
       },
@@ -194,8 +192,8 @@
         "price_per_m2": 21212,
         "price_basis": "asking",
         "date": "2026-02-19",
-        "adjustment_pct": 64.3,
-        "adjusted_price_per_m2": 34847,
+        "adjustment_pct": 41.0,
+        "adjusted_price_per_m2": 29907,
         "similarity": 0.652,
         "distance_km": 4.6,
         "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8094968"
@@ -210,9 +208,9 @@
         "price_per_m2": 37500,
         "price_basis": "asking",
         "date": "2026-02-19",
-        "adjustment_pct": 5.8,
-        "adjusted_price_per_m2": 39677,
-        "similarity": 0.651,
+        "adjustment_pct": -9.3,
+        "adjusted_price_per_m2": 34016,
+        "similarity": 0.65,
         "distance_km": 8.4,
         "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8517724"
       }
@@ -230,14 +228,14 @@
     "area_prices": {
       "scope": "city",
       "name": "العاشر من رمضان",
-      "count": 20,
-      "mean": 30999,
-      "median": 28186,
-      "min": 9574,
+      "count": 21,
+      "mean": 29729,
+      "median": 27778,
+      "min": 4333,
       "max": 59524,
-      "p10": 13136,
-      "p90": 57150,
-      "from": "2026-02-19",
+      "p10": 11364,
+      "p90": 56886,
+      "from": "2025-02-20",
       "to": "2026-02-19"
     },
     "assumptions": {},
@@ -265,6 +263,16 @@
       },
       {
         "city": "العاشر من رمضان",
+        "price_per_m2_min": 24732,
+        "price_per_m2_max": 24732,
+        "price_basis": "realized",
+        "date": "2026-10-28",
+        "source": "Iskan Misr (news)",
+        "source_url": "https://www.iskanmisr.com/88509/",
+        "note": "auction: 11 workshops of 702 m2 sold for more than EGP 190,979,000 in total. Average, so slightly low"
+      },
+      {
+        "city": "العاشر من رمضان",
         "price_per_m2_min": 25273,
         "price_per_m2_max": 25273,
         "price_basis": "realized",
@@ -279,8 +287,29 @@
         "name": "Kaggle: Property Finder Egypt adverts",
         "url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder",
         "price_basis": "asking",
-        "records": 87,
+        "records": 74,
         "latest_date": "2026-02-19"
+      },
+      {
+        "name": "Aqar Ya Masr",
+        "url": "https://aqaryamasr.com",
+        "price_basis": "asking",
+        "records": 9,
+        "latest_date": "2026-12-15"
+      },
+      {
+        "name": "Knight Frank (published report)",
+        "url": "https://www.knightfrank.com/content-assets/f9012b7bd3784465a422696389146099/africa-report-2026-27.pdf",
+        "price_basis": "assumption",
+        "records": 1,
+        "latest_date": null
+      },
+      {
+        "name": "EgyIn (news)",
+        "url": "https://www.egyin.com/article/161978/",
+        "price_basis": "assumption",
+        "records": 1,
+        "latest_date": null
       }
     ],
     "inputs_not_used": [],
@@ -289,9 +318,9 @@
       {
         "approach": "market",
         "role": "basis",
-        "value_low": 18172140,
-        "value_mid": 32778120,
-        "value_high": 53750840,
+        "value_low": 17767355,
+        "value_mid": 28584034,
+        "value_high": 52436446,
         "difference_pct": null,
         "within_range": null,
         "income": null,
@@ -300,16 +329,16 @@
       {
         "approach": "income",
         "role": "check",
-        "value_low": 6852684,
-        "value_mid": 19648140,
-        "value_high": 71266170,
-        "difference_pct": -40.1,
+        "value_low": 5656239,
+        "value_mid": 19670612,
+        "value_high": 108102123,
+        "difference_pct": -31.2,
         "within_range": true,
         "income": {
-          "gross_income": 1762692,
-          "vacancy_allowance": 88135,
-          "operating_expenses": 200947,
-          "net_operating_income": 1473611,
+          "gross_income": 1764708,
+          "vacancy_allowance": 88235,
+          "operating_expenses": 201177,
+          "net_operating_income": 1475296,
           "cap_rate": 0.075
         },
         "note": {
@@ -319,16 +348,16 @@
       },
       {
         "approach": "cost",
-        "role": "not_used",
-        "value_low": null,
-        "value_mid": null,
-        "value_high": null,
-        "difference_pct": null,
-        "within_range": null,
+        "role": "check",
+        "value_low": 26333333,
+        "value_mid": 33000000,
+        "value_high": 41500000,
+        "difference_pct": 15.4,
+        "within_range": true,
         "income": null,
         "note": {
-          "ar": "لا توجد في النظام بيانات تكلفة بناء أو إهلاك",
-          "en": "The system holds no construction cost or depreciation data"
+          "ar": "أرض 22,000 + بناء 11,000 جنيه لكل م² مباني، كمبنى جديد لأن سنة البناء غير مدخلة. على فرض دور واحد يغطي نصف الأرض. أرقام استرشادية يراجعها المقيّم",
+          "en": "Land 22,000 + building 11,000 EGP per built m², as a new building because no year built was given. Assumes one storey over half the plot. Indicative figures for the appraiser to review"
         }
       }
     ]
@@ -338,14 +367,14 @@
     "kind": "rental_value",
     "currency": "EGP",
     "period": "year",
-    "value_low": 928548,
-    "value_mid": 1762692,
-    "value_high": 4077012,
-    "price_per_m2": 1763,
+    "value_low": 766428,
+    "value_mid": 1764708,
+    "value_high": 6184332,
+    "price_per_m2": 1765,
     "monthly": {
-      "value_low": 77379,
-      "value_mid": 146891,
-      "value_high": 339751
+      "value_low": 63869,
+      "value_mid": 147059,
+      "value_high": 515361
     },
     "confidence": {
       "level": "low",
@@ -355,16 +384,16 @@
       },
       "reasons": [
         {
-          "ar": "عرض النطاق 179% من القيمة المتوقعة",
-          "en": "Range width is 179% of the expected value"
+          "ar": "عرض النطاق 307% من القيمة المتوقعة",
+          "en": "Range width is 307% of the expected value"
         },
         {
           "ar": "5 حالات مثل من نفس المنطقة",
           "en": "5 comparables from the same area"
         },
         {
-          "ar": "وسيط عمر حالات المثل 311 يوم",
-          "en": "Median age of the comparables is 311 days"
+          "ar": "وسيط عمر حالات المثل 313 يوم",
+          "en": "Median age of the comparables is 313 days"
         },
         {
           "ar": "مبني على أسعار معلنة في إعلانات، والإيجار الفعلي ممكن يبقى أقل",
@@ -379,41 +408,29 @@
           "en": "No exact location was given, so the price is for the middle of the area's adverts. A map point makes it more accurate"
         },
         {
+          "ar": "الحي أو الكمبوند مش مكتوب، فمستوى السعر من 7 إعلان لنفس النوع ومساحة قريبة في المدينة",
+          "en": "No district or compound was given, so the price level comes from 7 adverts of the same type and about the same size in the city"
+        },
+        {
           "ar": "نوع الوحدة مش مكتوب، فافترضنا: مصنع",
           "en": "No kind of unit was given, so the most common one was assumed"
         },
         {
-          "ar": "القيمة بأسعار 2026-02-19، آخر تاريخ عندنا فيه إعلانات، ومن غير أي زيادة لحد النهارده",
-          "en": "Valued at prices of 2026-02-19, the last date with adverts, with no uplift to today"
+          "ar": "القيمة بأسعار 2026-07-12، آخر تاريخ عندنا فيه إعلانات، ومن غير أي زيادة لحد النهارده",
+          "en": "Valued at prices of 2026-07-12, the last date with adverts, with no uplift to today"
         }
       ]
     },
     "method": "hedonic_model",
     "data_basis": "real",
-    "data_as_of": "2026-02-19",
+    "data_as_of": "2026-07-12",
     "top_factors": [
       {
         "name": {
-          "ar": "الموقع الجغرافي",
-          "en": "Geographic location"
+          "ar": "مستوى أسعار الحي",
+          "en": "Price level of the district"
         },
         "effect_pct": -8.5,
-        "range_pct": null
-      },
-      {
-        "name": {
-          "ar": "نوع النشاط",
-          "en": "Type of activity"
-        },
-        "effect_pct": 7.7,
-        "range_pct": null
-      },
-      {
-        "name": {
-          "ar": "القرب من المترو",
-          "en": "Distance to metro"
-        },
-        "effect_pct": 5.0,
         "range_pct": null
       },
       {
@@ -421,15 +438,31 @@
           "ar": "مستوى أسعار الكمبوند",
           "en": "Price level of the compound"
         },
-        "effect_pct": 4.9,
+        "effect_pct": 6.8,
         "range_pct": null
       },
       {
         "name": {
-          "ar": "القرب من طريق رئيسي",
-          "en": "Distance to a main road"
+          "ar": "القرب من منطقة صناعية",
+          "en": "Distance to an industrial area"
         },
-        "effect_pct": -4.3,
+        "effect_pct": -5.1,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "المساحة",
+          "en": "Area"
+        },
+        "effect_pct": -2.4,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "مستوى أسعار المنطقة",
+          "en": "Price level of the area"
+        },
+        "effect_pct": -2.4,
         "range_pct": null
       }
     ],
@@ -444,9 +477,9 @@
         "price_per_m2": 1200,
         "price_basis": "asking",
         "date": "2026-02-19",
-        "adjustment_pct": 25.6,
-        "adjusted_price_per_m2": 1512,
-        "similarity": 0.865,
+        "adjustment_pct": 25.5,
+        "adjusted_price_per_m2": 1500,
+        "similarity": 0.864,
         "distance_km": 2.1,
         "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8667660"
       },
@@ -460,9 +493,9 @@
         "price_per_m2": 1500,
         "price_basis": "asking",
         "date": "2026-02-19",
-        "adjustment_pct": 25.6,
+        "adjustment_pct": 25.5,
         "adjusted_price_per_m2": 1884,
-        "similarity": 0.865,
+        "similarity": 0.864,
         "distance_km": 2.1,
         "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#52724941"
       },
@@ -476,8 +509,8 @@
         "price_per_m2": 1176,
         "price_basis": "asking",
         "date": "2026-02-19",
-        "adjustment_pct": 16.7,
-        "adjusted_price_per_m2": 1368,
+        "adjustment_pct": 22.3,
+        "adjusted_price_per_m2": 1440,
         "similarity": 0.797,
         "distance_km": 2.1,
         "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#4010496"
@@ -492,9 +525,9 @@
         "price_per_m2": 3036,
         "price_basis": "asking",
         "date": "2026-02-19",
-        "adjustment_pct": -25.0,
-        "adjusted_price_per_m2": 2280,
-        "similarity": 0.779,
+        "adjustment_pct": -21.7,
+        "adjusted_price_per_m2": 2376,
+        "similarity": 0.778,
         "distance_km": 3.5,
         "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8603378"
       },
@@ -508,8 +541,8 @@
         "price_per_m2": 10908,
         "price_basis": "asking",
         "date": "2026-02-19",
-        "adjustment_pct": -28.7,
-        "adjusted_price_per_m2": 7776,
+        "adjustment_pct": -26.2,
+        "adjusted_price_per_m2": 8052,
         "similarity": 0.763,
         "distance_km": 4.6,
         "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8487382"
@@ -528,13 +561,13 @@
     "area_prices": {
       "scope": "city",
       "name": "العاشر من رمضان",
-      "count": 40,
-      "mean": 2431,
-      "median": 1778,
+      "count": 39,
+      "mean": 2463,
+      "median": 1791,
       "min": 720,
       "max": 10909,
-      "p10": 1119,
-      "p90": 4020,
+      "p10": 1118,
+      "p90": 4040,
       "from": "2026-02-19",
       "to": "2026-02-19"
     },
@@ -557,8 +590,15 @@
         "name": "Kaggle: Property Finder Egypt adverts",
         "url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder",
         "price_basis": "asking",
-        "records": 191,
+        "records": 179,
         "latest_date": "2026-02-19"
+      },
+      {
+        "name": "Aqar Ya Masr",
+        "url": "https://aqaryamasr.com",
+        "price_basis": "asking",
+        "records": 5,
+        "latest_date": "2026-07-12"
       }
     ],
     "inputs_not_used": [],
@@ -567,9 +607,9 @@
       {
         "approach": "market",
         "role": "basis",
-        "value_low": 928548,
-        "value_mid": 1762692,
-        "value_high": 4077012,
+        "value_low": 766428,
+        "value_mid": 1764708,
+        "value_high": 6184332,
         "difference_pct": null,
         "within_range": null,
         "income": null,
@@ -599,16 +639,16 @@
         "within_range": null,
         "income": null,
         "note": {
-          "ar": "لا توجد في النظام بيانات تكلفة بناء أو إهلاك",
-          "en": "The system holds no construction cost or depreciation data"
+          "ar": "تكلفة البناء لا تُستخدم لتقدير الإيجار في النظام",
+          "en": "The system does not use building cost to estimate rent"
         }
       }
     ]
   },
   "market_indicators": [],
-  "model_version": "20261226-014550-ad286f8e",
-  "data_updated_at": "2026-12-26T01:39:01",
-  "valued_at": "2026-12-27",
+  "model_version": "20261228-223243-1c373263",
+  "data_updated_at": "2026-12-29T00:30:47",
+  "valued_at": "2026-12-29",
   "disclaimer": {
     "ar": "تقدير استرشادي يساعد المقيّم، والقرار النهائي للجنة.",
     "en": "Indicative estimate to assist the appraiser. The final decision rests with the committee."

@@ -1,0 +1,9 @@
+use_type,city,parameter,low,mid,high,unit,status,source_url,note
+industrial,السادات,land,4500,6000,7500,EGP/m2 of plot,published,https://www.egyin.com/article/161978/,"Market range of factory land, 22 November 2026; mid is the middle of the range"
+industrial,العاشر من رمضان,land,11000,11000,11000,EGP/m2 of plot,published,https://www.knightfrank.com/content-assets/f9012b7bd3784465a422696389146099/africa-report-2026-27.pdf,"Knight Frank Africa Report 2026/27: average industrial land, no range given"
+industrial,6 أكتوبر,land,10000,10000,10000,EGP/m2 of plot,published,https://www.knightfrank.com/content-assets/f9012b7bd3784465a422696389146099/africa-report-2026-27.pdf,"Knight Frank Africa Report 2026/27: average industrial land, no range given"
+industrial,السادات,build,8000,11000,14000,EGP/m2 of building,published,https://www.egyin.com/article/161978/,"Building and fitting out a factory: concrete, steel frame, epoxy floors; 22 November 2026; mid is the middle of the range"
+industrial,العاشر من رمضان,build,8000,11000,14000,EGP/m2 of building,assumption,https://www.egyin.com/article/161978/,"Published for Sadat City; using it here is a team assumption"
+industrial,6 أكتوبر,build,8000,11000,14000,EGP/m2 of building,assumption,https://www.egyin.com/article/161978/,"Published for Sadat City; using it here is a team assumption"
+industrial,,coverage,0.4,0.5,0.6,share of plot built,published,https://www.egyin.com/article/161978/,"Allowed built share of a factory plot in Sadat City; one storey is a team assumption"
+industrial,,life_years,50,50,50,years,assumption,,"Team assumption: straight-line wear of the building only, never the land; an appraiser must review it"
