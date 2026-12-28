@@ -389,3 +389,11 @@ def test_bad_known_sales_are_refused(svc, bad):
 def test_known_sales_are_for_land(svc):
     with pytest.raises(InvalidProperty):
         svc.appraise(FLAT | {"known_sales": SALES}, as_of="2026-12-28")
+
+
+@pytest.mark.parametrize("city, area, price", [("الأقصر", 384, 8260), ("بني سويف", 540, 12010), ("الفيوم الجديدة", 48, 32345), ("الفيوم الجديدة", 648, 11090)])
+def test_a_factory_in_upper_egypt_uses_the_official_offer_of_its_own_size(svc, city, area, price):
+    v = svc.appraise({"use_type": "industrial", "city": city, "area_m2": area})["market_value"]
+    assert (v["status"], v["method"], v["confidence"]["level"]) == ("ok", "published_prices", "low")
+    assert v["value_mid"] == pytest.approx(price * area)
+    assert any("official offer price" in r["en"] for r in v["confidence"]["reasons"])

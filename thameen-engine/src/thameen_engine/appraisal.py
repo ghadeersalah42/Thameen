@@ -163,7 +163,7 @@ class Service:
         """Published prices of this use: same city first, then cities within NEIGHBOUR_KM. Prices as published (rent is monthly)."""
         r = self.eng.ranges
         r = r[(r.use_type == s["use_type"]) & (r.deal_type == deal) & r.ppm2_min.notna() & r.ppm2_max.notna()]  # "highest price only" notices left out
-        a = pd.DataFrame({"city": r.city, "low": r.ppm2_min, "high": r.ppm2_max, "price_basis": r.price_basis, "date": pd.to_datetime(r.date), "source_url": r.source_url, "note": r.note})
+        a = pd.DataFrame({"city": r.city, "low": r.ppm2_min, "high": r.ppm2_max, "price_basis": r.price_basis, "date": pd.to_datetime(r.date), "source_url": r.source_url, "note": r.note, "area_min": r.area_min, "area_max": r.area_max})
         d = self.real[(self.real.use_type == s["use_type"]) & (self.real.deal_type == deal)]
         if len(d) > 50:  # types with many rows go through the model; its published averages and this city's own completed land sales are the fallback
             d = d[(d.price_basis == "realized") & (d.city == s["city"])] if s["use_type"] == "land" else d.iloc[:0]
@@ -199,6 +199,11 @@ class Service:
         if t.high.max() / t.low.min() > MAX_SPREAD and (t.low == t.high).any():
             avg = t[(t.price_basis == "market_avg") & (t.low == t.high)]
             t = avg if len(avg) else t  # averages describe the market better than single offers far from each other
+        sized = False
+        if s["use_type"] != "land" and t.high.max() / t.low.min() > SIMILAR and t.area_min.notna().all() and t.area_max.notna().all():
+            fits = t[(t.area_min <= s["area_m2"] * SIMILAR) & (t.area_max >= s["area_m2"] / SIMILAR)]  # small and large units sell at very different prices per m2
+            if 0 < len(fits) < len(t):
+                t, sized = fits, True
         low, high, mid = t.low.min(), t.high.max(), float(((t.low + t.high) / 2).median())
         if high / low > MAX_SPREAD:
             out["reasons"].append(msg(f"الأسعار المتاحة متباعدة جدًا ({low:,.0f} إلى {high:,.0f} جنيه للمتر)، فما تنفعش لتقدير عقار واحد.",
@@ -222,6 +227,11 @@ class Service:
                              f"The range is wide (the value ÷ {f:.1f} to the value × {f:.1f}) because that covers {TARGET_COVERAGE:.0%} of the differences between land prices within one city in our data")
             if t.note.str.contains("ومبان").any():
                 why.append(msg("سعر المزاد شامل مباني قايمة على الأرض، مش أرض فاضية", "The auction price includes buildings standing on the plot, not bare land"))
+        if sized:
+            why.append(msg("استخدمنا أسعار الوحدات القريبة من مساحة العقار بس، لأن أسعار المتر في المدينة بتفرق جدًا بين الوحدات الصغيرة والكبيرة",
+                           "Only prices of units close to this size were used, because prices per m2 in the city differ widely between small and large units"))
+        if t.price_basis.eq("gov_offer").all():
+            why.append(msg("ده سعر طرح حكومي محدد من الجهة، مش بيعة تمت ولا سعر سوق", "This is an official offer price set by the authority, not a completed sale or a market price"))
         if t.note.str.contains("instalments").any():
             why.append(msg("فيه متوسطات من إعلانات تقسيط ما اتحولتش لسعر كاش، فالقيمة ممكن تكون أعلى من الكاش",
                            "Some averages come from instalment adverts not converted to cash, so the value may be above a cash price"))
