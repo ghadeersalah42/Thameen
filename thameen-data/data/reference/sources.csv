@@ -47,3 +47,7 @@ alwafd.news,Al Wafd (news),allowed,facts only; cite article
 github.com,ClickArabi Cairo Commercial Rent Dataset,allowed,"CC BY 4.0: credit ClickArabi, clickarabi.com/cairo-commercial-rent. Medians of adverts collected by hand from portals. The README says publishing awaited its owner's word, yet the dataset is public (read 2026-12-26)"
 egypt-malls.com,Egypt Malls price index,allowed,"facts only, with citation; no terms page found and robots.txt allows /prices/ (read 2026-12-26)"
 zawya.com,JLL (press release on Zawya),allowed,published figures with citation
+enterpriseam.com,Enterprise (news),allowed,"facts only; cite article; no terms-of-use page found (read 2026-12-28). Industrial land tariff, Cabinet decision 66/2026"
+gomhuriaonline.com,Al Gomhuria (news),allowed,facts only; cite article
+vetogate.com,Veto Gate (news),allowed,facts only; cite article
+aqaryamasr.com,Aqar Ya Masr,allowed,robots.txt allows advert pages; no clause against reuse on the terms page (read 2026-12-28); written request sent 2026-12-28; remove if they refuse
