@@ -59,7 +59,7 @@
 العبور الجديدة,commercial,sale,realized,,267500,14,91,2026-08-31,https://eltaameer.com/archives/468152,"auction, highest price only: 7 shops and 6 offices, sizes cover both, EGP 32.5m"
 العلمين الجديدة,commercial,sale,realized,107000,205000,18,36,2026-12-07,https://www.egyin.com/article/165143/,"auction: 9 shops, above EGP 33m"
 حدائق العاصمة,commercial,sale,realized,215000,245000,,,2026-01-31,https://www.osoulmisrmagazine.com/443337,"auction in January 2026, exact day not published"
-حدائق العاصمة,commercial,sale,realized,262000,285000,,,2026-07-18,https://www.osoulmisrmagazine.com/443337,auction in July 2026; article date
+حدائق العاصمة,commercial,sale,realized,262000,285000,,,2026-07-12,https://almalnews.com/2124298/,"auction: 6 shops, all sold"
 دمياط الجديدة,commercial,sale,realized,46000,120000,12,79,2026-08-10,https://www.iskanmisr.com/87778/,auction: 20 shops and a pharmacy
 دمياط الجديدة,office,sale,realized,30500,37000,49,63,2026-08-10,https://www.iskanmisr.com/87778/,auction: 4 professional and office units
 السادات,commercial,sale,realized,,215000,,,2026-05-17,https://www.elmuashir.com/44150/,"auction, highest price only: 20 shops"
@@ -131,3 +131,12 @@
 مدينة المستقبل,office,sale,market_avg,107345,107345,,,2026-08-31,https://egypt-malls.com/prices/,"Egypt Malls index, August 2026: median offered price in new projects (23 shop, office and medical units together in this city). Marketing site, collection method and payment terms not stated"
 العبور,commercial,sale,market_avg,131250,131250,,,2026-08-31,https://egypt-malls.com/prices/,"Egypt Malls index, August 2026: median offered price in new projects (27 shop, office and medical units together in this city). Marketing site, collection method and payment terms not stated"
 العبور,office,sale,market_avg,100000,100000,,,2026-08-31,https://egypt-malls.com/prices/,"Egypt Malls index, August 2026: median offered price in new projects (27 shop, office and medical units together in this city). Marketing site, collection method and payment terms not stated"
+الإسكندرية,industrial,sale,gov_offer,29610,29610,144,144,2026-10-18,https://www.egyin.com/article/154523/,"Industrial Development Authority, Marghem 2 complex: 15 ready units; price set by the authority, not a market sale; payment terms not stated"
+الأقصر,industrial,sale,gov_offer,8260,8260,384,432,2026-10-18,https://www.egyin.com/article/154524/,"Industrial Development Authority, El Baghdady complex: 23 ready units; price set by the authority, not a market sale; payment terms not stated"
+نجع حمادي,industrial,sale,gov_offer,9565,9565,216,540,2026-10-28,https://www.egyin.com/article/156792/,"Industrial Development Authority, Hiw complex: 105 ready units; price set by the authority, not a market sale; payment terms not stated"
+جرجا,industrial,sale,gov_offer,6955,6955,,,2026-10-18,https://www.egyin.com/article/154505/,"Industrial Development Authority, West Girga complex: 18 ready units, sizes not all stated; price set by the authority, not a market sale; payment terms not stated"
+أبنوب,industrial,sale,gov_offer,5170,5170,450,540,2026-10-27,https://www.egyin.com/article/156791/,"Industrial Development Authority, Arab El Awamer complex: 25 ready units; price set by the authority, not a market sale; payment terms not stated"
+نصر النوبة,industrial,sale,gov_offer,13920,13920,90,180,2026-10-27,https://www.egyin.com/article/156772/,"Industrial Development Authority, El Geneina and El Shobak complex: 118 ready units; price set by the authority, not a market sale; payment terms not stated"
+بني سويف,industrial,sale,gov_offer,12010,12010,432,648,2026-10-18,https://www.egyin.com/article/154510/,"Industrial Development Authority, Bayad El Arab complex: 28 ready units; price set by the authority, not a market sale; payment terms not stated"
+الفيوم الجديدة,industrial,sale,gov_offer,11090,11090,648,648,2026-10-18,https://www.egyin.com/article/154520/,"Industrial Development Authority, Fayoum metal-structure complex: 3 ready units; price set by the authority, not a market sale; payment terms not stated"
+الفيوم الجديدة,industrial,sale,gov_offer,32345,32345,48,48,2026-10-18,https://www.egyin.com/article/154516/,"Industrial Development Authority, Fayoum concrete complex: 45 ready units; price set by the authority, not a market sale; payment terms not stated"
