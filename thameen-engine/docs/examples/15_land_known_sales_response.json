@@ -1,0 +1,335 @@
+{
+  "status": "ok",
+  "property": {
+    "use_type": "land",
+    "governorate": "القاهرة",
+    "city": "الزمالك",
+    "district": null,
+    "street": null,
+    "compound": null,
+    "lat": null,
+    "lon": null,
+    "view": null,
+    "area_m2": 1000,
+    "outdoor_area_m2": null,
+    "subtype": null,
+    "rooms": null,
+    "bathrooms": null,
+    "floor": null,
+    "total_floors": null,
+    "elevator": null,
+    "year_built": null,
+    "building_age": null,
+    "structural_condition": null,
+    "finishing": null,
+    "furnished": null,
+    "utilities": null,
+    "features": null,
+    "annual_rent": null,
+    "known_sales": [
+      {
+        "price": 60000000.0,
+        "area_m2": 600.0,
+        "date": "2026-10-01",
+        "price_per_m2": 100000.0
+      },
+      {
+        "price": 88000000.0,
+        "area_m2": 800.0,
+        "date": "2026-06-15",
+        "price_per_m2": 110000.0
+      }
+    ]
+  },
+  "location": {
+    "governorate": "القاهرة",
+    "city": "الزمالك",
+    "lat": 30.0629925,
+    "lon": 31.2196336,
+    "precision": "city_centre",
+    "nearest_km": {}
+  },
+  "market_value": {
+    "status": "ok",
+    "kind": "market_value",
+    "currency": "EGP",
+    "period": null,
+    "value_low": 39870130,
+    "value_mid": 105000000,
+    "value_high": 276522801,
+    "price_per_m2": 105000,
+    "monthly": null,
+    "confidence": {
+      "level": "low",
+      "label": {
+        "ar": "منخفض",
+        "en": "Low"
+      },
+      "reasons": [
+        {
+          "ar": "مبني على 2 بيعة أدخلها المقيّم، مش على موديل",
+          "en": "Based on 2 sales entered by the appraiser, not on a model"
+        },
+        {
+          "ar": "ما اتعدلش حسب المساحة أو الدور أو التشطيب أو الإطلالة",
+          "en": "Not adjusted for size, floor, finishing or view"
+        },
+        {
+          "ar": "النطاق واسع (من القيمة ÷ 2.6 إلى القيمة × 2.6)، لأن ده اللي بيغطي 80% من فروق أسعار الأراضي جوه المدينة الواحدة في بياناتنا",
+          "en": "The range is wide (the value ÷ 2.6 to the value × 2.6) because that covers 80% of the differences between land prices within one city in our data"
+        },
+        {
+          "ar": "بيعات المقيّم اتحسبت زي ما اتكتبت، والنظام ما راجعهاش. لازم يكون معاها مستند يثبتها",
+          "en": "The appraiser's sales are used as typed and were not verified by the system. They need supporting documents"
+        }
+      ]
+    },
+    "method": "published_prices",
+    "data_basis": "appraiser_sales",
+    "data_as_of": "2026-10-01",
+    "top_factors": [
+      {
+        "name": {
+          "ar": "أسعار البيع الفعلية في المنطقة",
+          "en": "Completed sale prices in the area"
+        },
+        "effect_pct": null,
+        "range_pct": [
+          -62.0,
+          163.4
+        ]
+      }
+    ],
+    "comparables": [],
+    "comparables_level": "area",
+    "comparables_summary": null,
+    "area_prices": null,
+    "assumptions": {},
+    "reasons": [],
+    "published_prices": [
+      {
+        "city": "الزمالك",
+        "price_per_m2_min": 100000,
+        "price_per_m2_max": 100000,
+        "price_basis": "appraiser",
+        "date": "2026-10-01",
+        "source": "إدخال المقيّم (Appraiser's entry)",
+        "source_url": null,
+        "note": "600 m2"
+      },
+      {
+        "city": "الزمالك",
+        "price_per_m2_min": 110000,
+        "price_per_m2_max": 110000,
+        "price_basis": "appraiser",
+        "date": "2026-06-15",
+        "source": "إدخال المقيّم (Appraiser's entry)",
+        "source_url": null,
+        "note": "800 m2"
+      }
+    ],
+    "data_sources": [
+      {
+        "name": "إدخال المقيّم (Appraiser's entry)",
+        "url": null,
+        "price_basis": "appraiser",
+        "records": 2,
+        "latest_date": "2026-10-01"
+      }
+    ],
+    "inputs_not_used": [],
+    "price_trend": null,
+    "approaches": [
+      {
+        "approach": "market",
+        "role": "basis",
+        "value_low": 39870130,
+        "value_mid": 105000000,
+        "value_high": 276522801,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": null
+      },
+      {
+        "approach": "income",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "لا يوجد إيجار مستقل للحساب منه",
+          "en": "There is no independent rent to work from"
+        }
+      },
+      {
+        "approach": "cost",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "لا توجد في النظام بيانات تكلفة بناء أو إهلاك",
+          "en": "The system holds no construction cost or depreciation data"
+        }
+      }
+    ]
+  },
+  "rental_value": {
+    "status": "ok",
+    "kind": "rental_value",
+    "currency": "EGP",
+    "period": "year",
+    "value_low": 1993506,
+    "value_mid": 5250000,
+    "value_high": 13826140,
+    "price_per_m2": 5250,
+    "monthly": {
+      "value_low": 166126,
+      "value_mid": 437500,
+      "value_high": 1152178
+    },
+    "confidence": {
+      "level": "low",
+      "label": {
+        "ar": "منخفض",
+        "en": "Low"
+      },
+      "reasons": [
+        {
+          "ar": "مفيش أسعار مباشرة، فالقيمة محسوبة من القيمة السوقية بمعدل العائد",
+          "en": "No direct prices, so this is derived from the market value through the yield"
+        },
+        {
+          "ar": "الإيجار السنوي الأول 5% من سعر الأرض، حسب قاعدة هيئة التنمية الصناعية المنشورة (ديسمبر 2026)، وبيزيد 10% كل سنة",
+          "en": "First-year rent is 5% of the land price, the Industrial Development Authority's published rule (December 2026), rising 10% a year"
+        },
+        {
+          "ar": "القاعدة منشورة للأراضي الصناعية بس، وتطبيقها على النشاط ده افتراض من الفريق",
+          "en": "The rule was published for industrial land only; applying it to this activity is a team assumption"
+        },
+        {
+          "ar": "بعض الأرقام افتراضات من الفريق، ويجب أن يراجعها المقيّم.",
+          "en": "Some figures are team assumptions the appraiser must review."
+        }
+      ]
+    },
+    "method": "yield",
+    "data_basis": "published_assumptions",
+    "data_as_of": "2026-10-01",
+    "top_factors": [
+      {
+        "name": {
+          "ar": "القيمة السوقية",
+          "en": "Market value"
+        },
+        "effect_pct": null,
+        "range_pct": null
+      },
+      {
+        "name": {
+          "ar": "أسعار البيع الفعلية في المنطقة",
+          "en": "Completed sale prices in the area"
+        },
+        "effect_pct": null,
+        "range_pct": [
+          -62.0,
+          163.4
+        ]
+      }
+    ],
+    "comparables": [],
+    "comparables_level": null,
+    "comparables_summary": null,
+    "area_prices": null,
+    "assumptions": {
+      "cap_rate": {
+        "low": 0.05,
+        "mid": 0.05,
+        "high": 0.05,
+        "unit": "ratio",
+        "status": "assumption",
+        "source_url": "https://www.masrawy.com/news/news_economy/details/2026/12/18/3095882/",
+        "note": "Industrial Development Authority, December 2026 offer: first-year usufruct or rent is 5% of the ownership price per m2, rising 10% a year. Government rule for industrial land only"
+      }
+    },
+    "reasons": [],
+    "published_prices": [],
+    "data_sources": [
+      {
+        "name": "إدخال المقيّم (Appraiser's entry)",
+        "url": null,
+        "price_basis": "appraiser",
+        "records": 2,
+        "latest_date": "2026-10-01"
+      },
+      {
+        "name": "Masrawy (news)",
+        "url": "https://www.masrawy.com/news/news_economy/details/2026/12/18/3095882/",
+        "price_basis": "assumption",
+        "records": 1,
+        "latest_date": null
+      }
+    ],
+    "inputs_not_used": [],
+    "price_trend": null,
+    "approaches": [
+      {
+        "approach": "market",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "أسعار الإيجار لهذا النوع غير كافية",
+          "en": "Not enough rents of this type"
+        }
+      },
+      {
+        "approach": "income",
+        "role": "basis",
+        "value_low": 1993506,
+        "value_mid": 5250000,
+        "value_high": 13826140,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "مشتقة من القيمة السوقية بمعدل العائد",
+          "en": "Derived from the market value through the yield"
+        }
+      },
+      {
+        "approach": "cost",
+        "role": "not_used",
+        "value_low": null,
+        "value_mid": null,
+        "value_high": null,
+        "difference_pct": null,
+        "within_range": null,
+        "income": null,
+        "note": {
+          "ar": "لا توجد في النظام بيانات تكلفة بناء أو إهلاك",
+          "en": "The system holds no construction cost or depreciation data"
+        }
+      }
+    ]
+  },
+  "market_indicators": [],
+  "model_version": "20261226-014550-ad286f8e",
+  "data_updated_at": "2026-12-28T01:19:26",
+  "valued_at": "2026-12-28",
+  "disclaimer": {
+    "ar": "تقدير استرشادي يساعد المقيّم، والقرار النهائي للجنة.",
+    "en": "Indicative estimate to assist the appraiser. The final decision rests with the committee."
+  }
+}

@@ -17,7 +17,7 @@ import pandas as pd
 
 from . import income
 from .config import (ACTIVITIES, DATA_ROOT, DATABASE_URL, DEAL_NAMES, DEAL_TYPES, FINISHING, FURNISHED, H3_RES, LOGS, MIN_COMPARABLES, MODELS,
-                     NEIGHBOUR_KM, USE_NAMES, USE_TYPES, VIEW)
+                     NEIGHBOUR_KM, TARGET_COVERAGE, USE_NAMES, USE_TYPES, VIEW)
 from .data import LOCAL, _nearest, _query, km, places
 from .engine import HOTEL_CLASS_NOTE, Engine, InvalidProperty, _num, _text
 from .report import BASES, PARAMS
@@ -30,17 +30,20 @@ MIN_MARGIN = 0.20        # team assumption: a single published average is shown 
 SIMILAR = 2.0            # a nearby city counts only if its land or housing prices are within this factor
 MAX_SPREAD = 6           # published prices further apart than this say nothing useful about one property
 RECENT_DAYS = 365
+MAX_KNOWN_SALES = 10
+LAND_PPM2 = (50, 1_000_000)  # an appraiser's entry outside this is a slip of the keyboard, such as thousands typed as millions
 ALL_CITIES = "كل المدن"   # the row of price_trend.csv that covers every city
 
 FIELDS = ("use_type", "governorate", "city", "district", "street", "compound", "lat", "lon", "view", "area_m2", "outdoor_area_m2", "subtype",
           "rooms", "bathrooms", "floor", "total_floors", "elevator", "year_built", "building_age", "structural_condition", "finishing",
-          "furnished", "utilities", "features", "annual_rent", "assumptions")
+          "furnished", "utilities", "features", "annual_rent", "assumptions", "known_sales")
 # fields the models could learn from once there is data for them
 MODEL_FIELDS = ("district", "compound", "view", "subtype", "rooms", "bathrooms", "floor", "building_age", "finishing", "furnished")
 ALWAYS_USED = {"use_type", "governorate", "city", "area_m2"}
 # sign of each assumption's effect: value = rent x (1 - vacancy) x (1 - expenses) / cap rate
 _EFFECT = {"cap_rate": lambda x: 1 / x, "vacancy": lambda x: 1 - x, "expense_ratio": lambda x: 1 - x, "adr": float, "occupancy": float}
 _LOW = {"ar": "منخفض", "en": "Low"}
+APPRAISER_SOURCE = "إدخال المقيّم (Appraiser's entry)"
 
 
 def msg(ar, en):
@@ -100,6 +103,7 @@ class Service:
             self._levels.append(g.median()[g.size() >= MIN_COMPARABLES].to_dict())
             if use == "land":
                 self._land = g.median().to_dict()  # even one price: enough to refuse a neighbour that is far from it
+        self._land_factor = _within_city_factor(self.real[(self.real.use_type == "land") & (self.real.deal_type == "sale")])
 
     # ---------------------------------------------------------------- input
 
@@ -124,6 +128,8 @@ class Service:
         _num(p, "outdoor_area_m2", 0, 5e7), _num(p, "total_floors", 0, 200), _num(p, "annual_rent", 0)
         if not isinstance(p.get("assumptions", {}), dict):
             raise InvalidProperty("assumptions must be an object")
+        if "known_sales" in p:
+            p["known_sales"] = _known_sales(p["known_sales"], p.get("use_type"), now)
         year = _num(p, "year_built", 1800, now.year)
         if year is not None:
             p["building_age"] = now.year - year
@@ -153,19 +159,26 @@ class Service:
                 return 1 / SIMILAR <= level[a] / level[b] <= SIMILAR
         return None
 
-    def _published(self, s, deal, now):
+    def _published(self, s, deal, now, known=()):
         """Published prices of this use: same city first, then cities within NEIGHBOUR_KM. Prices as published (rent is monthly)."""
         r = self.eng.ranges
         r = r[(r.use_type == s["use_type"]) & (r.deal_type == deal) & r.ppm2_min.notna() & r.ppm2_max.notna()]  # "highest price only" notices left out
         a = pd.DataFrame({"city": r.city, "low": r.ppm2_min, "high": r.ppm2_max, "price_basis": r.price_basis, "date": pd.to_datetime(r.date), "source_url": r.source_url, "note": r.note})
         d = self.real[(self.real.use_type == s["use_type"]) & (self.real.deal_type == deal)]
-        if len(d) > 50:
-            d = d.iloc[:0]  # types with many rows go through the model; only its published averages are a fallback
+        if len(d) > 50:  # types with many rows go through the model; its published averages and this city's own completed land sales are the fallback
+            d = d[(d.price_basis == "realized") & (d.city == s["city"])] if s["use_type"] == "land" else d.iloc[:0]
         b = pd.DataFrame({"city": d.city, "low": d.price_per_m2, "high": d.price_per_m2, "price_basis": d.price_basis, "date": d.listing_date, "source_url": d.source_url,
-                          "note": [f"{_text(x.district) or x.city}, {x.area_m2:,.0f} m2" for x in d.itertuples()]})
+                          "note": [", ".join(filter(None, (_text(x.district) or x.city, _text(x.subtype) if s["use_type"] == "land" else None, f"{x.area_m2:,.0f} m2"))) for x in d.itertuples()]})
         t = pd.concat([x for x in (a, b) if len(x)], ignore_index=True) if len(a) or len(b) else a
         t = t[(t.date <= now) & ((now - t.date).dt.days <= MAX_AGE_DAYS)]
         same = t[t.city == s["city"]]
+        if known and deal == "sale":
+            k = pd.DataFrame([{"city": s["city"], "low": x["price_per_m2"], "high": x["price_per_m2"], "price_basis": "appraiser", "date": pd.Timestamp(x["date"]), "source_url": None,
+                               "note": f"{x['area_m2']:,.0f} m2"} for x in known])
+            held = same[(same.price_basis == "realized") & ~same.low.map(lambda v: bool((abs(k.low / v - 1) < 0.005).any())).astype(bool)]  # the appraiser may enter an auction we already hold
+            return pd.concat([x for x in (k, held) if len(x)], ignore_index=True), "area"
+        if s["use_type"] == "land" and (same.price_basis == "realized").any():
+            same = same[same.price_basis == "realized"]  # decision 191: a completed sale is better evidence than an offer or an average
         if len(same):
             return same, "area"
         c = places().coords
@@ -179,8 +192,8 @@ class Service:
             return t.iloc[:0], "none"  # the nearby cities sell above the highest price published in this city
         return near, "neighbours" if len(near) else "none"
 
-    def _from_published(self, out, s, deal, now):
-        t, level = self._published(s, deal, now)
+    def _from_published(self, out, s, deal, now, known=()):
+        t, level = self._published(s, deal, now, known)
         if not len(t):
             return None
         if t.high.max() / t.low.min() > MAX_SPREAD and (t.low == t.high).any():
@@ -188,21 +201,34 @@ class Service:
             t = avg if len(avg) else t  # averages describe the market better than single offers far from each other
         low, high, mid = t.low.min(), t.high.max(), float(((t.low + t.high) / 2).median())
         if high / low > MAX_SPREAD:
-            out["reasons"].append(msg(f"الأسعار المنشورة متباعدة جدًا ({low:,.0f} إلى {high:,.0f} جنيه للمتر)، فما تنفعش لتقدير عقار واحد.",
-                                      f"Published prices are too far apart (EGP {low:,.0f} to {high:,.0f} per m2) to value one property."))
+            out["reasons"].append(msg(f"الأسعار المتاحة متباعدة جدًا ({low:,.0f} إلى {high:,.0f} جنيه للمتر)، فما تنفعش لتقدير عقار واحد.",
+                                      f"The prices at hand are too far apart (EGP {low:,.0f} to {high:,.0f} per m2) to value one property."))
             return None
-        low, high = min(low, mid * (1 - MIN_MARGIN)), max(high, mid * (1 + MIN_MARGIN))
+        sold = s["use_type"] == "land" and level == "area" and bool(t.price_basis.isin(("realized", "appraiser")).all())
+        f, entered = self._land_factor if sold else None, int((t.price_basis == "appraiser").sum())
+        low, high = (min(low, mid / f), max(high, mid * f)) if f else (min(low, mid * (1 - MIN_MARGIN)), max(high, mid * (1 + MIN_MARGIN)))
         where = ("نفس المدينة", "the same city") if level == "area" else ("مدن قريبة مستوى أسعارها مشابه", "nearby cities with similar price levels")
         why = [msg(f"مبني على {len(t)} سعر أو متوسط منشور من {where[0]}، مش على موديل", f"Based on {len(t)} published prices or averages from {where[1]}, not on a model"),
                msg("ما اتعدلش حسب المساحة أو الدور أو التشطيب أو الإطلالة", "Not adjusted for size, floor, finishing or view"),
                msg(f"أقل هامش في النطاق {MIN_MARGIN:.0%}، وده افتراض من الفريق", f"The range is at least {MIN_MARGIN:.0%} either side, a team assumption")]
+        if sold:
+            n = len(t) - entered
+            parts = [x for x in ((f"{entered} بيعة أدخلها المقيّم", f"{entered} sales entered by the appraiser") if entered else None, (f"{n} سعر مزاد فعلي في نفس المدينة", f"{n} completed auction prices in the same city") if n else None) if x]
+            why[0] = msg(f"مبني على {' و'.join(x[0] for x in parts)}، مش على موديل", f"Based on {' and '.join(x[1] for x in parts)}, not on a model")
+            if entered:
+                why.append(msg("بيعات المقيّم اتحسبت زي ما اتكتبت، والنظام ما راجعهاش. لازم يكون معاها مستند يثبتها", "The appraiser's sales are used as typed and were not verified by the system. They need supporting documents"))
+            if f:
+                why[2] = msg(f"النطاق واسع (من القيمة ÷ {f:.1f} إلى القيمة × {f:.1f})، لأن ده اللي بيغطي {TARGET_COVERAGE:.0%} من فروق أسعار الأراضي جوه المدينة الواحدة في بياناتنا",
+                             f"The range is wide (the value ÷ {f:.1f} to the value × {f:.1f}) because that covers {TARGET_COVERAGE:.0%} of the differences between land prices within one city in our data")
+            if t.note.str.contains("ومبان").any():
+                why.append(msg("سعر المزاد شامل مباني قايمة على الأرض، مش أرض فاضية", "The auction price includes buildings standing on the plot, not bare land"))
         if t.note.str.contains("instalments").any():
             why.append(msg("فيه متوسطات من إعلانات تقسيط ما اتحولتش لسعر كاش، فالقيمة ممكن تكون أعلى من الكاش",
                            "Some averages come from instalment adverts not converted to cash, so the value may be above a cash price"))
         spread = [round(100 * (low / mid - 1), 1), round(100 * (high / mid - 1), 1)]
         a = s["area_m2"] * (12 if deal == "rent" else 1)  # published rents are stored per month
-        return {"method": "published_prices", "data_basis": "published_averages", "value_low": low * a, "value_mid": mid * a, "value_high": high * a,
-                "top_factors": [{"name": msg("أسعار المتر المنشورة في المنطقة", "Published prices per m² in the area"), "effect_pct": None, "range_pct": spread}],
+        return {"method": "published_prices", "data_basis": "appraiser_sales" if entered else "published_averages", "value_low": low * a, "value_mid": mid * a, "value_high": high * a,
+                "top_factors": [{"name": msg("أسعار البيع الفعلية في المنطقة", "Completed sale prices in the area") if sold else msg("أسعار المتر المنشورة في المنطقة", "Published prices per m² in the area"), "effect_pct": None, "range_pct": spread}],
                 "comparables_level": level, "confidence": {"level": "low", "label": _LOW, "reasons": why}, "data_as_of": str(t.date.max().date()), "_rows": t}
 
     def _income_assumptions(self, s, overrides):
@@ -258,7 +284,7 @@ class Service:
 
     def _value(self, p, s, deal, now, allow_synthetic):
         """Direct evidence for one value: the model, then income, then published prices."""
-        base = self.eng.valuate({k: v for k, v in p.items() if k not in ("annual_rent", "assumptions")} | (
+        base = self.eng.valuate({k: v for k, v in p.items() if k not in ("annual_rent", "assumptions", "known_sales")} | (
             {k: p[k] for k in ("annual_rent", "assumptions") if k in p} if deal == "sale" else {}) | {"deal_type": deal}, as_of=now, allow_synthetic=allow_synthetic)
         if base["method"] == "hedonic_model" and s["use_type"] in ("office", "commercial", "industrial") and base["comparables_level"] == "neighbours":
             # Too few adverts in the city itself, and the model does not check that the nearby cities are alike: use published prices, which do.
@@ -293,12 +319,17 @@ class Service:
                                   *_sensitivity(base["assumptions"])]
             out["data_as_of"] = str(now.date())
         elif base["status"] != "ok":
-            got = self._from_published(out, s, deal, now)
+            got = self._from_published(out, s, deal, now, p.get("known_sales", ()))
             if got:
                 rows = got.pop("_rows")
                 out |= {**got, "status": "ok"}
                 if not out["comparables"]:
                     out["comparables_level"] = got["comparables_level"]
+        if out["method"] == "hedonic_model" and deal == "sale" and p.get("known_sales"):
+            m = float(np.median([x["price_per_m2"] for x in p["known_sales"]]))
+            diff = 100 * (m * s["area_m2"] / out["value_mid"] - 1)
+            out["confidence"]["reasons"].append(msg(f"بيعات المقيّم (وسيطها {m:,.0f} جنيه للمتر) بتفرق {diff:+.0f}% عن التقدير. اتعرضت للمراجعة وما غيرتش الرقم، لأن المدينة فيها أسعار كفاية للموديل",
+                                                    f"The appraiser's sales (median EGP {m:,.0f} per m2) differ by {diff:+.0f}% from the estimate. They are shown for review and did not change the figure, because the city has enough prices for the model"))
         return self._finish(out, base, rows, p, s, deal, now, k)
 
     def _finish(self, out, base, rows, p, s, deal, now, k):
@@ -316,7 +347,7 @@ class Service:
         t = rows if rows is not None else self._published(s, deal, now)[0]
         t = t.sort_values("date", ascending=False)
         out["published_prices"] = [{"city": r.city, "price_per_m2_min": round(r.low * k), "price_per_m2_max": round(r.high * k), "price_basis": r.price_basis,
-                                    "date": str(r.date.date()), "source": _source_name(r.source_url), "source_url": r.source_url, "note": _text(r.note)} for r in t.itertuples()][:8]
+                                    "date": str(r.date.date()), "source": _source_name(r.source_url) if r.source_url else APPRAISER_SOURCE, "source_url": r.source_url, "note": _text(r.note)} for r in t.itertuples()][:8]
         out["data_sources"] = self._sources(out, s, deal)
         out["inputs_not_used"] = self._not_used(out, p, f"{s['use_type']}_{deal}")
         out["price_trend"] = self._price_trend(s["use_type"], deal, s["city"])
@@ -393,6 +424,8 @@ class Service:
             used -= {"area_m2"}
         elif out["method"] == "yield":
             used |= {"assumptions"}
+        elif out["data_basis"] == "appraiser_sales":
+            used |= {"known_sales"}
         return [f for f in FIELDS if f in p and f not in used and not (f == "building_age" and "year_built" in p)]
 
     # ---------------------------------------------------------------- approaches
@@ -592,6 +625,53 @@ class Service:
 
 
 DEAL_NAMES_YEAR = {"sale": DEAL_NAMES["sale"], "rent": ("القيمة الإيجارية السنوية", "Yearly rental value")}
+
+
+def _known_sales(v, use_type, now):
+    """Completed land sales the appraiser knows of: total price, area and date only, so that no names can be typed in."""
+    if use_type != "land":
+        _bad("known_sales is for land only")
+    if not isinstance(v, list) or len(v) > MAX_KNOWN_SALES:
+        _bad(f"known_sales must be a list of up to {MAX_KNOWN_SALES} sales")
+    out = []
+    for i, x in enumerate(v, 1):
+        if not isinstance(x, dict) or set(x) != {"price", "area_m2", "date"}:
+            _bad(f"known_sales {i}: price, area_m2 and date are required, and nothing else")
+        x = dict(x)
+        try:
+            price, area = _num(x, "price", 1, required=True), _num(x, "area_m2", 1, 5e7, required=True)
+        except InvalidProperty as e:
+            _bad(f"known_sales {i}: {e}")
+        try:
+            date = pd.Timestamp(dt.date.fromisoformat(x["date"]))
+        except (TypeError, ValueError):
+            _bad(f"known_sales {i}: date must be YYYY-MM-DD")
+        if not 0 <= (now - date).days <= MAX_AGE_DAYS:
+            _bad(f"known_sales {i}: the sale must be within the last {MAX_AGE_DAYS} days")
+        if not LAND_PPM2[0] <= price / area <= LAND_PPM2[1]:
+            _bad(f"known_sales {i}: {price / area:,.0f} per m2 is not a plausible land price; price is the total in EGP")
+        out.append({"price": price, "area_m2": area, "date": str(date.date()), "price_per_m2": price / area})
+    if len({tuple(x.values()) for x in out}) < len(out):
+        _bad("known_sales: the same sale is entered twice")
+    return out
+
+
+def _within_city_factor(d):
+    """How far apart land prices sit inside one city: the ratio that TARGET_COVERAGE of pairs stay within, each city counting once. None: too few cities.
+
+    The same range serves several sales: with 2 or 3 of them the measured ratio was 2.3 and 2.6 against 2.6 for one (28 December 2026), so no gain could be shown.
+    """
+    ratios, weights = [], []
+    for _, g in d.groupby("city"):
+        p = np.log(g.drop_duplicates(["source_url", "price_per_m2"]).price_per_m2.to_numpy(float))
+        x = np.abs(p[:, None] - p[None, :])[np.triu_indices(len(p), 1)]
+        if len(x):
+            ratios.append(x), weights.append(np.full(len(x), 1 / len(x)))
+    if len(ratios) < 10:
+        return None
+    x, w = np.concatenate(ratios), np.concatenate(weights)
+    i = np.argsort(x)
+    return float(np.exp(x[i][np.searchsorted(np.cumsum(w[i]) / w.sum(), TARGET_COVERAGE)]))
 
 
 def _bad(text):

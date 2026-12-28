@@ -317,3 +317,75 @@ def test_supply_and_demand_are_shown_and_never_used(svc, flat):
         assert title in llm.write_report(flat, lang)["text"]
     old = {k: v for k, v in flat.items() if k != "market_indicators"}  # stored before contract 1.3
     assert "Supply and demand" not in report.appraisal_report(old, "en")
+
+
+def test_a_completed_land_sale_in_the_city_comes_before_its_neighbours(svc):
+    """Decision 191: one auction in the place itself outranks averages of nearby cities, with a range as wide as land prices really vary."""
+    f = svc._land_factor
+    assert 1.2 < f < 6
+    for city, price in (("الجمالية", 9200), ("شبرا الخيمة", 23500)):
+        r = svc.appraise({"use_type": "land", "city": city, "area_m2": 1500}, as_of="2026-12-28")
+        v = r["market_value"]
+        assert v["status"] == "ok" and v["method"] == "published_prices" and v["confidence"]["level"] == "low"
+        assert v["price_per_m2"] == price and v["value_mid"] == price * 1500 and v["comparables_level"] == "area"
+        assert v["value_low"] == pytest.approx(price * 1500 / f, abs=1) and v["value_high"] == pytest.approx(price * 1500 * f, abs=1)
+        assert [x["price_basis"] for x in v["published_prices"]] == ["realized"] and v["published_prices"][0]["city"] == city
+        assert any("مباني" in x["ar"] for x in v["confidence"]["reasons"])
+        assert r["rental_value"]["value_mid"] == pytest.approx(0.05 * v["value_mid"], abs=1)
+
+
+def test_a_land_sale_is_not_used_before_it_happened_or_elsewhere(svc):
+    before = svc.appraise({"use_type": "land", "city": "الجمالية", "area_m2": 1500}, as_of="2026-07-01")["market_value"]
+    assert all(x["price_basis"] != "realized" for x in before["published_prices"])
+    other = svc.appraise({"use_type": "land", "city": "القاهرة الجديدة", "area_m2": 1000}, as_of="2026-12-28")["market_value"]
+    assert other["method"] == "hedonic_model" and all(x["price_basis"] != "realized" for x in other["published_prices"])
+    held_out = svc.appraise({"use_type": "land", "city": "الإسكندرية", "area_m2": 1000}, as_of="2026-12-28")["market_value"]
+    assert held_out["status"] == "insufficient_data"
+
+
+SALES = [{"price": 60_000_000, "area_m2": 600, "date": "2026-10-01"}, {"price": 88_000_000, "area_m2": 800, "date": "2026-06-15"}, {"price": 45_000_000, "area_m2": 500, "date": "2026-11-20"}]
+ZAMALEK = {"use_type": "land", "city": "الزمالك", "area_m2": 1000}
+
+
+def test_the_appraiser_can_supply_land_sales_where_there_are_none(svc):
+    assert svc.appraise(ZAMALEK, as_of="2026-12-28")["market_value"]["status"] == "insufficient_data"
+    r = svc.appraise(ZAMALEK | {"known_sales": SALES}, as_of="2026-12-28")
+    v, f = r["market_value"], svc._land_factor
+    json.dumps(r, allow_nan=False)
+    assert r["status"] == "ok" and v["data_basis"] == "appraiser_sales" and v["confidence"]["level"] == "low" and v["data_as_of"] == "2026-11-20"
+    assert v["price_per_m2"] == 100_000 and v["value_mid"] == 100_000_000  # the median of 100,000, 110,000 and 90,000
+    assert v["value_low"] == pytest.approx(1e8 / f, abs=1) and v["value_high"] == pytest.approx(1e8 * f, abs=1)
+    assert {x["price_basis"] for x in v["published_prices"]} == {"appraiser"} and "known_sales" not in v["inputs_not_used"]
+    assert r["rental_value"]["value_mid"] == pytest.approx(5_000_000, abs=1)
+    for lang, word in (("ar", "أدخلها المقيّم"), ("en", "entered by the appraiser")):
+        text = llm.write_report(r, lang)["text"]
+        assert word in text and "None" not in text and "100,000" in text
+    assert "known_sales" not in (appraisal.LOGS / "audit.jsonl").read_text(encoding="utf-8")
+
+
+def test_known_sales_join_our_auction_once_and_never_move_the_model(svc):
+    ask = lambda city, sales: svc.appraise({"use_type": "land", "city": city, "area_m2": 1000, "known_sales": sales}, as_of="2026-12-28")["market_value"]
+    v = ask("الجمالية", [{"price": 11_200_000, "area_m2": 1000, "date": "2026-09-01"}])
+    assert v["price_per_m2"] == 10_200 and {x["price_basis"] for x in v["published_prices"]} == {"appraiser", "realized"}
+    assert len(ask("الجمالية", [{"price": 1783.64 * 9200, "area_m2": 1783.64, "date": "2026-07-22"}])["published_prices"]) == 1
+    plain = svc.appraise({"use_type": "land", "city": "القاهرة الجديدة", "area_m2": 1000}, as_of="2026-12-28")["market_value"]
+    v = ask("القاهرة الجديدة", SALES)
+    assert v["value_mid"] == plain["value_mid"] and v["value_low"] == plain["value_low"] and "known_sales" in v["inputs_not_used"]
+    assert any("بيعات المقيّم" in x["ar"] for x in v["confidence"]["reasons"])
+
+
+def test_far_apart_known_sales_give_no_value(svc):
+    v = svc.appraise(ZAMALEK | {"known_sales": [SALES[0], {"price": 1_000_000, "area_m2": 500, "date": "2026-10-01"}]}, as_of="2026-12-28")["market_value"]
+    assert v["status"] == "insufficient_data" and any("متباعدة" in x["ar"] for x in v["reasons"])
+
+
+@pytest.mark.parametrize("bad", ["x", [{"price": 1e6}], [SALES[0] | {"buyer": "x"}], [SALES[0] | {"date": "2027-01-01"}], [SALES[0] | {"date": "2020-01-01"}], [SALES[0] | {"date": 5}],
+                                 [SALES[0] | {"price": 100_000}, SALES[1] | {"price": 5}], [SALES[0], SALES[0]], [SALES[0]] * 11, [SALES[0] | {"price": float("nan")}]])
+def test_bad_known_sales_are_refused(svc, bad):
+    with pytest.raises(InvalidProperty):
+        svc.appraise(ZAMALEK | {"known_sales": bad}, as_of="2026-12-28")
+
+
+def test_known_sales_are_for_land(svc):
+    with pytest.raises(InvalidProperty):
+        svc.appraise(FLAT | {"known_sales": SALES}, as_of="2026-12-28")

@@ -4,7 +4,7 @@ import re
 from .config import DEAL_NAMES, USE_NAMES
 
 BASES = {"asking": ("سعر إعلان", "asking price"), "gov_offer": ("طرح حكومي", "government offer"), "realized": ("سعر مزاد أو عقد", "auction or contract"),
-         "market_avg": ("متوسط منشور", "published average")}
+         "market_avg": ("متوسط منشور", "published average"), "appraiser": ("بيعة أدخلها المقيّم", "sale entered by the appraiser")}
 
 _DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩٫٬", "0123456789.,")
 PARAMS = {"cap_rate": ("معدل الرسملة", "Capitalisation rate"), "vacancy": ("نسبة الشواغر", "Vacancy"), "expense_ratio": ("نسبة المصروفات", "Expense ratio"),
@@ -109,6 +109,10 @@ def appraisal_report(r, lang="ar"):
             L.append(f"- {f['name'][lang]}" + (f": {size}" if size else ""))
         for c in v["comparables"]:
             L.append(T("- حالة مثل: ", "- Comparable: ") + f"{c['city']}{T('، ', ', ') + _place(c) if _place(c) else ''}, {c['area_m2']:,g} {T('م²', 'm²')}, {money(c['price_per_m2'])}/{T('م²', 'm²')}, {c['date']}")
+        if v["method"] == "published_prices":
+            for x in v["published_prices"]:
+                rng = " – ".join(_n(y) for y in dict.fromkeys((x["price_per_m2_min"], x["price_per_m2_max"])))
+                L.append(T("- سعر مستخدم: ", "- Price used: ") + f"{x['city']}{T('، ', ', ') + x['note'] if x['note'] else ''}: {rng} {T('جنيه للمتر', 'EGP per m²')}, {BASES[x['price_basis']][i]}, {x['date']}")
         if v["assumptions"]:
             L.append(T("الافتراضات:", "Assumptions:"))
             for k, x in v["assumptions"].items():
@@ -125,7 +129,7 @@ def appraisal_report(r, lang="ar"):
             lo, hi = t["typical_range_pct"]
             L.append(T(f"اتجاه الأسعار ({where}، من {t['from']} إلى {t['to']}): {t['change_pct']:+.1f}%، ونصف المجموعات بين {lo:+.1f}% و{hi:+.1f}% ({t['groups']} مجموعة). ",
                        f"Price trend ({where}, {t['from']} to {t['to']}): {t['change_pct']:+.1f}%, half of the groups between {lo:+.1f}% and {hi:+.1f}% ({t['groups']} groups). ") + t["note"][lang])
-        L += [T("مصادر البيانات:", "Data sources:"), *(f"- {x['name']}: {x['url']}" for x in v["data_sources"])]
+        L += [T("مصادر البيانات:", "Data sources:"), *(f"- {x['name']}" + (f": {x['url']}" if x["url"] else "") for x in v["data_sources"])]
         if v["inputs_not_used"]:
             L.append(T("بيانات اتسجلت ولم تؤثر على الرقم: ", "Recorded but did not affect the figure: ") + ", ".join(v["inputs_not_used"]))
     if r.get("market_indicators"):

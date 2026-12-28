@@ -122,34 +122,34 @@
       "median_width": 1.569921559316032
     },
     "land_sale": {
-      "n": 71,
+      "n": 72,
       "measurable": true,
-      "median_ratio": 0.9865657056585043,
-      "cod": 35.21147532213762,
-      "prd": 1.1769962746878186,
-      "within_10pct": 0.18309859154929578,
-      "median_abs_error": 0.2693378906249999,
+      "median_ratio": 0.9797269632750182,
+      "cod": 35.993777711672955,
+      "prd": 1.1901133700344615,
+      "within_10pct": 0.16666666666666666,
+      "median_abs_error": 0.26938191969983827,
       "passes": {
         "median_ratio": true,
         "cod": false,
         "prd": false
       },
       "baseline": {
-        "n": 71,
+        "n": 72,
         "measurable": true,
-        "median_ratio": 0.9276386442731368,
-        "cod": 50.01323176801354,
-        "prd": 1.2582989831976477,
-        "within_10pct": 0.18309859154929578,
-        "median_abs_error": 0.27899664217646736,
+        "median_ratio": 0.9248464314968352,
+        "cod": 50.374767549347936,
+        "prd": 1.2715903632513645,
+        "within_10pct": 0.18055555555555555,
+        "median_abs_error": 0.2795552013051676,
         "passes": {
           "median_ratio": true,
           "cod": false,
           "prd": false
         }
       },
-      "coverage": 0.7464788732394366,
-      "median_width": 1.1702107271389877
+      "coverage": 0.7361111111111112,
+      "median_width": 1.1725904212909515
     },
     "office_rent": {
       "n": 938,
@@ -321,9 +321,9 @@
     "land_sale": {
       "new_rows": 70,
       "psi": {
-        "log_area": 0.26854689108060753,
-        "log_price": 0.25313990444061746,
-        "km_cairo": 0.44125111712649406
+        "log_area": 0.2902160423337375,
+        "log_price": 0.29493753001396783,
+        "km_cairo": 0.45895260391723847
       },
       "retrain": true
     },
