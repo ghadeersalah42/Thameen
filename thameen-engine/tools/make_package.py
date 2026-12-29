@@ -6,7 +6,7 @@ ENGINE = Path(__file__).resolve().parents[1]
 DATA, OUT = ENGINE.parent / "thameen-data", ENGINE.parent / "RE-01_Team_Package.zip"
 SKIP = {"__pycache__", ".pytest_cache", ".venv", ".env", "logs"}
 model = (ENGINE / "models/current.txt").read_text(encoding="utf-8").strip()
-parts = [ENGINE / x for x in ("README.md", "requirements.txt", "requirements-lock.txt", "pytest.ini", "retrain.bat", "config", "docs", "src", "tests", "gis", "tools/make_gis_layers.py", "tools/measure_yields.py", "models/current.txt", f"models/{model}")]
+parts = [ENGINE / x for x in ("README.md", "requirements.txt", "requirements-lock.txt", "pytest.ini", "retrain.bat", "config", "docs", "src", "tests", "gis", "tools/make_gis_layers.py", "tools/measure_yields.py", "tools/check_prd.py", "models/current.txt", f"models/{model}")]
 parts += [DATA / x for x in ("README.md", "requirements.txt", "docker-compose.yml", "docs", "sql", "src", "data/reference", "data/processed/thameen.db", "data/processed/osm_poi.parquet", "data/processed/osm_places.parquet")]
 parts += [ENGINE.parent / "RE-01_Ministry_Requirements_Checklist.xlsx"]
 

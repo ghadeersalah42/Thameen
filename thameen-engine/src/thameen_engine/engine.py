@@ -9,11 +9,13 @@ import pandas as pd
 from . import comparables as cmp
 from . import income
 from .config import MIN_SIMILAR, DATABASE_URL, DEAL_TYPES, FINISHING, FURNISHED, LABELS, LOGS, MIN_COMPARABLES, MIN_REAL_ROWS, MODELS, USE_TYPES, VIEW
-from .data import add_features, load_ranges, load_training, places
+from .data import add_features, km, load_ranges, load_training, places
+from .messages import SUBTYPES, arabic, district_names
 from .model import PriceContext, place_key
 from .train import load_current, subset
 
 DEFAULT_KIND = {"commercial": "محل", "office": "مكتب إداري", "industrial": "مصنع"}  # assumed when no subtype is given: the most common advert
+POINT_KM = 30  # a map point this far from the city's centre is refused, or farther where the city's own adverts spread wider (team choice)
 WEAK_COD = 40  # cross-validated COD above this: low confidence whatever the comparables (team choice)
 LEVEL_TEXT = {"h3": ("نفس الخلية الجغرافية", "same map cell"), "area": ("نفس المنطقة", "same area"),
               "neighbours": ("المناطق المجاورة", "neighbouring areas"), "none": ("لا يوجد", "none")}
@@ -28,7 +30,11 @@ ADVERTISED_NOTE = {"ar": "سعر الليلة وسيط أسعار معلنة ع�
 
 
 class InvalidProperty(ValueError):
-    pass
+    """Bad input. str() is the English text; message holds both languages for the screen."""
+
+    def __init__(self, en, ar=None):
+        super().__init__(en)
+        self.message = {"ar": ar or arabic(en), "en": en}
 
 
 def _num(p, k, low=None, high=None, required=False):
@@ -65,6 +71,14 @@ class Engine:
         points = named.groupby(place_key(named, "compound"))[["lat", "lon"]].median()
         self.compound_points = dict(zip(points.index, points.itertuples(index=False, name=None)))
         self.compounds = {c: sorted(set(g.compound)) for c, g in named.groupby("city")}  # for the form's drop-down list
+        real = featured[~featured.is_synthetic]
+        self.known = {k: {(c, str(v).casefold().strip()): v for c, v in real[["city", k]].dropna().drop_duplicates().itertuples(index=False)} for k in ("district", "compound")}
+        self.subtypes = {u: set(g.subtype.dropna()) for u, g in real.groupby("use_type")}
+        at = real[real.geocode_precision == "exact"]
+        centre = at.city.map(places().coords)
+        at, centre = at[centre.notna()], centre[centre.notna()]
+        far = pd.Series(km(at.lat, at.lon, centre.str[0].astype(float), centre.str[1].astype(float)), at.index).groupby(at.city)
+        self.reach = (1.5 * far.quantile(0.99)[far.size() >= 30]).to_dict()
         self.contexts = {}
         for name in self.models:
             d, basis = subset(self.rows, *name.rsplit("_", 1))
@@ -79,7 +93,7 @@ class Engine:
             raise InvalidProperty("deal_type must be sale or rent")
         city = places().city(p.get("city") or "")
         if not city:
-            raise InvalidProperty("city is missing or not in cities.csv")
+            raise self._unknown_city(p.get("city"))
         for k, codes in (("finishing", FINISHING), ("view", VIEW), ("furnished", FURNISHED)):
             if p.get(k) not in (None, *codes):
                 raise InvalidProperty(f"{k} must be one of {', '.join(codes)}")
@@ -91,17 +105,73 @@ class Engine:
         if compound and (lat is None or lon is None):  # a known compound gives the point
             lat, lon = self.compound_points.get(place_key(pd.DataFrame([{"city": city, "compound": compound}]), "compound")[0], (None, None))
         exact = lat is not None and lon is not None
-        compound = next((c for c in self.compounds.get(city, ()) if compound and c.casefold() == compound.casefold().strip()), compound)
+        notes = []
+        district, compound = (self._known_name(k, city, _text(p.get(k)), notes) for k in ("district", "compound"))
+        subtype = p.get("subtype")
+        if use in SUBTYPES and _text(subtype):
+            subtype = SUBTYPES[use].get(subtype.casefold().strip(), subtype.strip())
+            if subtype not in self.subtypes.get(use, ()):
+                notes.append({"ar": f"النوع \"{subtype}\" مش موجود في بياناتنا، فاتحسب كأنه مش مكتوب", "en": f"\"{subtype}\" is not a kind of unit in the data, so it was treated as not given"})
+                subtype = None
+        if exact:
+            self._check_point(city, lat, lon)
         if not exact:
             lat, lon = places().coords.get(city, (np.nan, np.nan))
         return {"use_type": use, "deal_type": deal, "city": city, "governorate": places().governorate.get(city),
-                "area_m2": _num(p, "area_m2", 1, 5e7, required=True), "subtype": p.get("subtype"), "rooms": _num(p, "rooms", 0, 5000),
-                "district": _text(p.get("district")), "compound": compound, "bathrooms": _num(p, "bathrooms", 0, 5000), "furnished": p.get("furnished") or ("no" if use == "residential" else None),  # unfurnished unless stated
+                "area_m2": _num(p, "area_m2", 1, 5e7, required=True), "subtype": subtype, "rooms": _num(p, "rooms", 0, 5000),
+                "district": district, "compound": compound, "notes": notes, "bathrooms": _num(p, "bathrooms", 0, 5000), "furnished": p.get("furnished") or ("no" if use == "residential" else None),  # unfurnished unless stated
                 "star_rating": None if stars is None else int(stars),
                 "floor": _num(p, "floor", -5, 200), "building_age": _num(p, "building_age", 0, 300),
                 "outdoor_area_m2": _num(p, "outdoor_area_m2", 0, 5e7) or None,  # 0 means none, which adverts leave unsaid
                 "finishing": p.get("finishing"), "view": p.get("view"), "price_basis": p.get("price_basis", "gov_offer" if use == "land" else "asking"),
                 "lat": lat, "lon": lon, "exact_location": exact, "geocode_precision": "exact" if exact else "city"}
+
+    def _unknown_city(self, text):
+        """The refusal says what to write instead when the name is a governorate or a district we know."""
+        if not _text(text) or not text.strip():
+            return InvalidProperty("city is required")
+        gov = places().governorate
+        from thameen_data.places import normalize
+        name = normalize(text)
+        if name in {normalize(g) for g in gov.values()}:
+            inside = [c for c, g in gov.items() if normalize(g) == name][:4]
+            return InvalidProperty(f"{text} is a governorate: give the city or area inside it", f"{text} محافظة. اكتب المدينة أو المنطقة جواها، زي: {'، '.join(inside)}")
+        typed, _ = district_names()
+        where = next(((c, d) for (c, n), d in typed.items() if n == name), None) or next(((c, d) for (c, n), d in self.known["district"].items() if n == name), None)
+        if where:
+            return InvalidProperty(f"{text} is a district of {where[0]}: put {where[0]} in city and {text} in district", f"{text} منطقة جوه {where[0]}. اكتب {where[0]} في المدينة، و{text} في الحي")
+        return InvalidProperty(f"{text} is not in the list of cities", f"{text} مش في قايمة المدن عندنا. اختار من القايمة، أو أقرب مدينة ليها")
+
+    def _known_name(self, kind, city, text, notes):
+        """The district or compound as the adverts write it. A name we do not know moves no price, so the answer says so instead of seeming to use it."""
+        if not text or not text.strip():
+            return None
+        name = text.casefold().strip()
+        if kind == "district":
+            from thameen_data.places import normalize
+            name = district_names()[0].get((city, normalize(text)), name).casefold()
+        found = self.known[kind].get((city, name))
+        if found is None and places().city(text) != city:  # typing the city again as its district is harmless
+            ar, en = ("الحي", "district") if kind == "district" else ("الكمبوند", "compound")
+            notes.append({"ar": f"{ar} \"{text.strip()}\" مش موجود في إعلاناتنا في {city}، فما أثرش على الرقم. اختاره من القايمة لو موجود", "en": f"The {en} \"{text.strip()}\" is not in our adverts of {city}, so it did not move the figure. Pick it from the list if it is there"})
+        return found
+
+    def _check_point(self, city, lat, lon):
+        here = places().coords.get(city)
+        if here is None:
+            return
+        far, limit = float(km(lat, lon, *here)), max(POINT_KM, self.reach.get(city, 0))
+        if far > limit:
+            raise InvalidProperty(f"the map point is {far:,.0f} km from {city}: check the point or the city", f"النقطة على الخريطة بعيدة {far:,.0f} كم عن {city}. راجع مكان النقطة أو اسم المدينة")
+
+    def _outside_sizes(self, s, d):
+        """A size no advert of this kind comes near: the model can only repeat its nearest advert there, so the answer must not look sure."""
+        same = d[d.subtype == s["subtype"]] if s["subtype"] else d
+        same = same if len(same) >= MIN_REAL_ROWS else d
+        low, high = same.area_m2.min(), same.area_m2.max()
+        if low <= s["area_m2"] <= high:
+            return None
+        return {"ar": f"المساحة برّه مساحات الأسعار اللي عندنا للنوع ده ({low:,.0f} إلى {high:,.0f} متر)، فالرقم مش موثوق", "en": f"The area is outside the sizes in our prices of this kind ({low:,.0f} to {high:,.0f} m2), so the figure is not reliable"}
 
     def _typical_place(self, s, d):
         """Homes, shops, offices and industrial units given without a point: price them where the adverts of the district or city are.
@@ -224,6 +294,11 @@ class Engine:
         shap_values, _ = m.explain(row, ctx)
         out["top_factors"] = _factors(shap_values.iloc[0], s)
         out["confidence"] = _confidence(p, found, level, now, basis, s["city"] in m.cities, info, s["deal_type"])
+        out["confidence"]["reasons"] += s["notes"]
+        size = self._outside_sizes(s, ctx.df)
+        if size:
+            out["confidence"].update(level="low", label={"ar": "منخفض", "en": "Low"})
+            out["confidence"]["reasons"].insert(0, size)
         if "lat" in place:
             out["confidence"]["reasons"].append({"ar": "مفيش موقع محدد، فالسعر محسوب عند نقطة وسط إعلانات المنطقة. تحديد الموقع بيحسّن الدقة",
                                                  "en": "No exact location was given, so the price is for the middle of the area's adverts. A map point makes it more accurate"})

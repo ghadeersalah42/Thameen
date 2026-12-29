@@ -65,7 +65,7 @@ def _standard_2026(by_use):
         L.append(f"| {USE_NAMES[use][0]} {'بيع' if deal == 'sale' else 'إيجار'} | {r['cod']:.1f} ({r['n']} سعر) | {general}: {mark(r['cod'] <= general)} | {emerging}: {mark(r['cod'] <= emerging)} | "
                  f"{r['cod_trimmed']:.1f} ({r['trimmed_share']:.1%}) | {vei} |")
     return L + ["", "القيم الشاذة: برّه 1.5 من المدى الربيعي، وبحد أقصى 10% من العينة. النجاح محسوب على COD الكامل، مش على اللي من غير القيم الشاذة. "
-                "VEI بالسالب معناه إن العقار الغالي بيطلع أقل من سعره، والرخيص أعلى. بيتحسب ناجح لو نطاق الثقة بتاعه لمس ±10%.", ""]
+                "VEI بالسالب معناه إن العقار اللي سعره المعلن عالي بيطلع أقل منه، واللي سعره واطي بيطلع أعلى. بيتحسب ناجح لو نطاق الثقة بتاعه لمس ±10%.", ""]
 
 
 def _advert_check():
@@ -81,6 +81,27 @@ def _advert_check():
         use, deal = name.rsplit("_", 1)
         L.append(f"| {USE_NAMES[use][0]} {'بيع' if deal == 'sale' else 'إيجار'} | " + " | ".join(f"{x['cod']:.1f}" for x in r) + f" | {r[0]['n']} / {r[2]['n']} |")
     return L + [""]
+
+
+def _prd_check():
+    """Whether the high PRD comes from the models or from scattered prices (tools/check_prd.py, training rows only)."""
+    f = ROOT / "docs/prd_check.json"
+    if not f.exists():
+        return []
+    c = json.loads(f.read_text(encoding="utf-8"))
+    L = [f"## ليه الـ PRD عالي؟ (فحص {c['date']}، موديل `{c['version']}`)", "",
+         "الفحص على بيانات التدريب بمراجعة متقاطعة، ومن غير أسعار الاختبار. \"تقدير من غير ميل\" = نفس تقديراتنا، بس الأسعار متولّدة حواليها بنفس تفاوت أسعارنا من غير أي ميل للغالي أو الرخيص. "
+         "لو الرقمين قريبين، يبقى الـ PRD جاي من تفاوت الأسعار المعلنة لعقارات متشابهة، مش من ميل في الموديل.", "",
+         "| النوع | PRD عندنا | PRD لتقدير من غير ميل (90% من المرات) | السعر ÷ التقدير: أرخص خُمس | أغلى خُمس | لو شدّينا التقديرات ×1.2 |", "|---|---|---|---|---|---|"]
+    for name, r in c["by_use"].items():
+        use, deal = name.rsplit("_", 1)
+        q, (lo, hi), w = r["price_over_estimate"], r["prd_no_lean_range"], r["stretched"]
+        L.append(f"| {USE_NAMES[use][0]} {'بيع' if deal == 'sale' else 'إيجار'} ({r['n']}) | {r['prd']:.2f} | {r['prd_no_lean']:.2f} ({lo:.2f} – {hi:.2f}) | {q['cheapest']:.2f} | {q['dearest']:.2f} | "
+                 f"PRD {w['prd']:.2f}، وCOD من {r['cod']:.1f} لـ {w['cod']:.1f} |")
+    lean = [f"{USE_NAMES[n.rsplit('_', 1)[0]][0]} {'بيع' if n.endswith('sale') else 'إيجار'}: {part} خُمس، سعره المعلن {'أعلى' if v > 1 else 'أقل'} من التقدير بـ{abs(v - 1):.0%}"
+            for n, r in c["by_use"].items() for part, v in zip(("أرخص", "أغلى"), r["price_over_estimate"].values()) if abs(v - 1) > 0.05]
+    return L + ["", "**ميل حقيقي أكتر من 5%:** " + ("، ".join(lean) if lean else "مفيش") + ".", "", "الترتيب لأخماس هنا **بالتقدير** مش بالسعر المعلن. الـ PRD لسه **مش ناجح** في المعيار، والفحص بيشرح السبب بس. ما شدّيناش التقديرات، لأن ده بيحسّن الـ PRD على الورق "
+                "من غير ما يقرّب التقدير من السعر.", ""]
 
 
 def report(result, meta):
@@ -101,7 +122,7 @@ def report(result, meta):
                      f"{f(s, 'median_abs_error', True)} | {format(s['coverage'], '.0%') if 'coverage' in s else ''} |")
         ok = r["passes"]
         checks += ["", f"{label}: " + "، ".join(f"{k} {'ناجح' if v else 'لسه'}" for k, v in (("Median Ratio", ok["median_ratio"]), ("COD", ok["cod"]), ("PRD", ok["prd"]))) + "."]
-    L += checks + ["", *_standard_2026(result["by_use"]), *_advert_check(), "أي نوع مش ظاهر في الجدول مالوش ولا سعر حقيقي محجوز، فمفيش دقة نقدر نعلنها ليه.", "",
+    L += checks + ["", *_standard_2026(result["by_use"]), *_prd_check(), *_advert_check(), "أي نوع مش ظاهر في الجدول مالوش ولا سعر حقيقي محجوز، فمفيش دقة نقدر نعلنها ليه.", "",
           "## المراجعة المتقاطعة على بيانات التدريب", "", "| الموديل | الطريقة | الـ baseline COD | الموديل COD | الموديل Median | وسيط الخطأ |", "|---|---|---|---|---|---|"]
     names = {"known_area": "منطقة معروفة", "new_notice": "إعلان جديد بالكامل", "new_area": "مدينة جديدة بالكامل", "new_compound": "كمبوند جديد بالكامل", "time": "القديم يتوقع الأحدث"}
     for name, i in meta["models"].items():

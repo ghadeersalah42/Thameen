@@ -21,6 +21,7 @@ from .config import (MIN_STATED, ACTIVITIES, DATA_ROOT, DATABASE_URL, DEAL_NAMES
                      NEIGHBOUR_KM, TARGET_COVERAGE, USE_NAMES, USE_TYPES, VIEW)
 from .data import LOCAL, _nearest, _query, km, places
 from .engine import ADVERTISED_NOTE, HOTEL_CLASS_NOTE, Engine, InvalidProperty, _num, _text
+from .messages import GOVERNORATES_EN, district_names
 from .report import BASES, PARAMS
 
 CONDITION = ("excellent", "good", "fair", "poor")
@@ -32,6 +33,10 @@ SIMILAR = 2.0            # a nearby city counts only if its land or housing pric
 MAX_SPREAD = 6           # published prices further apart than this say nothing useful about one property
 RECENT_DAYS = 365
 MAX_KNOWN_SALES = 10
+RENT_FACTOR = 3.0        # an actual rent this many times above or below the market rent is not capitalised: old-law rents and slips of the keyboard (team choice)
+# planned new cities without "الجديدة" in their names: built to one kind of plan, so they may be compared across governorates
+NEW_CITIES = ("العاشر من رمضان", "السادات", "بدر", "الشروق", "العبور", "6 أكتوبر", "الشيخ زايد", "15 مايو", "مدينتي", "حدائق العاشر", "حدائق أكتوبر", "حدائق العاصمة", "مدينة المستقبل")
+ROOM_M2 = 10             # a hotel with less floor than this per room is a slip of the keyboard
 LAND_PPM2 = (50, 1_000_000)  # an appraiser's entry outside this is a slip of the keyboard, such as thousands typed as millions
 ALL_CITIES = "كل المدن"   # the row of price_trend.csv that covers every city
 
@@ -84,6 +89,11 @@ def _activities(text):
     return {k for k, w in ACTIVITIES.items() if re.search(w, _text(text) or "")}
 
 
+def _is_farm(s):
+    """Farm land: every land price we hold is for building plots, so none of them says anything about it."""
+    return s["use_type"] == "land" and bool(re.search("زراع|استصلاح|farm|agricult", (_text(s.get("subtype")) or "").lower()))
+
+
 def _note_activity(note):
     """Published land prices that hold for one activity only start their note with "activity: ...;"."""
     m = re.match(r"activity: ([^;]+);", note) if isinstance(note, str) else None
@@ -115,6 +125,8 @@ class Service:
             self._levels.append(g.median()[g.size() >= MIN_COMPARABLES].to_dict())
             if use == "land":
                 self._land = g.median().to_dict()  # even one price: enough to refuse a neighbour that is far from it
+        g = self.real[(self.real.use_type == "residential") & (self.real.deal_type == "sale")].groupby("city").price_per_m2
+        self._top_home = float(g.median()[g.size() >= 30].max())  # the dearest city we can measure
         self._land_factor = _within_city_factor(self.real[(self.real.use_type == "land") & (self.real.deal_type == "sale")])
 
     # ---------------------------------------------------------------- input
@@ -137,11 +149,17 @@ class Service:
             raise InvalidProperty(f"structural_condition must be one of {', '.join(CONDITION)}")
         if "utilities" in p and (not isinstance(p["utilities"], list) or not set(p["utilities"]) <= set(UTILITIES)):
             raise InvalidProperty(f"utilities must be a list of {', '.join(UTILITIES)}")
-        _num(p, "outdoor_area_m2", 0, 5e7), _num(p, "total_floors", 0, 200), _num(p, "annual_rent", 0)
+        _num(p, "outdoor_area_m2", 0, 5e7), _num(p, "total_floors", 0, 200)
+        if "annual_rent" in p:
+            p["annual_rent"] = _num(p, "annual_rent", 0)  # typed as text it must still count as a number
         if not isinstance(p.get("assumptions", {}), dict):
             raise InvalidProperty("assumptions must be an object")
         if "known_sales" in p:
             p["known_sales"] = _known_sales(p["known_sales"], p.get("use_type"), now)
+        if _num(p, "floor") is not None and _num(p, "total_floors") and _num(p, "floor") > _num(p, "total_floors"):
+            raise InvalidProperty("floor is above total_floors", "الدور المكتوب أعلى من عدد أدوار المبنى")
+        if p.get("use_type") == "hotel" and _num(p, "rooms") and _num(p, "area_m2") and _num(p, "area_m2") / _num(p, "rooms") < ROOM_M2:
+            raise InvalidProperty(f"the hotel has less than {ROOM_M2} m2 per room: check the area and the rooms", f"مساحة الفندق أقل من {ROOM_M2} متر لكل غرفة. راجع المساحة وعدد الغرف")
         year = _num(p, "year_built", 1800, now.year)
         if year is not None:
             p["building_age"] = now.year - year
@@ -187,6 +205,8 @@ class Service:
             mine, of = _activities(s.get("subtype")), t.note.map(_note_activity)
             # an industrial tariff or a sports-club fee says nothing about other plots, and other plots say nothing about factory land
             t = t[of.map(lambda x: x == mine if x else mine != {"industrial"}).astype(bool)]
+        if _is_farm(s):
+            t = t.iloc[:0]
         same = t[t.city == s["city"]]
         if known and deal == "sale":
             k = pd.DataFrame([{"city": s["city"], "low": x["price_per_m2"], "high": x["price_per_m2"], "price_basis": "appraiser", "date": pd.Timestamp(x["date"]), "source_url": None,
@@ -289,6 +309,10 @@ class Service:
                 out["reasons"].append(msg("مفيش أسعار بيع منشورة هنا، والحساب من الإيجار بيطلّع سعر أقل من السكني في نفس المدينة أو ما نقدرش نراجعه، فما عرضناهوش. المقيّم يقدر يدخل معدل عائد مناسب.",
                                           "No published sale prices here, and deriving one from rent gives less than homes in the same city or cannot be checked, so it is not shown. The appraiser can enter a suitable yield."))
                 return None
+        if deal == "sale" and s["use_type"] == "residential" and a["cap_rate"]["status"] != "appraiser" and v["mid"] / s["area_m2"] > self._top_home:
+            out["reasons"].append(msg("مفيش أسعار بيع كفاية هنا، والحساب من الإيجار بيطلّع سعر متر أعلى من أغلى مدينة عندنا، فغالبًا الإيجارات المعلنة مفروش أو سياحي، وما عرضناش الرقم. المقيّم يقدر يدخل معدل عائد مناسب.",
+                                      "Not enough sale prices here, and deriving one from rent gives more per m2 than the dearest city we hold, so the advertised rents are probably furnished or short lets and the figure is not shown. The appraiser can enter a suitable yield."))
+            return None
         src = ("القيمة السوقية", "the market value") if deal == "rent" else ("القيمة الإيجارية", "the rental value")
         why = [msg(f"مفيش أسعار مباشرة، فالقيمة محسوبة من {src[0]} بمعدل العائد", f"No direct prices, so this is derived from {src[1]} through the yield")]
         if s["use_type"] == "hotel":
@@ -311,6 +335,11 @@ class Service:
         """Direct evidence for one value: the model, then income, then published prices."""
         base = self.eng.valuate({k: v for k, v in p.items() if k not in ("annual_rent", "assumptions", "known_sales")} | (
             {k: p[k] for k in ("annual_rent", "assumptions") if k in p} if deal == "sale" else {}) | {"deal_type": deal}, as_of=now, allow_synthetic=allow_synthetic)
+        if _is_farm(s):
+            base = {**base, "status": "insufficient_data", "method": None, "data_basis": None, "confidence": None, "price_per_m2": None, "top_factors": [], "comparables": [], "comparables_level": None,
+                    "data_as_of": None, "value_low": None, "value_mid": None, "value_high": None,
+                    "reasons": [msg("كل أسعار الأراضي عندنا لأراضي مباني، ومفيش ولا سعر أرض زراعية، فما ينفعش نقيس عليها. المقيّم يقدر يدخل بيعات يعرفها.",
+                                    "All our land prices are for building plots and none is for farm land, so they cannot be used. The appraiser can enter known sales.")]}
         if base["method"] == "hedonic_model" and s["use_type"] == "land" and _activities(s["subtype"]) == {"industrial"}:
             base = {**base, "status": "insufficient_data", "method": None, "data_basis": None, "confidence": None, "price_per_m2": None, "top_factors": [], "comparables": [], "comparables_level": None,
                     "data_as_of": None, "value_low": None, "value_mid": None, "value_high": None,
@@ -328,7 +357,10 @@ class Service:
         if base["method"] == "hedonic_model" and s["use_type"] in ("residential", "land") and base["comparables_level"] == "neighbours" and base["data_basis"] == "real":
             alike = {c: self._similar(s["city"], c, s["use_type"]) for c in {x["city"] for x in base["comparables"]} - {s["city"]}}
             far, open_ = [c for c, x in alike.items() if x is False], [c for c, x in alike.items() if x is None]
-            if s["use_type"] == "land" and open_:
+            gov = places().governorate
+            if s["use_type"] == "residential" and open_ and not far and s["city"] not in NEW_CITIES and "الجديدة" not in s["city"] and s["governorate"] not in {gov.get(x["city"]) for x in base["comparables"]}:
+                far, why = open_, ("كل الأسعار القريبة من محافظة تانية، ومفيش دليل إنها مشابهة", "every nearby price is from another governorate, with nothing to show that they are alike")
+            elif s["use_type"] == "land" and open_:
                 far, why = open_, ("مفيش أسعار أراضي في المدينة نفسها نتأكد بيها إن أقرب المدن مشابهة", "there are no land prices in the city itself to confirm that the nearest cities are alike")
             else:
                 why = ("مستوى الأسعار في أقرب المدن بعيد عنها", "price levels in the nearest cities are far from it")
@@ -401,7 +433,7 @@ class Service:
         out["published_prices"] = [{"city": r.city, "price_per_m2_min": round(r.low * k), "price_per_m2_max": round(r.high * k), "price_basis": r.price_basis,
                                     "date": str(r.date.date()), "source": _source_name(r.source_url) if r.source_url else APPRAISER_SOURCE, "source_url": r.source_url, "note": _text(r.note)} for r in t.itertuples()][:8]
         out["data_sources"] = self._sources(out, s, deal)
-        out["inputs_not_used"] = self._not_used(out, p, f"{s['use_type']}_{deal}")
+        out["inputs_not_used"] = self._not_used(out, p, s, f"{s['use_type']}_{deal}")
         out["price_trend"] = self._price_trend(s["use_type"], deal, s["city"])
         return out
 
@@ -462,7 +494,7 @@ class Service:
             found.append({"name": _source_name(a["source_url"]), "url": a["source_url"], "price_basis": "assumption", "records": 1, "latest_date": None})
         return sorted(found, key=lambda x: -x["records"])[:10]
 
-    def _not_used(self, out, p, key):
+    def _not_used(self, out, p, s, key):
         """Fields the user filled in that did not move the figure. Said openly instead of implying they counted."""
         if out["status"] != "ok":
             return []
@@ -478,6 +510,7 @@ class Service:
             used |= {"assumptions"}
         elif out["data_basis"] == "appraiser_sales":
             used |= {"known_sales"}
+        used -= {f for f in ("district", "compound", "subtype") if s.get(f) is None}  # a name we do not know
         return [f for f in FIELDS if f in p and f not in used and not (f == "building_age" and "year_built" in p)]
 
     # ---------------------------------------------------------------- approaches
@@ -546,7 +579,11 @@ class Service:
         """Market value and yearly rental value of one property. Raises InvalidProperty on bad input (HTTP 422)."""
         now = pd.Timestamp(as_of or dt.date.today()).normalize()
         p, s = self._property(prop, now)
-        sale, rent = (self._value(p, s, d, now, allow_synthetic) for d in ("sale", "rent"))
+        rent, odd = self._value(p, s, "rent", now, allow_synthetic), None
+        if p.get("annual_rent") and rent["method"] == "hedonic_model" and rent["data_basis"] == "real" and not 1 / RENT_FACTOR <= p["annual_rent"] / rent["value_mid"] <= RENT_FACTOR:
+            self._income_assumptions(s, p.get("assumptions"))  # a wrong entry is refused even when the rent is set aside
+            odd, p = p, {k: v for k, v in p.items() if k != "annual_rent"}
+        sale = self._value(p, s, "sale", now, allow_synthetic)
         for x, other, deal in ((sale, rent, "sale"), (rent, sale, "rent")):
             if x["status"] != "ok" and other["status"] == "ok" and other["method"] != "yield" and other["data_basis"] != "synthetic":
                 got = self._derive(x, s, deal, other, p.get("assumptions"))
@@ -564,6 +601,11 @@ class Service:
             else:
                 x["reasons"] = []
         self._approaches(sale, rent, p, s, now, allow_synthetic)
+        if odd:
+            p = odd
+            sale["inputs_not_used"] = [*sale["inputs_not_used"], "annual_rent"]
+            (sale["confidence"] or sale)["reasons"].insert(0, msg(f"الإيجار الفعلي المكتوب ({float(p['annual_rent']):,.0f} جنيه في السنة) بعيد جدًا عن إيجار السوق ({rent['value_mid']:,.0f})، فما استخدمناهوش في القيمة السوقية. لو إيجار قديم، لازم الخبير يقدّر تأثيره. ولو غلطة كتابة، صححها",
+                                                                  f"The actual rent entered (EGP {float(p['annual_rent']):,.0f} a year) is very far from the market rent ({rent['value_mid']:,.0f}), so it was not used in the market value. For an old-law lease the appraiser must judge its effect; if it is a typing error, correct it"))
         ok = [x["status"] == "ok" for x in (sale, rent)]
         out = {"status": "ok" if all(ok) else "partial" if any(ok) else "insufficient_data",
                "property": {**{k: p.get(k) for k in FIELDS if k not in ("assumptions",)}, "governorate": s["governorate"], "city": s["city"], "compound": s["compound"], "furnished": s["furnished"]},
@@ -671,7 +713,7 @@ class Service:
         if city is not None:
             c = places().city(city) or _bad("city is not in cities.csv")
             d = self.real[(self.real.city == c) & (self.real.use_type == "residential")]
-            return {"city": c, "governorate": places().governorate.get(c), "districts": sorted(set(d.district.dropna())), "compounds": self.eng.compounds.get(c, [])}
+            return {"city": c, "governorate": places().governorate.get(c), "districts": sorted(set(d.district.dropna())), "district_names_ar": {x: a for (y, x), a in district_names()[1].items() if y == c}, "compounds": self.eng.compounds.get(c, [])}
         names = lambda codes, ar: [{"code": x, "ar": a} for x, a in zip(codes, ar)]
         gov = {}
         for c, g in places().governorate.items():
@@ -751,7 +793,7 @@ def _ring(cell):
 
 def places_equal(a, b):
     from thameen_data.places import normalize
-    strip = lambda x: normalize(x).removeprefix("محافظه ").strip()
+    strip = lambda x: normalize(GOVERNORATES_EN.get(str(x).lower().replace("governorate", "").strip(), x)).removeprefix("محافظه ").strip()
     return strip(a) == strip(b)
 
 
