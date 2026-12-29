@@ -258,10 +258,15 @@ class Fake:
 
 def test_model_output_is_validated_and_contacts_removed():
     c = Fake('{"use_type": "castle", "area_m2": -5, "rooms": 4, "owner": "x"}')
-    r = llm.extract("شقة 120 متر في بدر 01012345678 a@b.com", c)
+    r = llm.extract("شقة 120 متر في بدر، الغرف: 4 01012345678 a@b.com", c)
     assert r["fields"]["rooms"] == 4 and r["fields"]["area_m2"] == 120 and r["fields"]["use_type"] == "residential" and "owner" not in r["fields"]
     assert "0101" not in c.prompt and "@" not in c.prompt
     assert llm.extract("شقة 120 متر", Fake("not json"))["source"] == "rules"
+    made_up = Fake('{"rooms": 4, "price_egp": 5000000, "area_m2": 999, "city": "أسوان"}')  # nothing of this is in the advert, or the advert says otherwise
+    assert llm.extract("شقة 120 متر في بدر", made_up)["fields"] == {"use_type": "residential", "area_m2": 120, "city": "بدر"}
+    nested = Fake('{"finishing": ["full"], "numbers": {"price_egp": 7500000}}')  # the shape Qwen 2.5 answered with
+    assert llm.extract("شقة جاهزة، السعر المطلوب: 7.5", nested)["fields"] == {"use_type": "residential", "finishing": "full", "price_egp": 7500000}
+    assert llm.extract_rules("محل على شارع رئيسي")["view"] == "main_road"
 
 
 def test_report_with_foreign_number_is_rejected(land):

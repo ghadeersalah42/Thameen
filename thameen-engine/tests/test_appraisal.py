@@ -146,7 +146,14 @@ def test_report_and_audit(svc, flat):
         def generate(self, prompt, as_json=False): return self.t
     base = report.appraisal_report(flat)
     assert "القيمة الإيجارية السنوية" in base and f"{flat['rental_value']['value_mid']:,}" in base
-    assert llm.write_report(flat, "ar", Fake(base))["source"] == "llm" and llm.write_report(flat, "ar", Fake(base + " 987654321"))["source"] == "template"
+    facts = report.appraisal_summary(flat)
+    ok = llm.write_report(flat, "ar", Fake(facts.replace("العقار شقة", "العقار هو شقة")))
+    assert facts in base and ok["source"] == "llm" and "العقار هو شقة" in ok["text"] and "== القيمة السوقية ==" in ok["text"]
+    mid, low = (f"{flat['market_value'][k]:,}" for k in ("value_mid", "value_low"))
+    for bad in (facts + " 987654321", facts.replace(mid, "X").replace(low, mid).replace("X", low), facts.split(". ")[0], facts.replace("شقة", "وحدة"), facts + " 不完", facts.replace("متوسطة", "عالية").replace("منخفضة", "عالية"),
+                facts.replace("السنوية", "الشهرية"), facts + " ننصح بالشراء.", "", None):
+        out = llm.write_report(flat, "ar", Fake(bad))
+        assert out["source"] == "template" and out["text"] == llm.write_report(flat, "ar", Fake(None))["text"], bad
     text = (appraisal.LOGS / "audit.jsonl").read_text(encoding="utf-8")
     assert "شارع التسعين" not in text and json.loads(text.splitlines()[0])["model_version"] == flat["model_version"]
 
@@ -183,7 +190,7 @@ def test_appraiser_details_never_reach_the_model_or_the_log(svc, flat):
     class Spy:
         def generate(self, prompt, as_json=False):
             self.prompt = prompt
-            return report.appraisal_report(flat)
+            return report.appraisal_summary(flat)
     spy = Spy()
     out = llm.write_report(flat, "ar", spy, {"appraiser": "خبير تجريبي", "client": "عميل تجريبي"})
     assert out["source"] == "llm" and "عميل تجريبي" in out["text"] and "تجريبي" not in spy.prompt

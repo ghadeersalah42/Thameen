@@ -46,7 +46,7 @@ service = Service()          # مرة واحدة لما السيرفر يفتح
 | المسار (اقتراح) | الدالة | بيرجّع |
 |---|---|---|
 | `POST /api/v1/valuations` | `service.appraise(body)` | القيمتين وكل التفاصيل |
-| `POST /api/v1/reports?lang=ar` | `write_report(appraisal, "ar", details=details)["text"]` | نص التقرير. `appraisal` هو رد `appraise` زي ما هو، و`details` بيانات الخبير (قسم 2.1) |
+| `POST /api/v1/reports?lang=ar` | `write_report(appraisal, "ar", details=details)["text"]` | نص التقرير. `appraisal` هو رد `appraise` زي ما هو، و`details` بيانات الخبير (قسم 2.1). التقرير فيه "الملخص" في الأول. لو النموذج اللغوي شغال (`THAMEEN_LLM=ollama`) الرد ممكن ياخد نص دقيقة، فشغّلوه في الخلفية. ومن غيره التقرير كامل وفوري |
 | `GET /api/v1/price-map?use_type&deal_type&level&city` | `service.price_map(...)` | المناطق وأسعارها |
 | `GET /api/v1/price-map.geojson` | `service.price_geojson(...)` | نفس المناطق جاهزة للرسم على الخريطة |
 | `GET /api/v1/price-trends?use_type&deal_type&city` | `service.price_trends(...)` | وسيط كل شهر |

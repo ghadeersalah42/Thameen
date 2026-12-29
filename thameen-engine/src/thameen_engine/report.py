@@ -75,7 +75,52 @@ METHODS = {"hedonic_model": ("موديل على أسعار حقيقية", "model
            "published_prices": ("أسعار ومتوسطات منشورة", "published prices and averages"), "yield": ("مشتقة بمعدل العائد", "derived through the yield")}
 
 
-def appraisal_report(r, lang="ar"):
+LEVELS = {"high": ("عالية", "high"), "medium": ("متوسطة", "medium"), "low": ("منخفضة", "low")}
+_ADVICE = re.compile(r"نصح|نوصي|يوصى|يفضل|يُفضل|فرصة|استثمار|مضمون|\b(?:advise|recommend|should|opportunit|invest|guarantee)", re.I)
+
+
+def appraisal_summary(r, lang="ar"):
+    """Three plain sentences: the property, then each value with its range and reliability."""
+    i, ar, p = (0 if lang == "ar" else 1), lang == "ar", r["property"]
+    use, sub = USE_NAMES[p["use_type"]][i], p["subtype"]
+    what = (f"{use} ({sub})" if p["use_type"] == "land" else sub) if sub and ar else use
+    L = [f"العقار {what} في {p['city']}، ومساحته {p['area_m2']:,g} متر مربع." if ar else f"The property is {what} in {p['city']}, with an area of {p['area_m2']:,g} square metres."]
+    for key, name in (("market_value", ("القيمة السوقية", "market value")), ("rental_value", ("القيمة الإيجارية السنوية", "yearly rental value"))):
+        v = r[key]
+        if v["value_mid"] is None:
+            L.append(f"لا يوجد تقدير {name[0].replace('ال', 'لل', 1)}، لأن البيانات غير كافية." if ar else f"There is no estimate of the {name[1]}, because the data is not sufficient.")
+            continue
+        mid, low, high, level = _n(v["value_mid"]), _n(v["value_low"]), _n(v["value_high"]), LEVELS[v["confidence"]["level"]][i]
+        L.append(f"{name[0]} المقدّرة {mid} جنيه، والنطاق من {low} إلى {high} جنيه، ودرجة الموثوقية {level}." if ar else
+                 f"The estimated {name[1]} is EGP {mid}, within a range of {low} to {high}, and the reliability is {level}.")
+    return " ".join(L)
+
+
+def faithful_summary(draft, facts, lang="ar", keep=()):
+    """Why a rewritten summary is refused, or None when it says what the facts say.
+
+    keep: words that must stay, such as the city and the kind of property.
+    The figures must come in the same order, so no value can be swapped with another or left out.
+    """
+    seq = lambda t: [float(x) for x in re.findall(r"\d+(?:\.\d+)?", re.sub(r"(?<=\d),(?=\d{3})", "", t.translate(_DIGITS)))]
+    if seq(draft) != seq(facts):
+        return "figures"
+    if any(w.lower() not in draft.lower() for w in keep):
+        return "property"
+    letters = lambda t: {c for c in t if c.isalpha()}
+    if any(not ("\u0600" <= c <= "\u06ff" if lang == "ar" else c.isascii()) for c in letters(draft) - letters(facts)):
+        return "language"
+    levels = lambda t: re.findall(r"منخفض|متوسط|عالي" if lang == "ar" else r"\b(?:low|medium|high)\b", t.lower())
+    if levels(draft) != levels(facts):
+        return "reliability"
+    names = lambda t: re.findall(r"سوقي|يجاري|سنوي|شهري" if lang == "ar" else r"market|rental|yearly|monthly", t.lower().replace("annual", "yearly"))
+    if names(draft) != names(facts):
+        return "value names"
+    if _ADVICE.search(draft) or len(draft) > 1.3 * len(facts) or "\n" in draft.strip():
+        return "added text"
+
+
+def appraisal_report(r, lang="ar", summary=None):
     """Report on Service.appraise(): both values, each with its factors, sources, date and confidence."""
     i, ar = (0 if lang == "ar" else 1), lang == "ar"
     T = lambda a, e: a if ar else e
@@ -88,6 +133,7 @@ def appraisal_report(r, lang="ar"):
         names = {"metro": ("المترو", "metro"), "main_road": ("طريق رئيسي", "main road"), "school": ("مدرسة", "school"), "hospital": ("مستشفى", "hospital"), "university": ("جامعة", "university"), "mall": ("مول", "mall"), "park": ("حديقة", "park"),
                  "industrial_area": ("منطقة صناعية", "industrial area")}
         L.append(T("أقرب الخدمات (كم): ", "Nearest services (km): ") + T("، ", ", ").join(f"{names[k][i]} {v:g}" for k, v in r["location"]["nearest_km"].items()))
+    L += ["", T("== الملخص ==", "== Summary =="), summary or appraisal_summary(r, lang)]
     for key, title in (("market_value", ("القيمة السوقية", "Market value")), ("rental_value", ("القيمة الإيجارية السنوية", "Yearly rental value"))):
         v = r[key]
         L += ["", f"== {title[i]} =="]
