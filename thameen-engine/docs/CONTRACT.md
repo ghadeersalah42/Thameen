@@ -139,7 +139,7 @@ service = Service()          # مرة واحدة لما السيرفر يفتح
 | confidence | `level` (high, medium, low) و`label` و`reasons` |
 | method | hedonic_model (موديل)، income (إيجار فعلي أو غرف فندق)، published_prices (أسعار منشورة)، yield (مشتقة من القيمة التانية بمعدل العائد) |
 | data_basis | real, published_averages, appraiser_sales (بيعات المقيّم), published_assumptions, synthetic |
-| data_as_of | آخر تاريخ أسعار مستخدم. **اعرضه جنب القيمة** |
+| data_as_of | آخر تاريخ أسعار مستخدم (في الإعلانات: آخر تاريخ عنده 1% من إعلانات النوع على الأقل، عشان إعلان أو اتنين جداد ما يخلّوش سوق قديم يبان جديد). **اعرضه جنب القيمة** |
 | top_factors | `name` و`effect_pct` (تأثير العامل في الموديل)، أو `range_pct` (القيمة بتنزل وتطلع قد إيه لو الافتراض اتغير). واحد فيهم بيكون null، وممكن الاتنين |
 | comparables | لحد 5: city, district, compound, subtype, area_m2, price_per_m2, price_basis, date, similarity, distance_km, source_url |
 | comparables_level | h3 (نفس الخلية)، area (نفس المدينة)، neighbours (مدن قريبة)، none، أو null |

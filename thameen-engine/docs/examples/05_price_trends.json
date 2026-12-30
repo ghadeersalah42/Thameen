@@ -7,26 +7,26 @@
   "points": [
     {
       "month": "2025-08",
-      "median": 60000,
-      "count": 2391
+      "median": 63158,
+      "count": 1313
     },
     {
       "month": "2026-02",
-      "median": 60000,
-      "count": 1191
+      "median": 45455,
+      "count": 1125
     },
     {
       "month": "2026-03",
-      "median": 68323,
-      "count": 2449
+      "median": 66760,
+      "count": 1236
     },
     {
       "month": "2026-12",
-      "median": 67423,
-      "count": 740
+      "median": 67273,
+      "count": 729
     }
   ],
-  "change_pct": 12.4,
+  "change_pct": 6.5,
   "same_compounds": {
     "scope": "city",
     "city": "القاهرة الجديدة",

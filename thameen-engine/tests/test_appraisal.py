@@ -216,7 +216,7 @@ def test_land_rent_follows_the_published_rule(svc):
 
 def test_price_derived_from_rent_must_be_plausible(published):
     """Ordinary office rents with Grade A yields can give a price below homes in the same city: refused, unless the appraiser sets the yield."""
-    base = {"use_type": "office", "city": "المقطم", "area_m2": 120}
+    base = {"use_type": "office", "city": "الدقي", "area_m2": 120}
     r = published.appraise(base, as_of=AS_OF)
     assert r["rental_value"]["method"] == "published_prices"
     assert r["market_value"]["status"] == "insufficient_data" and any("معدل عائد" in x["ar"] for x in r["market_value"]["reasons"])
@@ -366,8 +366,8 @@ def test_a_land_sale_is_not_used_before_it_happened_or_elsewhere(svc):
     assert all(x["price_basis"] != "realized" for x in before["published_prices"])
     other = svc.appraise({"use_type": "land", "city": "القاهرة الجديدة", "area_m2": 1000}, as_of="2026-12-28")["market_value"]
     assert other["method"] == "hedonic_model" and all(x["price_basis"] != "realized" for x in other["published_prices"])
-    held_out = svc.appraise({"use_type": "land", "city": "الإسكندرية", "area_m2": 1000}, as_of="2026-12-28")["market_value"]
-    assert held_out["status"] == "insufficient_data"
+    held_out = svc.appraise({"use_type": "land", "city": "الإسكندرية", "area_m2": 1000}, as_of="2026-12-28")["market_value"]  # adverts only: its one auction is in the test set
+    assert held_out["confidence"]["level"] == "low" and all(x["price_basis"] != "realized" for x in held_out["published_prices"] + held_out["comparables"])
 
 
 SALES = [{"price": 60_000_000, "area_m2": 600, "date": "2026-10-01"}, {"price": 88_000_000, "area_m2": 800, "date": "2026-06-15"}, {"price": 45_000_000, "area_m2": 500, "date": "2026-11-20"}]
@@ -457,3 +457,9 @@ def test_a_detail_moves_the_price_only_where_enough_adverts_state_it(svc):
 def test_an_estimate_outside_the_completed_auctions_says_so(svc):
     says = lambda use, city: any("المزادات الفعلية" in x["ar"] for x in svc.appraise({"use_type": use, "city": city, "area_m2": 45}, as_of=AS_OF)["market_value"]["confidence"]["reasons"])
     assert says("office", "بدر") and not says("commercial", "العاشر من رمضان") and not says("office", "الإسكندرية")  # no auctions there
+
+
+def test_a_plot_that_names_its_district_is_priced_there(svc):
+    a, b = (svc.appraise({"use_type": "land", "city": "الإسكندرية", "area_m2": 1000, **d}, as_of="2026-12-28")["market_value"] for d in ({}, {"district": "Miami"}))
+    assert a["status"] == b["status"] == "ok" and a["value_mid"] != b["value_mid"]
+    assert any("وسط إعلانات المنطقة" in x["ar"] for x in b["confidence"]["reasons"])

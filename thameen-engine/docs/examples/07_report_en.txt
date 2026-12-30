@@ -1,56 +1,60 @@
 Indicative valuation report
 
 Property: Residential, القاهرة, القاهرة الجديدة, Mivida, شارع التسعين, 150 m²
-Valued on: 2026-12-29
+Valued on: 2026-12-30
 Nearest services (km): metro 1.63, main road 0.43, school 0.59, hospital 2.68, university 3.41, mall 1.63, park 0.22, industrial area 5.76
 
+== Summary ==
+The property is Residential in القاهرة الجديدة, with an area of 150 square metres. The estimated market value is EGP 20,944,116, within a range of 13,700,072 to 22,943,257, and the reliability is medium. The estimated yearly rental value is EGP 666,528, within a range of 423,552 to 939,564, and the reliability is low.
+
 == Market value ==
-Expected: EGP 20,203,956
-Range: EGP 13,132,953 – EGP 24,232,188
-Price per m²: EGP 134,693
+Expected: EGP 20,944,116
+Range: EGP 13,700,072 – EGP 22,943,257
+Price per m²: EGP 139,627
 Method: model on real prices
 Latest data: 2026-12-25
 Confidence: Medium
-- Range width is 55% of the expected value
+- Range width is 44% of the expected value
 - 5 comparables from the same map cell
-- Median age of the comparables is 5 days
+- Median age of the comparables is 6 days
 - Based on advertised asking prices; actual sale prices can be lower
 Main factors:
-- Price level of the compound: +82.0%
-- Type of unit: -13.9%
-- Date of the offer: +12.3%
-- Distance to an industrial area: +6.0%
-- Price level of the district: +5.4%
+- Price level of the compound: +70.3%
+- Prices of other kinds of property nearby: +35.0%
+- Type of unit: -12.6%
+- Date of the offer: +11.9%
+- Price level of the district: +5.1%
 - Comparable: القاهرة الجديدة, The Boulevard, 148 m², EGP 131,757/m², 2026-12-24
 - Comparable: القاهرة الجديدة, The Boulevard, 192 m², EGP 112,500/m², 2026-12-24
 - Comparable: القاهرة الجديدة, The Boulevard, 189 m², EGP 97,884/m², 2026-12-24
 - Comparable: القاهرة الجديدة, Mivida, 156 m², EGP 102,564/m², 2026-03-04
 - Comparable: القاهرة الجديدة, Mivida, 156 m², EGP 99,359/m², 2025-08-31
-Area price per m²: average 139,770, median 131,369, range 102,341 – 191,340 (152 prices)
+Area price per m²: average 139,439, median 131,250, range 102,339 – 191,358 (151 prices)
 Price trend (القاهرة الجديدة, 2023-12 to 2026): +62.0%, half of the groups between +43.5% and +79.5% (64 groups). Change in advertised prices for the same compound and unit type, not adjusted for inflation. A market indicator only, not used in the value. Sale adverts of 2023 did not state payment terms.
 Data sources:
 - Kaggle: Property Finder Egypt adverts: https://www.kaggle.com
+- Aqar Ya Masr: https://aqaryamasr.com
 - Masrawy (news): https://www.masrawy.com/news/realestate-news/details/2026/6/27/3009071
 Recorded but did not affect the figure: street, year_built, structural_condition
 
 == Yearly rental value ==
-Expected: EGP 552,816
-Range: EGP 369,012 – EGP 759,480
-Price per m²: EGP 3,685
-Per month: EGP 46,068
+Expected: EGP 666,528
+Range: EGP 423,552 – EGP 939,564
+Price per m²: EGP 4,444
+Per month: EGP 55,544
 Method: model on real prices
-Latest data: 2026-12-25
+Latest data: 2026-12-24
 Confidence: Low
-- Range width is 71% of the expected value
+- Range width is 77% of the expected value
 - 5 comparables from the same map cell
-- Median age of the comparables is 301 days
+- Median age of the comparables is 302 days
 - Based on advertised asking prices; actual rents can be lower
 Main factors:
-- Price level of the compound: +37.1%
-- Furnishing: -25.5%
-- Type of unit: -6.8%
-- Distance to an industrial area: +4.8%
-- Bathrooms: -4.6%
+- Price level of the compound: +29.6%
+- Furnishing: -22.8%
+- Prices of other kinds of property nearby: +26.3%
+- Type of unit: -6.0%
+- Floor: -4.8%
 - Comparable: القاهرة الجديدة, The Boulevard, 170 m², EGP 9,528/m², 2026-12-24
 - Comparable: القاهرة الجديدة, The Boulevard, 190 m², EGP 4,104/m², 2026-12-24
 - Comparable: القاهرة الجديدة, Mivida, 140 m², EGP 10,716/m², 2026-02-14
@@ -61,6 +65,7 @@ Price trend (القاهرة الجديدة, 2023-12 to 2026): +65.1%, half of th
 Data sources:
 - Kaggle: Property Finder Egypt adverts: https://www.kaggle.com/datasets/waddahali/real-estate-listings
 - Kaggle: Property Finder Egypt adverts: https://www.kaggle.com/datasets/zaherelsiddik/egypt-real-estate-prices-compounds-2026
+- Aqar Ya Masr: https://aqaryamasr.com
 Recorded but did not affect the figure: street, year_built, structural_condition
 
 == Supply and demand (for information, not used in the values) ==
@@ -70,8 +75,8 @@ Recorded but did not affect the figure: street, year_built, structural_condition
 - Sale prices, yearly change (Greater Cairo, 2026 Q3): 3.6 %. JLL (press release on Zawya): https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208
 - Rents, yearly change (New Cairo, 2026 Q3): 15.5 %. JLL (press release on Zawya): https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208
 
-Model version: 20261228-223243-1c373263
-Data updated: 2026-12-29T00:30:47
+Model version: 20261230-020614-e07a07f3
+Data updated: 2026-12-30T02:05:10
 Indicative estimate to assist the appraiser. The final decision rests with the committee.
 
 == Property as entered ==
@@ -97,39 +102,39 @@ Indicative estimate to assist the appraiser. The final decision rests with the c
 
 == Comparables: Market value ==
 No. | Location | Area m² | Price per m² | Adjustment % | Adjusted price | Price basis and date
-1 | القاهرة الجديدة, The Boulevard | 148 | 131,757 | +32.3% | 174,333 | asking price, 2026-12-24
-2 | القاهرة الجديدة, The Boulevard | 192 | 112,500 | +32.3% | 148,821 | asking price, 2026-12-24
-3 | القاهرة الجديدة, The Boulevard | 189 | 97,884 | +30.0% | 127,227 | asking price, 2026-12-24
-4 | القاهرة الجديدة, Mivida | 156 | 102,564 | +23.4% | 126,539 | asking price, 2026-03-04
-5 | القاهرة الجديدة, Mivida | 156 | 99,359 | +18.5% | 117,692 | asking price, 2025-08-31
+1 | القاهرة الجديدة, The Boulevard | 148 | 131,757 | +24.0% | 163,317 | asking price, 2026-12-24
+2 | القاهرة الجديدة, The Boulevard | 192 | 112,500 | +29.2% | 145,345 | asking price, 2026-12-24
+3 | القاهرة الجديدة, The Boulevard | 189 | 97,884 | +26.8% | 124,074 | asking price, 2026-12-24
+4 | القاهرة الجديدة, Mivida | 156 | 102,564 | +21.8% | 124,928 | asking price, 2026-03-04
+5 | القاهرة الجديدة, Mivida | 156 | 99,359 | +20.1% | 119,322 | asking price, 2025-08-31
 The model works out the adjustment from the differences between the property and the comparable: area, type, place, date and others. It is not evidence independent of the model, and the appraiser must review it.
 
 == Comparables: Yearly rental value ==
 No. | Location | Area m² | Price per m² | Adjustment % | Adjusted price | Price basis and date
-1 | القاهرة الجديدة, The Boulevard | 170 | 9,528 | -42.6% | 5,472 | asking price, 2026-12-24
-2 | القاهرة الجديدة, The Boulevard | 190 | 4,104 | -39.0% | 2,496 | asking price, 2026-12-24
-3 | القاهرة الجديدة, Mivida | 140 | 10,716 | -49.0% | 5,460 | asking price, 2026-02-14
-4 | القاهرة الجديدة, Mivida | 170 | 4,236 | -17.9% | 3,480 | asking price, 2026-03-03
-5 | القاهرة الجديدة, Mivida | 170 | 8,472 | -43.8% | 4,764 | asking price, 2026-03-02
+1 | القاهرة الجديدة, The Boulevard | 170 | 9,528 | -33.3% | 6,348 | asking price, 2026-12-24
+2 | القاهرة الجديدة, The Boulevard | 190 | 4,104 | -25.7% | 3,048 | asking price, 2026-12-24
+3 | القاهرة الجديدة, Mivida | 140 | 10,716 | -42.9% | 6,120 | asking price, 2026-02-14
+4 | القاهرة الجديدة, Mivida | 170 | 4,236 | -1.7% | 4,164 | asking price, 2026-03-03
+5 | القاهرة الجديدة, Mivida | 170 | 8,472 | -34.0% | 5,592 | asking price, 2026-03-02
 The model works out the adjustment from the differences between the property and the comparable: area, type, place, date and others. It is not evidence independent of the model, and the appraiser must review it.
 
 == Income approach ==
-- Gross yearly income: EGP 552,816
-- Vacancy allowance: EGP 27,641
-- Operating expenses: EGP 78,776
-- Net operating income: EGP 446,399
+- Gross yearly income: EGP 666,528
+- Vacancy allowance: EGP 33,326
+- Operating expenses: EGP 94,980
+- Net operating income: EGP 538,221
 - Capitalisation rate: 3.30%
-- Estimated value: EGP 13,527,240
+- Estimated value: EGP 16,309,738
 
 == Reconciliation: Market value ==
 Approach | Estimated value | Reliance | Notes
-Market (comparison) | 20,203,956 | Basis of the value | -
-Income | 13,527,240 | Check only | From the rental value, less vacancy and expenses; -33.0% from the estimate
+Market (comparison) | 20,944,116 | Basis of the value | -
+Income | 16,309,738 | Check only | From the rental value, less vacancy and expenses; -22.1% from the estimate
 Cost | - | Not used | The system holds no sourced construction cost or depreciation for this type in this city
 
 == Reconciliation: Yearly rental value ==
 Approach | Estimated value | Reliance | Notes
-Market (comparison) | 552,816 | Basis of the value | -
+Market (comparison) | 666,528 | Basis of the value | -
 Income | - | Not used | Rental value is read from market rents directly
 Cost | - | Not used | The system does not use building cost to estimate rent
 
@@ -149,7 +154,7 @@ Cost | - | Not used | The system does not use building cost to estimate rent
 - Inspection date: (to be completed by the appraiser)
 - Report issue date: (to be completed by the appraiser)
 - Issue number: (to be completed by the appraiser)
-- Purpose of the valuation: (to be completed by the appraiser)
+- Purpose of the valuation: مثال للعرض: تحديد القيمة لأغراض الإقراض
 - Intended users: (to be completed by the appraiser)
 - Property rights (from the owner's documents): (to be completed by the appraiser)
 - Legal documents: (to be completed by the appraiser)

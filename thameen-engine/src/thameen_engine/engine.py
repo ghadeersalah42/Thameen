@@ -11,7 +11,7 @@ from . import income
 from .config import MIN_SIMILAR, DATABASE_URL, DEAL_TYPES, FINISHING, FURNISHED, LABELS, LOGS, MIN_COMPARABLES, MIN_REAL_ROWS, MODELS, USE_TYPES, VIEW
 from .data import add_features, km, load_ranges, load_training, places
 from .messages import SUBTYPES, arabic, district_names
-from .model import PriceContext, place_key
+from .model import Markets, PriceContext, place_key
 from .train import load_current, subset
 
 DEFAULT_KIND = {"commercial": "محل", "office": "مكتب إداري", "industrial": "مصنع"}  # assumed when no subtype is given: the most common advert
@@ -79,11 +79,11 @@ class Engine:
         at, centre = at[centre.notna()], centre[centre.notna()]
         far = pd.Series(km(at.lat, at.lon, centre.str[0].astype(float), centre.str[1].astype(float)), at.index).groupby(at.city)
         self.reach = (1.5 * far.quantile(0.99)[far.size() >= 30]).to_dict()
-        self.contexts = {}
+        self.contexts, markets = {}, Markets(real)
         for name in self.models:
             d, basis = subset(self.rows, *name.rsplit("_", 1))
             if basis == self.meta["models"][name]["basis"]:
-                self.contexts[name] = PriceContext(d)
+                self.contexts[name] = PriceContext(d, markets if basis == "real" else None)
 
     def _subject(self, p):
         use, deal = p.get("use_type"), p.get("deal_type", "sale")
@@ -192,8 +192,9 @@ class Engine:
                     out["bathrooms"] = float(alike.bathrooms.median())
         elif s["use_type"] in DEFAULT_KIND:
             out = {} if s["subtype"] else {"subtype": DEFAULT_KIND[s["use_type"]]}
-        else:
-            return {}
+        else:  # land: prices that name a district sit at the middle of its home adverts, so a plot that names one is priced there
+            at = places().district_point(s["city"], s["district"]) if s["use_type"] == "land" and s["district"] and not s["exact_location"] else None
+            return {"lat": at[0], "lon": at[1]} if at else {}
         if s["exact_location"]:
             return out
         near = d[(d.city == s["city"]) & (d.geocode_precision == "exact")]
@@ -275,7 +276,9 @@ class Engine:
         priced_at = now
         if info.get("price_basis") == "asking":
             # Adverts stop at a date: price at that date instead of asking the model about months it has no prices for.
-            last = ctx.df.listing_date[ctx.df.price_basis == "asking"].max()
+            # At least 1% of the adverts must be as new as that date: a few late ones must not make a February market look like December.
+            adverts = ctx.df.listing_date[ctx.df.price_basis == "asking"]
+            last = adverts.nlargest(-(-len(adverts) // 100)).min()
             priced_at, out["data_as_of"] = min(now, last), str(min(now, last).date())
         place = self._typical_place(s, ctx.df)
         row = pd.DataFrame([{**s, **place, "listing_date": priced_at}])

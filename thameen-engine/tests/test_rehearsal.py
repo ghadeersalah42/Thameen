@@ -40,7 +40,7 @@ def test_every_governorate_has_a_city_and_its_capital_is_known():
 
 
 def test_a_city_without_prices_answers_with_reasons(svc):
-    r = svc.appraise({**FLAT, "city": "أسيوط"}, as_of=AS_OF)
+    r = svc.appraise({**FLAT, "city": "المنيا"}, as_of=AS_OF)
     assert r["status"] == "insufficient_data" and r["market_value"]["reasons"] and r["rental_value"]["reasons"]
 
 
@@ -106,12 +106,12 @@ def test_farm_land_is_not_priced_as_building_land(svc):
 
 
 def test_a_home_price_derived_from_rent_must_be_plausible(svc):
-    r = svc.appraise({**FLAT, "city": "وسط البلد"}, as_of=AS_OF)
+    r = svc.appraise({**FLAT, "city": "وسط البلد"}, as_of="2026-08-15")  # rents only at that date; sale adverts came later
     assert r["status"] == "partial" and r["market_value"]["value_mid"] is None and r["rental_value"]["status"] == "ok"
 
 
 def test_a_town_is_not_priced_from_another_governorate_without_evidence(svc):
-    for city in ("قليوب", "بلبيس"):  # the nearest adverts are in Zamalek and El Shorouk
+    for city in ("كفر الشيخ", "ميت غمر"):  # the nearest adverts are in other governorates
         r = svc.appraise({**FLAT, "city": city}, as_of=AS_OF)
         assert r["status"] == "insufficient_data" and "محافظة تانية" in " ".join(x["ar"] for x in r["market_value"]["reasons"])
     assert svc.appraise({**FLAT, "city": "العاشر من رمضان"}, as_of=AS_OF)["market_value"]["status"] == "ok"

@@ -55,9 +55,9 @@
     "kind": "market_value",
     "currency": "EGP",
     "period": null,
-    "value_low": 42475263,
+    "value_low": 39090909,
     "value_mid": 105000000,
-    "value_high": 259562842,
+    "value_high": 282034884,
     "price_per_m2": 105000,
     "monthly": null,
     "confidence": {
@@ -76,8 +76,8 @@
           "en": "Not adjusted for size, floor, finishing or view"
         },
         {
-          "ar": "النطاق واسع (من القيمة ÷ 2.5 إلى القيمة × 2.5)، لأن ده اللي بيغطي 80% من فروق أسعار الأراضي جوه المدينة الواحدة في بياناتنا",
-          "en": "The range is wide (the value ÷ 2.5 to the value × 2.5) because that covers 80% of the differences between land prices within one city in our data"
+          "ar": "النطاق واسع (من القيمة ÷ 2.7 إلى القيمة × 2.7)، لأن ده اللي بيغطي 80% من فروق أسعار الأراضي جوه المدينة الواحدة في بياناتنا",
+          "en": "The range is wide (the value ÷ 2.7 to the value × 2.7) because that covers 80% of the differences between land prices within one city in our data"
         },
         {
           "ar": "بيعات المقيّم اتحسبت زي ما اتكتبت، والنظام ما راجعهاش. لازم يكون معاها مستند يثبتها",
@@ -96,8 +96,8 @@
         },
         "effect_pct": null,
         "range_pct": [
-          -59.5,
-          147.2
+          -62.8,
+          168.6
         ]
       }
     ],
@@ -144,9 +144,9 @@
       {
         "approach": "market",
         "role": "basis",
-        "value_low": 42475263,
+        "value_low": 39090909,
         "value_mid": 105000000,
-        "value_high": 259562842,
+        "value_high": 282034884,
         "difference_pct": null,
         "within_range": null,
         "income": null,
@@ -187,14 +187,14 @@
     "kind": "rental_value",
     "currency": "EGP",
     "period": "year",
-    "value_low": 2123763,
+    "value_low": 1954545,
     "value_mid": 5250000,
-    "value_high": 12978142,
+    "value_high": 14101744,
     "price_per_m2": 5250,
     "monthly": {
-      "value_low": 176980,
+      "value_low": 162879,
       "value_mid": 437500,
-      "value_high": 1081512
+      "value_high": 1175145
     },
     "confidence": {
       "level": "low",
@@ -240,8 +240,8 @@
         },
         "effect_pct": null,
         "range_pct": [
-          -59.5,
-          147.2
+          -62.8,
+          168.6
         ]
       }
     ],
@@ -298,9 +298,9 @@
       {
         "approach": "income",
         "role": "basis",
-        "value_low": 2123763,
+        "value_low": 1954545,
         "value_mid": 5250000,
-        "value_high": 12978142,
+        "value_high": 14101744,
         "difference_pct": null,
         "within_range": null,
         "income": null,
@@ -326,9 +326,9 @@
     ]
   },
   "market_indicators": [],
-  "model_version": "20261228-223243-1c373263",
-  "data_updated_at": "2026-12-29T00:30:47",
-  "valued_at": "2026-12-29",
+  "model_version": "20261230-020614-e07a07f3",
+  "data_updated_at": "2026-12-30T02:05:10",
+  "valued_at": "2026-12-30",
   "disclaimer": {
     "ar": "تقدير استرشادي يساعد المقيّم، والقرار النهائي للجنة.",
     "en": "Indicative estimate to assist the appraiser. The final decision rests with the committee."

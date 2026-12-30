@@ -20,7 +20,7 @@ def normalize(s):
 
 
 class Places:
-    def __init__(self, osm=PROCESSED / "osm_places.parquet"):
+    def __init__(self, osm=PROCESSED / "osm_places.parquet", points=REF / "place_points.csv"):
         df = pd.read_csv(REF / "cities.csv", encoding="utf-8-sig")
         self.governorate = dict(zip(df.city, df.governorate))
         self.alias = {normalize(n): r.city for r in df.itertuples()
@@ -28,6 +28,17 @@ class Places:
         self.coords = self._load_coords(osm) if osm.exists() else {}
         for r in df.dropna(subset=["lat", "lon"]).itertuples():  # cities missing from the OSM place nodes
             self.coords.setdefault(r.city, (r.lat, r.lon))
+        self.districts = {}
+        if points is not None and points.exists():  # the middle of our own adverts (tools/make_place_points.py)
+            for r in pd.read_csv(points, encoding="utf-8-sig", keep_default_na=False).itertuples():
+                if r.district:
+                    self.districts[r.city, r.district] = (r.lat, r.lon)
+                else:
+                    self.coords.setdefault(r.city, (r.lat, r.lon))
+
+    def district_point(self, city, district):
+        """The middle of the district's home adverts, or None."""
+        return self.districts.get((city, normalize(district)))
 
     def _load_coords(self, osm):
         rank = {"city": 0, "town": 1, "suburb": 2, "city_district": 2}

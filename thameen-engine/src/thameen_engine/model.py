@@ -14,10 +14,11 @@ import pandas as pd
 import shap
 from lightgbm import LGBMRegressor
 from sklearn.model_selection import GroupKFold
+from sklearn.neighbors import BallTree
 from xgboost import XGBRegressor
 
 from .config import MIN_STATED, TARGET_COVERAGE
-from .data import add_features
+from .data import EARTH_KM, add_features
 
 SHRINK = 2.0  # an area level built from n prices gets weight n / (n + SHRINK)
 WINDOW = pd.Timedelta(days=30)
@@ -63,11 +64,52 @@ class _Sums:
         return np.where(n > 0, self.total[hi] - self.total[lo], 0.0), n
 
 
+class Markets:
+    """Price level of the other markets around a point: what homes cost around a shop, or offices around a plot.
+
+    A market never sees its own rows here, so no price can reach its own estimate. Each point counts once per market, with a little
+    more weight for more adverts, so one big compound does not fill the neighbourhood.
+    """
+    NAMES = ("residential_sale", "residential_rent", "office_sale", "office_rent", "commercial_sale", "commercial_rent")
+    NEAREST, SCALE_KM, REACH_KM = 30, 1.0, 15.0
+
+    def __init__(self, df):
+        self.trees = {}
+        real = df[~df.is_synthetic & df.lat.notna() & df.lon.notna()]
+        for name in self.NAMES:
+            use, deal = name.split("_")
+            d = real[(real.use_type == use) & (real.deal_type == deal)]
+            if len(d) < self.NEAREST:
+                continue
+            y = np.log(d.price_per_m2)
+            level = y - y.groupby(d.subtype.fillna("")).transform("median")
+            p = level.groupby([d.lat.round(4), d.lon.round(4)]).agg(["median", "size"]).reset_index()
+            self.trees[name] = BallTree(np.radians(p.iloc[:, :2].to_numpy()), metric="haversine"), p["median"].to_numpy(), np.sqrt(np.minimum(p["size"].to_numpy(), 20))
+
+    def features(self, d, own):
+        out, known = {}, (d.lat.notna() & d.lon.notna()).to_numpy()
+        at = np.radians(d.loc[known, ["lat", "lon"]].to_numpy(dtype=float))
+        for name in self.NAMES:
+            if name == own:
+                continue
+            level, near = np.full(len(d), np.nan), np.full(len(d), np.nan)
+            if name in self.trees and len(at):
+                tree, value, votes = self.trees[name]
+                far, i = tree.query(at, k=min(self.NEAREST, len(value)))
+                far = far * EARTH_KM
+                w = np.exp(-far / self.SCALE_KM) * votes[i]
+                level[known] = np.where(far[:, 0] <= self.REACH_KM, np.average(value[i], axis=1, weights=w + 1e-12), np.nan)
+                near[known] = np.log1p(w.sum(axis=1))
+            out[f"near_{name}"], out[f"near_n_{name}"] = level, near
+        return pd.DataFrame(out, index=d.index)
+
+
 class PriceContext:
     """Area and activity price levels from the rows currently in the database."""
 
-    def __init__(self, df):
-        self.df = df.reset_index(drop=True)
+    def __init__(self, df, markets=None):
+        self.df, self.markets = df.reset_index(drop=True), markets
+        self.name = f"{df.use_type.iloc[0]}_{df.deal_type.iloc[0]}" if markets else None
         y = np.log(self.df.price_per_m2)
         self.global_level = float(y.median())
         self.key = self.df.subtype.fillna("")
@@ -117,7 +159,8 @@ class PriceContext:
         for place in ("district", "compound") if self.local else ():  # each level leans on the wider one when prices are few
             total, n = level(place, start, end)
             parent = out[f"{place}_level"] = (total + SHRINK * parent) / (n + SHRINK)
-        return pd.DataFrame(out, index=d.index)
+        out = pd.DataFrame(out, index=d.index)
+        return out if self.markets is None else pd.concat([out, self.markets.features(d, self.name)], axis=1)
 
     def baseline(self, d):
         """The simple rule to beat: median price per m2 of the area (all areas if the area is new)."""
@@ -151,10 +194,10 @@ def conformal_shift(scores, coverage=TARGET_COVERAGE):
     return float(np.quantile(scores, min(1.0, np.ceil((n + 1) * coverage) / n), method="higher"))
 
 
-def _calibration_scores(algorithm, df, tr, cal):
+def _calibration_scores(algorithm, df, tr, cal, markets=None):
     """How far each held-out price falls outside the range of a model that never saw it."""
-    m = UseModel(algorithm).fit(df.iloc[tr], calibrate=False)
-    lo, hi = m._quantiles(df.iloc[cal], PriceContext(df.iloc[tr]))
+    m = UseModel(algorithm).fit(df.iloc[tr], calibrate=False, markets=markets)
+    lo, hi = m._quantiles(df.iloc[cal], PriceContext(df.iloc[tr], markets))
     t = np.log(df.price_per_m2.iloc[cal].to_numpy())
     return np.maximum(lo - t, t - hi)
 
@@ -166,9 +209,9 @@ class UseModel:
     def _x(self, d, f, ctx, own=False):
         return pd.concat([f, ctx.features(d, own)], axis=1)[self.columns]
 
-    def fit(self, df, calibrate=True, ranges=True, jobs=1):
+    def fit(self, df, calibrate=True, ranges=True, jobs=1, markets=None):
         d, f = add_features(df)
-        ctx, y = PriceContext(d), np.log(d.price_per_m2)
+        ctx, y = PriceContext(d, markets), np.log(d.price_per_m2)
         full = pd.concat([f, ctx.features(d, own=True)], axis=1)
         rare = {c for c in ("floor", "finishing", "view", "building_age", "outdoor") if full[c].notna().mean() <= MIN_STATED}
         self.columns = [c for c in full.columns if c not in rare and full[c].nunique(dropna=True) > 1]
@@ -184,7 +227,7 @@ class UseModel:
                 scores = np.full(n, np.nan)
                 parts = list(GroupKFold(5).split(d, groups=groups))
                 for (_, cal), s in zip(parts, joblib.Parallel(n_jobs=jobs)(
-                        joblib.delayed(_calibration_scores)(self.algorithm, df, tr, cal) for tr, cal in parts)):
+                        joblib.delayed(_calibration_scores)(self.algorithm, df, tr, cal, markets) for tr, cal in parts)):
                     scores[cal] = s
                 self.shift[name] = conformal_shift(scores)
         return self

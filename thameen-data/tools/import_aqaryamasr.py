@@ -1,7 +1,7 @@
 """One-off: shop, factory and warehouse adverts of aqaryamasr.com -> an inbox file.
 
 Read on 2026-12-28 on the team leader's decision: robots.txt allows the advert pages and the site's terms page has no clause against
-reuse. A written request was e-mailed to the site the same day; if the answer is no, delete the inbox file and rebuild.
+reuse. The site gave written permission by e-mail on 2026-12-29: all prices on the platform, for the Impact Hackathon.
 Input: det_*.jsonl (id, title, place, area, price, date, text without phones). Run: python import_aqaryamasr.py FOLDER INBOX
 No names, phones, titles or texts are stored: only the advert's number.
 Left out: instalments (no plan is given), yearly and open rents (it is not clear whether the price is per month or per year), adverts older

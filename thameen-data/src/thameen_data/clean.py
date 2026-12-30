@@ -110,6 +110,10 @@ def rate_on(date, rates):
     return (known if len(known) else r).iloc[-1 if len(known) else 0].main_operation_rate, len(known) > 0
 
 
+WRONG_POINT_KM = 100  # an advert "in" 6th of October had a point off the coast of Africa
+LONG_PLACES = {"الساحل الشمالي"}
+
+
 def row_id(r):
     key = "|".join(str(r[c]) for c in ("source_url", "city", "district", "subtype", "use_type", "deal_type", "listing_date"))
     return hashlib.sha1(f"{key}|{r['area_m2']:.2f}|{r['price_egp']:.2f}".encode()).hexdigest()
@@ -169,8 +173,11 @@ def clean(raw, places, rates, sources, today):
     df["pv_price_egp"], df["_approx_rate"] = pv, approx
     df["price_per_m2"] = df.pv_price_egp / df.area_m2
     df["governorate"] = df.city.map(places.governorate)
-    exact = df.lat.notna() & df.lon.notna()
-    centre = df.city.map(lambda c: places.coords.get(c, (np.nan, np.nan)))
+    middle = df.city.map(lambda c: places.coords.get(c, (np.nan, np.nan)))
+    off = 111.2 * np.hypot(df.lat - middle.str[0], (df.lon - middle.str[1]) * np.cos(np.radians(30)))
+    exact = df.lat.notna() & df.lon.notna() & ~((off > WRONG_POINT_KM) & ~df.city.isin(LONG_PLACES))
+    # without a point of its own: the district's middle, then the city's. Both count as "city": no distance to a road or school is read from them
+    centre = pd.Series([places.district_point(c, x) or m for c, x, m in zip(df.city, df.district, middle)], df.index)
     df["geocode_precision"] = np.where(exact, "exact", np.where(centre.str[0].notna(), "city", "none"))
     df["lat"], df["lon"] = df.lat.where(exact, centre.str[0]), df.lon.where(exact, centre.str[1])
     df["id"] = [row_id(r) for r in df.to_dict("records")]
@@ -196,7 +203,9 @@ def find_duplicates(df, tol=0.02, min_text=80):
             for k, ktext in (x for i in (b - 1, b, b + 1) for j in (q - 1, q, q + 1) for x in kept.get((i, j), ())):
                 one_notice = r.source_url == k.source_url and r.price_basis != "asking"
                 other_compound = isinstance(r.compound, str) and isinstance(k.compound, str) and r.compound != k.compound
-                if (not one_notice and not other_compound and abs(r.area_m2 - k.area_m2) <= tol * k.area_m2
+                # an advert that names no district says nothing about being the same unit as one on another site that does
+                vague = r.source != k.source and any(isinstance(x, str) for x in (r.district, r.compound)) != any(isinstance(x, str) for x in (k.district, k.compound))
+                if (not one_notice and not other_compound and not vague and abs(r.area_m2 - k.area_m2) <= tol * k.area_m2
                         and abs(r.pv_price_egp - k.pv_price_egp) <= tol * k.pv_price_egp
                         and fuzz.token_set_ratio(text, ktext) >= min_text):
                     drop.add(r.id)

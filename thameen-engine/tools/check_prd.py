@@ -15,15 +15,15 @@ from sklearn.model_selection import GroupKFold
 from thameen_engine.config import ROOT
 from thameen_engine.data import load_training
 from thameen_engine.metrics import ratio_study
-from thameen_engine.model import PriceContext, UseModel, price_group
+from thameen_engine.model import Markets, PriceContext, UseModel, price_group
 from thameen_engine.train import load_current, subset
 
 MIN_ROWS = 300  # fewer than this and a fifth of the rows says little
 
 
-def predict(name, d, algorithm, tr, te):
+def predict(name, d, algorithm, tr, te, markets):
     a, b = (d.iloc[i].reset_index(drop=True) for i in (tr, te))
-    return name, te, UseModel(algorithm).fit(a, calibrate=False, ranges=False).predict_mid(b, PriceContext(a))
+    return name, te, UseModel(algorithm).fit(a, calibrate=False, ranges=False, markets=markets).predict_mid(b, PriceContext(a, markets))
 
 
 def check(log_est, log_price, draws=100):
@@ -44,13 +44,14 @@ def check(log_est, log_price, draws=100):
 
 
 if __name__ == "__main__":
-    version, _, meta = load_current()
+    version, models, meta = load_current()
     df, data, jobs = load_training(), {}, []
+    markets = Markets(df)
     for name, i in meta["models"].items():
         d = subset(df, *name.rsplit("_", 1))[0].reset_index(drop=True)
         if i["basis"] == "real" and len(d) >= MIN_ROWS:
             data[name] = d
-            jobs += [(name, d, i["algorithm"], tr, te) for tr, te in GroupKFold(5).split(d, groups=price_group(d))]
+            jobs += [(name, d, i["algorithm"], tr, te, markets if any(c.startswith("near_") for c in models[name].columns) else None) for tr, te in GroupKFold(5).split(d, groups=price_group(d))]
     est = {n: np.zeros(len(d)) for n, d in data.items()}
     for name, te, p in joblib.Parallel(4)(joblib.delayed(predict)(*j) for j in sorted(jobs, key=lambda j: -len(j[1]))):
         est[name][te] = p

@@ -31,6 +31,9 @@ MIN_SIMILAR = 5  # adverts of the same city, type and size needed to set the pri
 # A detail stated by fewer adverts than this is left out of the model: from a handful of adverts it learns who states it, not what it is worth
 MIN_STATED = 0.05
 
+# Models that also read the prices of the other markets nearby. Shops and industrial units do not: their cross-validated gain could not be told from chance (29 Dec 2026)
+USE_NEARBY = ("residential_sale", "residential_rent", "office_sale", "office_rent", "land_sale")
+
 # feature -> (Arabic, English)
 LABELS = {
     "log_area": ("المساحة", "Area"), "rooms": ("عدد الغرف", "Rooms"), "floor": ("الدور", "Floor"),
@@ -56,7 +59,8 @@ LABELS = {
     "act_storage": ("نشاط المخازن", "Storage activity"), "act_fuel": ("محطات الوقود", "Fuel station activity"),
     "act_showroom": ("نشاط المعارض", "Showroom activity"), "act_leisure": ("النشاط الترفيهي", "Leisure activity"),
     "act_staff_housing": ("سكن العاملين", "Staff housing"), "act_hotel": ("النشاط الفندقي", "Hotel activity"),
-    "act_industrial": ("النشاط الصناعي", "Industrial activity")}
+    "act_industrial": ("النشاط الصناعي", "Industrial activity"),
+    **{f"near_{n}{u}_{d}": ("أسعار أنواع العقارات التانية حواليه", "Prices of other kinds of property nearby") for n in ("", "n_") for u in ("residential", "office", "commercial") for d in ("sale", "rent")}}
 USE_NAMES = {"residential": ("سكني", "Residential"), "commercial": ("تجاري", "Commercial"), "office": ("إداري", "Office"),
              "industrial": ("صناعي", "Industrial"), "hotel": ("فندقي", "Hotel"), "land": ("أرض", "Land")}
 DEAL_NAMES = {"sale": ("القيمة السوقية", "Market value"), "rent": ("القيمة الإيجارية الشهرية", "Monthly rental value")}

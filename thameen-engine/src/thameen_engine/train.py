@@ -8,10 +8,10 @@ import joblib
 import numpy as np
 from sklearn.model_selection import GroupKFold
 
-from .config import DATABASE_URL, DEAL_TYPES, LOGS, MIN_REAL_ROWS, MODELS, USE_TYPES
+from .config import DATABASE_URL, DEAL_TYPES, LOGS, MIN_REAL_ROWS, MODELS, USE_NEARBY, USE_TYPES
 from .data import load_training
 from .metrics import ratio_study
-from .model import PriceContext, UseModel, place_key, price_group
+from .model import Markets, PriceContext, UseModel, place_key, price_group
 
 log = logging.getLogger("thameen.engine")
 ALGORITHMS = ("lightgbm", "xgboost")
@@ -29,17 +29,17 @@ def folds(df, how):
     return list(GroupKFold(k).split(df, groups=groups)) if k > 1 else []
 
 
-def _predict_fold(df, tr, te):
+def _predict_fold(df, tr, te, markets=None):
     a, b = df.iloc[tr], df.iloc[te]
-    ctx = PriceContext(a)
+    ctx = PriceContext(a, markets)
     return {"baseline": np.exp(ctx.baseline(b.reset_index(drop=True))),
-            **{alg: UseModel(alg).fit(a, calibrate=False, ranges=False).predict_mid(b, ctx) for alg in ALGORITHMS}}
+            **{alg: UseModel(alg).fit(a, calibrate=False, ranges=False, markets=markets).predict_mid(b, ctx) for alg in ALGORITHMS}}
 
 
-def cross_validate(df, how, jobs=1):
+def cross_validate(df, how, jobs=1, markets=None):
     """Ratio study of the baseline and both algorithms on rows each model has not seen."""
     preds, parts = {k: np.full(len(df), np.nan) for k in ("baseline", *ALGORITHMS)}, folds(df, how)
-    for (_, te), p in zip(parts, joblib.Parallel(n_jobs=jobs)(joblib.delayed(_predict_fold)(df, tr, te) for tr, te in parts)):
+    for (_, te), p in zip(parts, joblib.Parallel(n_jobs=jobs)(joblib.delayed(_predict_fold)(df, tr, te, markets) for tr, te in parts)):
         for k, v in p.items():
             preds[k][te] = v
     ok = ~np.isnan(preds["baseline"])
@@ -57,20 +57,21 @@ def data_hash(df):
     return hashlib.sha1("|".join(sorted(df.id)).encode()).hexdigest()[:8]
 
 
-def fit_one(name, d, basis, jobs=1):
+def fit_one(name, d, basis, jobs=1, markets=None):
+    markets = markets if basis == "real" and name in USE_NEARBY else None
     info = {"basis": basis, "rows": len(d), "first_date": str(d.listing_date.min().date()), "last_date": str(d.listing_date.max().date())}
     if basis == "real":
         adverts = (d.price_basis == "asking").mean() > 0.5  # each advert has its own link, so "new notice" says nothing there
         ways = ("known_area", "new_compound", "time") if adverts else ("known_area", "new_notice", "new_area", "time")
         info["price_basis"] = "asking" if adverts else "gov_offer"
         info["payment_unknown"] = float((d.payment_type == "unknown").mean())
-        info["cv"] = {how: cross_validate(d, how, jobs) for how in ways}
+        info["cv"] = {how: cross_validate(d, how, jobs, markets) for how in ways}
         measured = [v for v in info["cv"].values() if v["baseline"]["measurable"]]
         info["algorithm"] = min(ALGORITHMS, key=lambda a: np.mean([v[a]["cod"] for v in measured]))
         info["beats_baseline"] = all(v[info["algorithm"]]["cod"] < v["baseline"]["cod"] for v in measured)
     else:  # synthetic rows only show that the system runs; their accuracy means nothing, so none is computed
         info["algorithm"] = "lightgbm"
-    model = UseModel(info["algorithm"]).fit(d, jobs=jobs)
+    model = UseModel(info["algorithm"]).fit(d, jobs=jobs, markets=markets)
     info["features"] = model.columns
     return name, model, info
 
@@ -83,10 +84,10 @@ def train(url=DATABASE_URL, out=MODELS, jobs=4):
             d, basis = subset(df, use, deal)
             if len(d) >= 50:
                 tasks.append((f"{use}_{deal}", d.reset_index(drop=True), basis))
-    models, meta = {}, {}
+    models, meta, markets = {}, {}, Markets(df)
     large = [t for t in tasks if len(t[1]) > 5000]  # one at a time, their folds in parallel; the small ones side by side
-    done = joblib.Parallel(n_jobs=jobs)(joblib.delayed(fit_one)(*t) for t in tasks if len(t[1]) <= 5000)
-    for name, model, info in done + [fit_one(*t, jobs=jobs) for t in large]:
+    done = joblib.Parallel(n_jobs=jobs)(joblib.delayed(fit_one)(*t, markets=markets) for t in tasks if len(t[1]) <= 5000)
+    for name, model, info in done + [fit_one(*t, jobs=jobs, markets=markets) for t in large]:
         models[name], meta[name] = model, info
         log.info("%s: %s, %d %s rows", name, info["algorithm"], info["rows"], info["basis"])
     version = f"{dt.datetime.now():%Y%m%d-%H%M%S}-{data_hash(df)}"

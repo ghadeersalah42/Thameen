@@ -237,6 +237,15 @@ def test_same_size_and_price_in_another_compound_is_not_a_duplicate(places):
     assert len(cl.find_duplicates(good)) == 1
 
 
+def test_an_advert_without_a_district_does_not_remove_one_from_another_site(places):
+    other = "https://aqaryamasr.com/realestate/1"
+    named, vague = {"district": "Smouha", "source_url": OK_URL}, {"source_url": other}
+    good, bad = run_clean(places, named, vague)
+    assert bad.empty and not cl.find_duplicates(good)
+    good, _ = run_clean(places, named, {**named, "source_url": other})
+    assert len(cl.find_duplicates(good)) == 1
+
+
 def test_developer_prices_are_sourced(places):
     df = pd.read_csv(REF / "developer_prices.csv", encoding="utf-8-sig", parse_dates=["date"])
     assert df.city.map(places.city).eq(df.city).all()
@@ -285,3 +294,11 @@ def test_an_advert_is_checked_against_its_own_words(judge, text, extra, why):
 def test_details_come_from_the_advert(judge):
     assert judge("شقة 150 م الدور الثالث سوبر لوكس فيو جاردن")[1:4] == (3, "full", "garden")
     assert judge("Ground floor 150 m + garden 60 m, semi finished, sea view")[1:] == (0, "semi", "water", 60)
+
+
+def test_a_place_without_a_point_gets_the_middle_of_its_adverts():
+    """Plots in Haram and Maadi had no point, so the land model could not see the home prices around them."""
+    p = Places()
+    assert 29.95 < p.coords["الهرم"][0] < 30.03 and 31.1 < p.coords["الهرم"][1] < 31.2 and "الساحل الشمالي" not in p.coords
+    lat, lon = p.district_point("الإسكندرية", "Miami")
+    assert 31.25 < lat < 31.28 and 29.97 < lon < 30.02 and p.district_point("الإسكندرية", None) is None

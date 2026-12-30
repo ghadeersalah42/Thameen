@@ -8,7 +8,7 @@ import pytest
 from thameen_engine import comparables, engine, income, llm, report
 from thameen_engine.data import load_test, load_training
 from thameen_engine.metrics import psi, ratio_study
-from thameen_engine.model import PriceContext, conformal_shift, price_group
+from thameen_engine.model import Markets, PriceContext, conformal_shift, price_group
 from thameen_engine.train import folds, subset
 
 AS_OF = "2026-12-24"
@@ -76,6 +76,19 @@ def test_own_price_is_not_in_own_features():
     ctx.resid = ctx.resid + np.array([5, 0, 0])  # change only row 0's own price signal; nothing is cached yet
     assert ctx.features(d, own=True).zone_level[0] == before.zone_level[0]
     assert ctx.features(d, own=True).zone_level[1] != before.zone_level[1]
+
+
+def test_nearby_markets_never_show_a_row_its_own_market(eng):
+    d = subset(eng.rows, "office", "sale")[0]
+    real = eng.rows[~eng.rows.is_synthetic]
+    q, dearer = d.head(50).reset_index(drop=True), real.copy()
+    dearer.loc[(dearer.use_type == "office") & (dearer.deal_type == "sale"), "price_per_m2"] *= np.linspace(1, 9, len(d))
+    now, moved = (Markets(r).features(q, "office_sale") for r in (real, dearer))
+    pd.testing.assert_frame_equal(now, moved)  # changing office sale prices changes nothing an office sale sees
+    assert not any("office_sale" in c for c in now) and now.near_office_rent.notna().any()
+    far = q.assign(lat=23.0, lon=26.0)  # empty desert: no neighbour within reach, and no point at all
+    assert Markets(real).features(far, "office_sale").near_residential_sale.isna().all()
+    assert Markets(real).features(q.assign(lat=np.nan), "office_sale").isna().all().all()
 
 
 def test_recent_window_ignores_the_future():

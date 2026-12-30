@@ -63,8 +63,8 @@
           "en": "5 comparables from the same area"
         },
         {
-          "ar": "وسيط عمر حالات المثل 313 يوم",
-          "en": "Median age of the comparables is 313 days"
+          "ar": "وسيط عمر حالات المثل 314 يوم",
+          "en": "Median age of the comparables is 314 days"
         },
         {
           "ar": "مبني على أسعار معلنة في إعلانات، وسعر البيع الفعلي ممكن يبقى أقل",
@@ -287,7 +287,7 @@
         "name": "Kaggle: Property Finder Egypt adverts",
         "url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder",
         "price_basis": "asking",
-        "records": 74,
+        "records": 75,
         "latest_date": "2026-02-19"
       },
       {
@@ -329,7 +329,7 @@
       {
         "approach": "income",
         "role": "check",
-        "value_low": 5656239,
+        "value_low": 6991458,
         "value_mid": 19670612,
         "value_high": 108102123,
         "difference_pct": -31.2,
@@ -367,12 +367,12 @@
     "kind": "rental_value",
     "currency": "EGP",
     "period": "year",
-    "value_low": 766428,
+    "value_low": 947352,
     "value_mid": 1764708,
     "value_high": 6184332,
     "price_per_m2": 1765,
     "monthly": {
-      "value_low": 63869,
+      "value_low": 78946,
       "value_mid": 147059,
       "value_high": 515361
     },
@@ -384,16 +384,16 @@
       },
       "reasons": [
         {
-          "ar": "عرض النطاق 307% من القيمة المتوقعة",
-          "en": "Range width is 307% of the expected value"
+          "ar": "عرض النطاق 297% من القيمة المتوقعة",
+          "en": "Range width is 297% of the expected value"
         },
         {
           "ar": "5 حالات مثل من نفس المنطقة",
           "en": "5 comparables from the same area"
         },
         {
-          "ar": "وسيط عمر حالات المثل 313 يوم",
-          "en": "Median age of the comparables is 313 days"
+          "ar": "وسيط عمر حالات المثل 314 يوم",
+          "en": "Median age of the comparables is 314 days"
         },
         {
           "ar": "مبني على أسعار معلنة في إعلانات، والإيجار الفعلي ممكن يبقى أقل",
@@ -416,21 +416,21 @@
           "en": "No kind of unit was given, so the most common one was assumed"
         },
         {
-          "ar": "القيمة بأسعار 2026-07-12، آخر تاريخ عندنا فيه إعلانات، ومن غير أي زيادة لحد النهارده",
-          "en": "Valued at prices of 2026-07-12, the last date with adverts, with no uplift to today"
+          "ar": "القيمة بأسعار 2026-02-19، آخر تاريخ عندنا فيه إعلانات، ومن غير أي زيادة لحد النهارده",
+          "en": "Valued at prices of 2026-02-19, the last date with adverts, with no uplift to today"
         }
       ]
     },
     "method": "hedonic_model",
     "data_basis": "real",
-    "data_as_of": "2026-07-12",
+    "data_as_of": "2026-02-19",
     "top_factors": [
       {
         "name": {
           "ar": "مستوى أسعار الحي",
           "en": "Price level of the district"
         },
-        "effect_pct": -8.5,
+        "effect_pct": -10.8,
         "range_pct": null
       },
       {
@@ -438,7 +438,7 @@
           "ar": "مستوى أسعار الكمبوند",
           "en": "Price level of the compound"
         },
-        "effect_pct": 6.8,
+        "effect_pct": 6.7,
         "range_pct": null
       },
       {
@@ -446,23 +446,23 @@
           "ar": "القرب من منطقة صناعية",
           "en": "Distance to an industrial area"
         },
-        "effect_pct": -5.1,
+        "effect_pct": -5.0,
         "range_pct": null
       },
       {
         "name": {
-          "ar": "المساحة",
-          "en": "Area"
+          "ar": "أسعار المنطقة آخر 30 يوم",
+          "en": "Area prices, last 30 days"
         },
-        "effect_pct": -2.4,
+        "effect_pct": -3.8,
         "range_pct": null
       },
       {
         "name": {
-          "ar": "مستوى أسعار المنطقة",
-          "en": "Price level of the area"
+          "ar": "الموقع الجغرافي",
+          "en": "Geographic location"
         },
-        "effect_pct": -2.4,
+        "effect_pct": -3.0,
         "range_pct": null
       }
     ],
@@ -607,7 +607,7 @@
       {
         "approach": "market",
         "role": "basis",
-        "value_low": 766428,
+        "value_low": 947352,
         "value_mid": 1764708,
         "value_high": 6184332,
         "difference_pct": null,
@@ -646,9 +646,9 @@
     ]
   },
   "market_indicators": [],
-  "model_version": "20261228-223243-1c373263",
-  "data_updated_at": "2026-12-29T00:30:47",
-  "valued_at": "2026-12-29",
+  "model_version": "20261230-020614-e07a07f3",
+  "data_updated_at": "2026-12-30T02:05:10",
+  "valued_at": "2026-12-30",
   "disclaimer": {
     "ar": "تقدير استرشادي يساعد المقيّم، والقرار النهائي للجنة.",
     "en": "Indicative estimate to assist the appraiser. The final decision rests with the committee."

@@ -78,6 +78,13 @@
         "price_basis": "asking",
         "records": 167,
         "latest_date": "2026-12-25"
+      },
+      {
+        "name": "Aqar Ya Masr",
+        "url": "https://aqaryamasr.com",
+        "price_basis": "asking",
+        "records": 14,
+        "latest_date": "2026-12-14"
       }
     ],
     "inputs_not_used": [],
@@ -140,7 +147,7 @@
     "confidence": null,
     "method": null,
     "data_basis": "real",
-    "data_as_of": "2026-02-19",
+    "data_as_of": "2026-12-20",
     "top_factors": [],
     "comparables": [],
     "comparables_level": "none",
@@ -159,8 +166,15 @@
         "name": "Kaggle: Property Finder Egypt adverts",
         "url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder",
         "price_basis": "asking",
-        "records": 5282,
+        "records": 5279,
         "latest_date": "2026-02-19"
+      },
+      {
+        "name": "Aqar Ya Masr",
+        "url": "https://aqaryamasr.com",
+        "price_basis": "asking",
+        "records": 12,
+        "latest_date": "2026-12-20"
       },
       {
         "name": "ent.news (company disclosures and market reports)",
@@ -218,9 +232,9 @@
     ]
   },
   "market_indicators": [],
-  "model_version": "20261228-223243-1c373263",
-  "data_updated_at": "2026-12-29T00:30:47",
-  "valued_at": "2026-12-29",
+  "model_version": "20261230-020614-e07a07f3",
+  "data_updated_at": "2026-12-30T02:05:10",
+  "valued_at": "2026-12-30",
   "disclaimer": {
     "ar": "تقدير استرشادي يساعد المقيّم، والقرار النهائي للجنة.",
     "en": "Indicative estimate to assist the appraiser. The final decision rests with the committee."

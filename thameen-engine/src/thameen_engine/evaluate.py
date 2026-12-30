@@ -7,7 +7,7 @@ import pandas as pd
 from .config import DATABASE_URL, ROOT, TARGET_COVERAGE, USE_NAMES
 from .data import add_features, load_test, load_training
 from .metrics import IAAO_2026, LIMITS, psi, ratio_study
-from .model import PriceContext
+from .model import Markets, PriceContext
 from .train import load_current, subset
 
 
@@ -15,14 +15,14 @@ def evaluate(url=DATABASE_URL):
     version, models, meta = load_current()
     train, test = load_training(url), load_test(url)
     assert not set(train.id) & set(test.id)
-    result = {"version": version, "by_use": {}}
+    result, markets = {"version": version, "by_use": {}}, Markets(train)  # training rows only
     for (use, deal), t in test.groupby(["use_type", "deal_type"]):
         name, t = f"{use}_{deal}", t.reset_index(drop=True)
         d, basis = subset(train, use, deal)
         if basis != "real" or name not in models or meta["models"][name]["basis"] != "real":
             result["by_use"][name] = {"n": len(t), "measurable": False, "reason": "no model trained on real prices"}
             continue
-        ctx = PriceContext(d)
+        ctx = PriceContext(d, markets)
         p = models[name].predict(t, ctx)
         r = ratio_study(p.mid, t.price_per_m2)
         r["baseline"] = ratio_study(np.exp(ctx.baseline(t)), t.price_per_m2)

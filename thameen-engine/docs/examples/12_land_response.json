@@ -42,10 +42,10 @@
     "kind": "market_value",
     "currency": "EGP",
     "period": null,
-    "value_low": 18632517,
-    "value_mid": 55673125,
-    "value_high": 84831952,
-    "price_per_m2": 55673,
+    "value_low": 18969369,
+    "value_mid": 58054922,
+    "value_high": 81217843,
+    "price_per_m2": 58055,
     "monthly": null,
     "confidence": {
       "level": "medium",
@@ -55,29 +55,37 @@
       },
       "reasons": [
         {
-          "ar": "عرض النطاق 119% من القيمة المتوقعة",
-          "en": "Range width is 119% of the expected value"
+          "ar": "عرض النطاق 107% من القيمة المتوقعة",
+          "en": "Range width is 107% of the expected value"
         },
         {
           "ar": "5 حالات مثل من نفس المنطقة",
           "en": "5 comparables from the same area"
         },
         {
-          "ar": "وسيط عمر حالات المثل 15 يوم",
-          "en": "Median age of the comparables is 15 days"
+          "ar": "وسيط عمر حالات المثل 16 يوم",
+          "en": "Median age of the comparables is 16 days"
         }
       ]
     },
     "method": "hedonic_model",
     "data_basis": "real",
-    "data_as_of": "2026-12-14",
+    "data_as_of": "2026-12-22",
     "top_factors": [
+      {
+        "name": {
+          "ar": "أسعار أنواع العقارات التانية حواليه",
+          "en": "Prices of other kinds of property nearby"
+        },
+        "effect_pct": 64.5,
+        "range_pct": null
+      },
       {
         "name": {
           "ar": "مستوى أسعار المنطقة",
           "en": "Price level of the area"
         },
-        "effect_pct": 113.9,
+        "effect_pct": 48.0,
         "range_pct": null
       },
       {
@@ -85,15 +93,7 @@
           "ar": "نوع النشاط",
           "en": "Type of activity"
         },
-        "effect_pct": 24.7,
-        "range_pct": null
-      },
-      {
-        "name": {
-          "ar": "الموقع الجغرافي",
-          "en": "Geographic location"
-        },
-        "effect_pct": 13.4,
+        "effect_pct": 23.3,
         "range_pct": null
       },
       {
@@ -101,15 +101,15 @@
           "ar": "النشاط التجاري",
           "en": "Commercial activity"
         },
-        "effect_pct": 12.3,
+        "effect_pct": 14.4,
         "range_pct": null
       },
       {
         "name": {
-          "ar": "البعد عن وسط القاهرة",
-          "en": "Distance to central Cairo"
+          "ar": "الموقع الجغرافي",
+          "en": "Geographic location"
         },
-        "effect_pct": 6.1,
+        "effect_pct": 12.5,
         "range_pct": null
       }
     ],
@@ -124,8 +124,8 @@
         "price_per_m2": 54025,
         "price_basis": "gov_offer",
         "date": "2025-12-13",
-        "adjustment_pct": 10.7,
-        "adjusted_price_per_m2": 59829,
+        "adjustment_pct": 2.7,
+        "adjusted_price_per_m2": 55462,
         "similarity": 0.907,
         "distance_km": 0.0,
         "source_url": "https://almalnews.com/2089134/"
@@ -140,9 +140,9 @@
         "price_per_m2": 76585,
         "price_basis": "gov_offer",
         "date": "2026-09-12",
-        "adjustment_pct": -13.1,
-        "adjusted_price_per_m2": 66524,
-        "similarity": 0.858,
+        "adjustment_pct": -7.4,
+        "adjusted_price_per_m2": 70908,
+        "similarity": 0.857,
         "distance_km": 0.0,
         "source_url": "https://www.osoulmisrmagazine.com/447737"
       },
@@ -156,8 +156,8 @@
         "price_per_m2": 61875,
         "price_basis": "gov_offer",
         "date": "2026-12-14",
-        "adjustment_pct": -5.9,
-        "adjusted_price_per_m2": 58198,
+        "adjustment_pct": 0.4,
+        "adjusted_price_per_m2": 62125,
         "similarity": 0.801,
         "distance_km": 0.0,
         "source_url": "https://www.osoulmisrmagazine.com/454872"
@@ -172,8 +172,8 @@
         "price_per_m2": 50000,
         "price_basis": "gov_offer",
         "date": "2026-12-14",
-        "adjustment_pct": 15.6,
-        "adjusted_price_per_m2": 57782,
+        "adjustment_pct": 11.9,
+        "adjusted_price_per_m2": 55945,
         "similarity": 0.773,
         "distance_km": 0.0,
         "source_url": "https://www.osoulmisrmagazine.com/454872"
@@ -188,9 +188,9 @@
         "price_per_m2": 50265,
         "price_basis": "gov_offer",
         "date": "2026-12-14",
-        "adjustment_pct": 19.9,
-        "adjusted_price_per_m2": 60260,
-        "similarity": 0.768,
+        "adjustment_pct": 26.3,
+        "adjusted_price_per_m2": 63498,
+        "similarity": 0.767,
         "distance_km": 0.0,
         "source_url": "https://www.osoulmisrmagazine.com/454872"
       }
@@ -208,13 +208,13 @@
     "area_prices": {
       "scope": "city",
       "name": "القاهرة الجديدة",
-      "count": 18,
-      "mean": 43976,
-      "median": 40898,
+      "count": 19,
+      "mean": 44609,
+      "median": 42100,
       "min": 8165,
       "max": 96755,
-      "p10": 21692,
-      "p90": 66757,
+      "p10": 22428,
+      "p90": 65353,
       "from": "2026-01-12",
       "to": "2026-12-14"
     },
@@ -246,6 +246,13 @@
         "price_basis": "gov_offer",
         "records": 88,
         "latest_date": "2026-11-16"
+      },
+      {
+        "name": "Aqar Ya Masr",
+        "url": "https://aqaryamasr.com",
+        "price_basis": "asking",
+        "records": 37,
+        "latest_date": "2026-12-22"
       },
       {
         "name": "Al-Eqaria (news)",
@@ -295,13 +302,6 @@
         "price_basis": "gov_offer",
         "records": 1,
         "latest_date": "2026-11-16"
-      },
-      {
-        "name": "Sada El Balad (news)",
-        "url": "https://www.elbalad.news/6895456",
-        "price_basis": "gov_offer",
-        "records": 1,
-        "latest_date": "2026-03-08"
       }
     ],
     "inputs_not_used": [],
@@ -310,9 +310,9 @@
       {
         "approach": "market",
         "role": "basis",
-        "value_low": 18632517,
-        "value_mid": 55673125,
-        "value_high": 84831952,
+        "value_low": 18969369,
+        "value_mid": 58054922,
+        "value_high": 81217843,
         "difference_pct": null,
         "within_range": null,
         "income": null,
@@ -353,14 +353,14 @@
     "kind": "rental_value",
     "currency": "EGP",
     "period": "year",
-    "value_low": 931626,
-    "value_mid": 2783656,
-    "value_high": 4241598,
-    "price_per_m2": 2784,
+    "value_low": 948468,
+    "value_mid": 2902746,
+    "value_high": 4060892,
+    "price_per_m2": 2903,
     "monthly": {
-      "value_low": 77636,
-      "value_mid": 231971,
-      "value_high": 353466
+      "value_low": 79039,
+      "value_mid": 241896,
+      "value_high": 338408
     },
     "confidence": {
       "level": "low",
@@ -389,7 +389,7 @@
     },
     "method": "yield",
     "data_basis": "published_assumptions",
-    "data_as_of": "2026-12-14",
+    "data_as_of": "2026-12-22",
     "top_factors": [
       {
         "name": {
@@ -401,10 +401,18 @@
       },
       {
         "name": {
+          "ar": "أسعار أنواع العقارات التانية حواليه",
+          "en": "Prices of other kinds of property nearby"
+        },
+        "effect_pct": 64.5,
+        "range_pct": null
+      },
+      {
+        "name": {
           "ar": "مستوى أسعار المنطقة",
           "en": "Price level of the area"
         },
-        "effect_pct": 113.9,
+        "effect_pct": 48.0,
         "range_pct": null
       },
       {
@@ -412,15 +420,7 @@
           "ar": "نوع النشاط",
           "en": "Type of activity"
         },
-        "effect_pct": 24.7,
-        "range_pct": null
-      },
-      {
-        "name": {
-          "ar": "الموقع الجغرافي",
-          "en": "Geographic location"
-        },
-        "effect_pct": 13.4,
+        "effect_pct": 23.3,
         "range_pct": null
       },
       {
@@ -428,7 +428,7 @@
           "ar": "النشاط التجاري",
           "en": "Commercial activity"
         },
-        "effect_pct": 12.3,
+        "effect_pct": 14.4,
         "range_pct": null
       }
     ],
@@ -463,6 +463,13 @@
         "price_basis": "gov_offer",
         "records": 88,
         "latest_date": "2026-11-16"
+      },
+      {
+        "name": "Aqar Ya Masr",
+        "url": "https://aqaryamasr.com",
+        "price_basis": "asking",
+        "records": 37,
+        "latest_date": "2026-12-22"
       },
       {
         "name": "Al-Eqaria (news)",
@@ -514,13 +521,6 @@
         "latest_date": "2026-11-16"
       },
       {
-        "name": "Sada El Balad (news)",
-        "url": "https://www.elbalad.news/6895456",
-        "price_basis": "gov_offer",
-        "records": 1,
-        "latest_date": "2026-03-08"
-      },
-      {
         "name": "Masrawy (news)",
         "url": "https://www.masrawy.com/news/news_economy/details/2026/12/18/3095882/",
         "price_basis": "assumption",
@@ -548,9 +548,9 @@
       {
         "approach": "income",
         "role": "basis",
-        "value_low": 931626,
-        "value_mid": 2783656,
-        "value_high": 4241598,
+        "value_low": 948468,
+        "value_mid": 2902746,
+        "value_high": 4060892,
         "difference_pct": null,
         "within_range": null,
         "income": null,
@@ -576,9 +576,9 @@
     ]
   },
   "market_indicators": [],
-  "model_version": "20261228-223243-1c373263",
-  "data_updated_at": "2026-12-29T00:30:47",
-  "valued_at": "2026-12-29",
+  "model_version": "20261230-020614-e07a07f3",
+  "data_updated_at": "2026-12-30T02:05:10",
+  "valued_at": "2026-12-30",
   "disclaimer": {
     "ar": "تقدير استرشادي يساعد المقيّم، والقرار النهائي للجنة.",
     "en": "Indicative estimate to assist the appraiser. The final decision rests with the committee."
