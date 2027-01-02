@@ -235,7 +235,8 @@
           "en": "The system holds no sourced construction cost or depreciation for this type in this city"
         }
       }
-    ]
+    ],
+    "building_cost": null
   },
   "rental_value": {
     "status": "ok",
@@ -380,11 +381,12 @@
           "en": "The system does not use building cost to estimate rent"
         }
       }
-    ]
+    ],
+    "building_cost": null
   },
   "market_indicators": [],
-  "model_version": "20261230-020614-e07a07f3",
-  "data_updated_at": "2026-12-30T02:05:10",
+  "model_version": "20270101-225253-a8fe42b9",
+  "data_updated_at": "2027-01-01T22:49:35",
   "valued_at": "2026-12-30",
   "disclaimer": {
     "ar": "تقدير استرشادي يساعد المقيّم، والقرار النهائي للجنة.",

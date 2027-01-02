@@ -1,16 +1,17 @@
 import json
 
 import numpy as np
+import pandas as pd
 import pytest
 
-from thameen_engine import appraisal, income, llm, report
+from thameen_engine import appraisal, costs, income, llm, report
 from thameen_engine.engine import InvalidProperty
 
 AS_OF = "2026-12-24"
 FLAT = {"use_type": "residential", "governorate": "محافظة القاهرة", "city": "التجمع الخامس", "street": "شارع التسعين", "compound": "Mivida", "view": "garden", "area_m2": 150,
         "subtype": "شقة", "rooms": 3, "bathrooms": 2, "year_built": 2020, "floor": 2, "elevator": True, "structural_condition": "good", "utilities": ["electricity", "water"]}
 VALUE = {"status", "kind", "currency", "period", "value_low", "value_mid", "value_high", "price_per_m2", "monthly", "confidence", "method", "data_basis", "data_as_of", "top_factors",
-         "comparables", "comparables_level", "comparables_summary", "area_prices", "assumptions", "reasons", "published_prices", "data_sources", "inputs_not_used", "price_trend", "approaches"}
+         "comparables", "comparables_level", "comparables_summary", "area_prices", "assumptions", "reasons", "published_prices", "data_sources", "inputs_not_used", "price_trend", "approaches", "building_cost"}
 
 
 @pytest.fixture(scope="module")
@@ -289,6 +290,30 @@ def test_factory_cost_is_a_check_and_never_moves_the_value(svc, monkeypatch):
         assert svc.appraise(other, as_of=AS_OF)["market_value"]["approaches"][2]["role"] == "not_used"
 
 
+def test_building_cost_is_information_and_never_moves_the_value(svc, monkeypatch):
+    t = costs._table()
+    made_up = pd.DataFrame([{"use_type": u, "parameter": k, "low": 1000, "mid": 2000, "high": 3000, "status": "expert_estimate"}
+                            for u, k in (("residential", "building_full"), ("office", "building"))])  # round test figures, not anyone's estimate
+    table = pd.concat([t[t.status != "expert_estimate"], made_up], ignore_index=True)
+    monkeypatch.setattr(costs, "_table", lambda: table)
+    full = svc.appraise({**FLAT, "finishing": "full", "year_built": int(AS_OF[:4])}, as_of=AS_OF)
+    v, area = full["market_value"], FLAT["area_m2"]
+    b = v["building_cost"]
+    assert (b["value_low"], b["value_mid"], b["value_high"]) == (1000 * area, 2000 * area, 3000 * area) and b["status"] == "expert_estimate"
+    assert b["share_pct"] == round(100 * b["value_mid"] / v["value_mid"]) and v["approaches"][2]["role"] == "not_used"
+    for lang, words in (("ar", "تقدير خبير"), ("en", "expert's estimate")):
+        assert words in b["note"][lang] and words in llm.write_report(full, lang=lang)["text"]
+    worn = svc.appraise({**FLAT, "finishing": "full", "year_built": int(AS_OF[:4]) - 25}, as_of=AS_OF)["market_value"]["building_cost"]
+    assert worn["value_mid"] == 1000 * area
+    assert svc.appraise({"use_type": "office", "city": "القاهرة الجديدة", "area_m2": 100}, as_of=AS_OF)["market_value"]["building_cost"]["value_mid"] == 200_000
+    assert svc.appraise({"use_type": "industrial", "city": "العاشر من رمضان", "area_m2": 1000}, as_of=AS_OF)["market_value"]["building_cost"] is None  # it has the cost approach
+    monkeypatch.setattr("thameen_engine.costs.building_only", lambda *a, **k: None)
+    bare = svc.appraise({**FLAT, "finishing": "full", "year_built": int(AS_OF[:4])}, as_of=AS_OF)
+    drop = lambda x: {k: y for k, y in x.items() if k != "building_cost"}
+    assert drop(bare["market_value"]) == drop(v) and bare["rental_value"] == full["rental_value"]
+    assert "تكلفة بناء المبنى" not in llm.write_report(bare)["text"]
+
+
 def test_neighbours_must_be_alike(svc):
     """The guide widens the search to nearby areas with similar characteristics, not to any nearby area."""
     badr = svc.appraise({"use_type": "residential", "city": "بدر", "area_m2": 100}, as_of=AS_OF)  # no rents of its own, and dearer cities around it
@@ -463,3 +488,32 @@ def test_a_plot_that_names_its_district_is_priced_there(svc):
     a, b = (svc.appraise({"use_type": "land", "city": "الإسكندرية", "area_m2": 1000, **d}, as_of="2026-12-28")["market_value"] for d in ({}, {"district": "Miami"}))
     assert a["status"] == b["status"] == "ok" and a["value_mid"] != b["value_mid"]
     assert any("وسط إعلانات المنطقة" in x["ar"] for x in b["confidence"]["reasons"])
+
+
+def test_rent_of_a_town_without_rents_comes_from_its_own_sale_value(svc):
+    """Rents of dearer cities nearby were about twice the real ones in the old districts."""
+    r = svc.appraise({"use_type": "residential", "subtype": "شقة", "city": "الزيتون", "area_m2": 100}, as_of=AS_OF)
+    sale, rent = r["market_value"], r["rental_value"]
+    assert sale["method"] == "hedonic_model" and rent["method"] == "yield" and rent["confidence"]["level"] == "low"
+    assert rent["value_mid"] < 0.07 * sale["value_mid"]
+
+
+def test_value_resting_on_dearer_districts_says_so(svc):
+    v = svc.appraise({"use_type": "residential", "subtype": "شقة", "city": "إمبابة", "area_m2": 100}, as_of=AS_OF)["market_value"]
+    if v["comparables_level"] == "neighbours":
+        assert any("20%" in x["ar"] for x in v["confidence"]["reasons"])
+
+
+def test_an_old_district_with_few_prices_leans_on_them(svc):
+    """One to four prices of its own move the figure towards them; other places and districts with many prices are left alone."""
+    eng, home = svc.eng, {"use_type": "residential", "subtype": "شقة", "area_m2": 100}
+    moved = lambda city: [x["ar"] for x in eng.valuate({**home, "deal_type": "sale", "city": city}, as_of=AS_OF)["confidence"]["reasons"] if "اتظبط عليها" in x["ar"]]
+    assert moved("بولاق الدكرور") and moved("المرج")
+    assert not moved("مدينة نصر") and not moved("البساتين") and not moved("السويس") and not moved("القاهرة الجديدة")
+    ctx, m, at = eng.contexts["residential_sale"], eng.models["residential_sale"], eng.contexts["residential_sale"].df.listing_date.max()
+    s = eng._subject({**home, "deal_type": "sale", "city": "بولاق الدكرور"})
+    own = ctx.df[ctx.df.city == "بولاق الدكرور"].price_per_m2.median()
+    raw = float(m.predict_mid(pd.DataFrame([{**s, "listing_date": at}]), ctx)[0])
+    factor, n = eng._own_level(s, m, ctx, at)
+    assert 1 <= n <= 4 and own < raw * factor < raw  # between its own price and what the dearer districts say
+    assert eng._own_level({**s, "deal_type": "rent"}, m, ctx, at) is None

@@ -1,7 +1,9 @@
-# عقد المحرك مع الـ Backend (نسخة 1.5، 28/12/2026)
+# عقد المحرك مع الـ Backend (نسخة 1.6، 1/1/2027)
 
 مبني على [دليل المشروع RE-01](https://impacthackathon.itida.gov.eg/tracks/RE-01) وردود الوزارة المنشورة فيه يوم 19/11 و10/12/2026.
 أمثلة كاملة طالعة من المحرك نفسه في `docs/examples/`. أي تغيير في الأسماء بعد كده يتكتب هنا برقم نسخة جديد.
+
+**الجديد في 1.6 (إضافات بس، ومفيش اسم اتغير):** `building_cost` في `market_value`: تكلفة بناء المبنى من غير الأرض، للعلم بس (قسم 4). وإيجار السكني في المدن اللي مالهاش إيجارات كفاية بقى `method = yield` (من قيمة البيع) بدل إيجارات المدن القريبة. ومن 2/1/2027 سعر السكني في الأحياء القديمة قليلة الأسعار بيتظبط على أسعار الحي نفسه، ومكتوب في `confidence.reasons`، ومن غير أي تغيير في الشكل.
 
 **الجديد في 1.5 (إضافات بس، ومفيش اسم اتغير):** حقل اختياري `star_rating` للفندق (1 لـ 5). وأسعار الليلة برّه القاهرة الكبرى والبحر الأحمر بقت من أسعار معلنة في المدينة نفسها (قسم 6).
 
@@ -151,6 +153,7 @@ service = Service()          # مرة واحدة لما السيرفر يفتح
 | inputs_not_used | **حقول اتبعتت وما أثرتش على الرقم**، لأن مفيش بيانات تقيس تأثيرها |
 | price_trend | للسكني بس، وغيره null: scope (city أو all_cities), city, from, to, change_pct, typical_range_pct (نص المجموعات بين الرقمين), groups, source_url, note. **مؤشر للعرض، وما دخلش في القيمة** |
 | approaches | 3 صفوف بالترتيب: market, income, cost. كل صف: approach, role, value_low, value_mid, value_high, difference_pct, within_range (قيمة المراجعة جوه نطاق التقدير ولا لأ), income, note. **role:** basis (القيمة مبنية عليه)، check (للمراجعة بس، وما بيغيرش القيمة)، not_used. صف cost بقى check للمصانع في السادات والعاشر و6 أكتوبر (29/12/2026)، ونفس الخانات من غير تغيير. **income** (جدول الدخل): gross_income, vacancy_allowance, operating_expenses, net_operating_income, cap_rate، أو null. ده جدول التوفيق بين الأساليب في النموذج الرسمي |
+| building_cost | للسكني والإداري والتجاري والفندقي في `market_value`، وغير كده null: value_low, value_mid, value_high, per_m2, share_pct (نسبتها من القيمة السوقية), status (`expert_estimate`), note. **null في النسخة دي لعدم وجود أرقام بموافقة مكتوبة.** **تقدير خبير من غير الأرض، للعلم، وما بيغيرش القيمة.** لازم الشاشة تعرض `note` معاه |
 | comparables[].adjustment_pct و adjusted_price_per_m2 | تعديل سعر المثيل بفرق الخصائص حسب الموديل، والسعر بعد التعديل. null لو القيمة مش من الموديل |
 | reasons | أسباب عدم وجود قيمة |
 | market_indicators (في الرد الرئيسي مش جوه القيمة) | العرض والطلب من تقرير منشور: name, value, unit (units, m2, rooms, pct), period, area, source, source_url. للقاهرة الكبرى بس، وفاضية لغيرها. **للعرض، وما دخلتش في القيمة** |

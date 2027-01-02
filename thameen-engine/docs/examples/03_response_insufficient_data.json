@@ -132,7 +132,8 @@
           "en": "The system holds no sourced construction cost or depreciation for this type in this city"
         }
       }
-    ]
+    ],
+    "building_cost": null
   },
   "rental_value": {
     "status": "insufficient_data",
@@ -229,7 +230,8 @@
           "en": "The system does not use building cost to estimate rent"
         }
       }
-    ]
+    ],
+    "building_cost": null
   },
   "market_indicators": [],
   "model_version": "20261230-020614-e07a07f3",

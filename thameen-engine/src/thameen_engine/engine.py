@@ -8,7 +8,7 @@ import pandas as pd
 
 from . import comparables as cmp
 from . import income
-from .config import MIN_SIMILAR, DATABASE_URL, DEAL_TYPES, FINISHING, FURNISHED, LABELS, LOGS, MIN_COMPARABLES, MIN_REAL_ROWS, MODELS, USE_TYPES, VIEW
+from .config import MIN_SIMILAR, NEW_CITIES, OWN_WEIGHT, DATABASE_URL, DEAL_TYPES, FINISHING, FURNISHED, LABELS, LOGS, MIN_COMPARABLES, MIN_REAL_ROWS, MODELS, USE_TYPES, VIEW
 from .data import add_features, km, load_ranges, load_training, places
 from .messages import SUBTYPES, arabic, district_names
 from .model import Markets, PriceContext, place_key
@@ -27,6 +27,11 @@ HOTEL_CLASS_NOTE = {"ar": "سعر الليلة ونسبة الإشغال من ف
 
 ADVERTISED_NOTE = {"ar": "سعر الليلة وسيط أسعار معلنة على Booking.com لفنادق المدينة أو نفس عدد النجوم، لليلة واحدة في يونيو 2026، ونسبة الإشغال من فنادق كبيرة. دخّل سعر الليلة والإشغال الفعليين للفندق",
                    "en": "The nightly rate is the median advertised on Booking.com for hotels of the city or of the same star rating, for one night in June 2026, and the occupancy comes from large hotels. Enter the hotel's actual nightly rate and occupancy"}
+
+
+def old_district(s):
+    """A district of Greater Cairo that is not one of the new cities."""
+    return s["governorate"] in income.GREATER_CAIRO and s["city"] not in NEW_CITIES and "الجديدة" not in s["city"]
 
 
 class InvalidProperty(ValueError):
@@ -58,12 +63,13 @@ def _text(v):
 
 class Engine:
     def __init__(self, url=DATABASE_URL, models=MODELS):
-        self.url = url
-        self.version, self.models, self.meta = load_current(models)
+        self.url, self.folder, self.version = url, models, None
         self.refresh()
 
     def refresh(self):
-        """Reload prices. Call after the daily data update: estimates then use the latest rows."""
+        """Reload prices, and the models if weekly retraining changed them. Call after the daily data update."""
+        if (self.folder / "current.txt").read_text(encoding="utf-8").strip() != self.version:
+            self.version, self.models, self.meta = load_current(self.folder)
         df = load_training(self.url)
         featured, _ = add_features(df)
         self.rows, self.ranges = featured, load_ranges(self.url)
@@ -229,6 +235,25 @@ class Engine:
         mid, (lo, hi) = float(d.price_per_m2.median()), d.price_per_m2.quantile([0.1, 0.9])
         return f * min(lo, mid * p.low / p.mid), f * mid, f * max(hi, mid * p.high / p.mid), len(d)
 
+    def _own_level(self, s, m, ctx, at):
+        """(factor, prices used) that moves a home in an old district towards the one to four prices of that district, or None.
+
+        With so few prices the model leans on the dearer districts around. Hiding adverts on training rows, this cut the error in old
+        districts at one, two and four prices in both random splits; outside Greater Cairo it did not help, so it is not used there.
+        """
+        if s["use_type"] != "residential" or s["deal_type"] != "sale" or not old_district(s):
+            return None
+        d = ctx.df[ctx.df.city == s["city"]]
+        if not 0 < len(d) < MIN_SIMILAR:
+            return None
+        asked = []
+        for r in d.to_dict("records"):  # the same question the user would ask about each of them
+            q = {k: r.get(k) for k in ("subtype", "area_m2", "rooms", "bathrooms", "floor", "finishing", "furnished")}
+            q = self._subject({"use_type": "residential", "deal_type": "sale", "city": s["city"], **{k: v for k, v in q.items() if v is not None and v == v}})
+            asked.append({**q, **self._typical_place(q, ctx.df), "listing_date": at})
+        gap = np.log(d.price_per_m2.to_numpy() / m.predict_mid(pd.DataFrame(asked), ctx)).mean()
+        return float(np.exp(gap * len(d) / (len(d) + OWN_WEIGHT))), len(d)
+
     def _reference(self, s):
         r = self.ranges[(self.ranges.city == s["city"]) & (self.ranges.use_type == s["use_type"]) & (self.ranges.deal_type == s["deal_type"])]
         r = r.sort_values("date", ascending=False)
@@ -287,6 +312,9 @@ class Engine:
         similar = self._city_level(s, place, m, ctx, priced_at, p) if basis == "real" and info.get("price_basis") == "asking" else None
         if similar:
             p["low"], p["mid"], p["high"] = similar[:3]
+        own = self._own_level(s, m, ctx, priced_at) if basis == "real" and not similar else None
+        if own:
+            p = p * own[0]
         out.update(status="ok", method="hedonic_model", price_per_m2=round(float(p.mid)),
                    **{f"value_{k}": round(float(p[k]) * s["area_m2"]) for k in ("low", "mid", "high")})
         expected = m.predict_known([c["id"] for c in out["comparables"]], ctx)
@@ -308,6 +336,10 @@ class Engine:
         if similar:
             out["confidence"]["reasons"].append({"ar": f"الحي أو الكمبوند مش مكتوب، فمستوى السعر من {similar[3]} إعلان لنفس النوع ومساحة قريبة في المدينة",
                                                  "en": f"No district or compound was given, so the price level comes from {similar[3]} adverts of the same type and about the same size in the city"})
+        if own:
+            out["confidence"]["level"], out["confidence"]["label"] = "low", {"ar": "منخفض", "en": "Low"}
+            out["confidence"]["reasons"].append({"ar": f"أسعار الحي نفسه قليلة ({own[1]})، فالموديل اتظبط عليها بنسبة {100 * (own[0] - 1):+.0f}%",
+                                                 "en": f"The district has few prices of its own ({own[1]}), and the model's figure was moved {100 * (own[0] - 1):+.0f}% towards them"})
         if "subtype" in place:
             out["confidence"]["reasons"].append({"ar": f"نوع الوحدة مش مكتوب، فافترضنا: {place['subtype']}", "en": "No kind of unit was given, so the most common one was assumed"})
         if "bathrooms" in place:

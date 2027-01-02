@@ -252,7 +252,7 @@ def test_income_assumptions_are_shown_with_a_source_or_marked():
 
 
 def test_extraction_rules():
-    f = llm.extract_rules("شقة للبيع في القاهرة الجديدة ١٥٠ متر، 3 غرف و2 حمام، الدور التالت، سوبر لوكس، على حديقة، السعر ٤٫٥ مليون جنيه. ت 01012345678")
+    f = llm.extract_rules("شقة للبيع في القاهرة الجديدة ١٥٠ متر، 3 غرف و2 حمام، الدور التالت، سوبر لوكس، على حديقة، السعر ٤٫٥ مليون جنيه. ت 01000000000")
     assert f == {"use_type": "residential", "deal_type": "sale", "finishing": "luxury", "view": "garden", "area_m2": 150.0, "price_egp": 4.5e6,
                  "rooms": 3.0, "bathrooms": 2.0, "floor": 3.0, "city": "القاهرة الجديدة"}
     assert llm.extract_rules("محل للإيجار في الشروق 40 م2 بـ 25,000 جنيه شهريا") == {
@@ -271,7 +271,7 @@ class Fake:
 
 def test_model_output_is_validated_and_contacts_removed():
     c = Fake('{"use_type": "castle", "area_m2": -5, "rooms": 4, "owner": "x"}')
-    r = llm.extract("شقة 120 متر في بدر، الغرف: 4 01012345678 a@b.com", c)
+    r = llm.extract("شقة 120 متر في بدر، الغرف: 4 01000000000 a@b.com", c)
     assert r["fields"]["rooms"] == 4 and r["fields"]["area_m2"] == 120 and r["fields"]["use_type"] == "residential" and "owner" not in r["fields"]
     assert "0101" not in c.prompt and "@" not in c.prompt
     assert llm.extract("شقة 120 متر", Fake("not json"))["source"] == "rules"

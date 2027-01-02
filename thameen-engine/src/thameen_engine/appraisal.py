@@ -17,10 +17,10 @@ import numpy as np
 import pandas as pd
 
 from . import costs, income
-from .config import (MIN_STATED, ACTIVITIES, DATA_ROOT, DATABASE_URL, DEAL_NAMES, DEAL_TYPES, FINISHING, FURNISHED, H3_RES, LOGS, MIN_COMPARABLES, MODELS,
+from .config import (MIN_STATED, NEW_CITIES, ACTIVITIES, DATA_ROOT, DATABASE_URL, DEAL_NAMES, DEAL_TYPES, FINISHING, FURNISHED, H3_RES, LOGS, MIN_COMPARABLES, MODELS,
                      NEIGHBOUR_KM, TARGET_COVERAGE, USE_NAMES, USE_TYPES, VIEW)
 from .data import LOCAL, _nearest, _query, km, places
-from .engine import ADVERTISED_NOTE, HOTEL_CLASS_NOTE, Engine, InvalidProperty, _num, _text
+from .engine import ADVERTISED_NOTE, HOTEL_CLASS_NOTE, Engine, InvalidProperty, _num, _text, old_district
 from .messages import GOVERNORATES_EN, district_names
 from .report import BASES, PARAMS
 
@@ -34,8 +34,6 @@ MAX_SPREAD = 6           # published prices further apart than this say nothing 
 RECENT_DAYS = 365
 MAX_KNOWN_SALES = 10
 RENT_FACTOR = 3.0        # an actual rent this many times above or below the market rent is not capitalised: old-law rents and slips of the keyboard (team choice)
-# planned new cities without "الجديدة" in their names: built to one kind of plan, so they may be compared across governorates
-NEW_CITIES = ("العاشر من رمضان", "السادات", "بدر", "الشروق", "العبور", "6 أكتوبر", "الشيخ زايد", "15 مايو", "مدينتي", "حدائق العاشر", "حدائق أكتوبر", "حدائق العاصمة", "مدينة المستقبل")
 ROOM_M2 = 10             # a hotel with less floor than this per room is a slip of the keyboard
 LAND_PPM2 = (50, 1_000_000)  # an appraiser's entry outside this is a slip of the keyboard, such as thousands typed as millions
 ALL_CITIES = "كل المدن"   # the row of price_trend.csv that covers every city
@@ -354,6 +352,12 @@ class Service:
             base = {**base, "status": "insufficient_data", "method": None, "data_basis": None, "confidence": None, "price_per_m2": None, "top_factors": [], "comparables": [], "comparables_level": None,
                     "data_as_of": None, "value_low": None, "value_mid": None, "value_high": None,
                     "reasons": [msg("فيه بيعة فعلية في المدينة نفسها، وهي دليل أقوى من عروض المدن القريبة (قرار 191).", "There is a completed sale in the city itself, which is better evidence than offers in nearby cities (decision 191).")]}
+        if base["method"] == "hedonic_model" and s["use_type"] == "residential" and deal == "rent" and base["comparables_level"] == "neighbours" and base["data_basis"] == "real":
+            # rents of nearby cities were 1.9 times the real ones where we could check, rent from the city's own sale value 1.3 times (January 2027, README)
+            base = {**base, "status": "insufficient_data", "method": None, "data_basis": None, "confidence": None, "price_per_m2": None, "top_factors": [], "comparables": [], "comparables_level": None,
+                    "data_as_of": None, "value_low": None, "value_mid": None, "value_high": None,
+                    "reasons": [msg(f"أقل من {MIN_COMPARABLES} إيجارات مناسبة في المدينة نفسها، وإيجارات المدن القريبة ممكن تكون أعلى بكتير، فما استخدمناهاش.",
+                                    f"Fewer than {MIN_COMPARABLES} suitable rents in the city itself, and rents in nearby cities can be far higher, so they were not used.")]}
         if base["method"] == "hedonic_model" and s["use_type"] in ("residential", "land") and base["comparables_level"] == "neighbours" and base["data_basis"] == "real":
             alike = {c: self._similar(s["city"], c, s["use_type"]) for c in {x["city"] for x in base["comparables"]} - {s["city"]}}
             far, open_ = [c for c, x in alike.items() if x is False], [c for c, x in alike.items() if x is None]
@@ -372,6 +376,9 @@ class Service:
             elif open_:
                 base["confidence"]["reasons"].append(msg(f"حالات المثل من مدن قريبة، ومفيش أسعار كفاية نتأكد بيها إنها مشابهة: {'، '.join(sorted(open_))}",
                                                          f"The comparables come from nearby cities, and there are not enough prices to confirm they are alike: {', '.join(sorted(open_))}"))
+            if base["status"] == "ok" and s["use_type"] == "residential" and deal == "sale" and old_district(s):
+                base["confidence"]["reasons"].append(msg("في أحياء القاهرة الكبرى القديمة اللي أسعارها قليلة، لما خبّينا أسعار معلنة وقدّرناها، نص التقديرات طلعت أعلى من السعر المعلن بأكتر من 20%. المقيّم يراجع بأسعار من الحي نفسه",
+                                                         "In older districts of Greater Cairo with few prices, half of our estimates of adverts we had hidden came out more than 20% above the advertised price. The appraiser should check against prices from the district itself"))
         k = 12 if deal == "rent" else 1  # the model prices a month; the guide defines rental value per year
         out = {"status": base["status"], "kind": "rental_value" if deal == "rent" else "market_value", "currency": "EGP", "period": "year" if deal == "rent" else None}
         out |= {f"value_{x}": None if base[f"value_{x}"] is None else base[f"value_{x}"] * k for x in ("low", "mid", "high")}
@@ -572,6 +579,8 @@ class Service:
             have = {x["url"] for x in sale["data_sources"]}
             sale["data_sources"] += [{"name": _source_name(u), "url": u, "price_basis": "assumption", "records": 1, "latest_date": None} for u in c["urls"] if u not in have]
         sale["approaches"] = [market, inc, cost]
+        b = costs.building_only(s["use_type"], p.get("finishing"), s["area_m2"], p.get("building_age"), sale["value_mid"]) if sale["status"] == "ok" else None
+        rent["building_cost"], sale["building_cost"] = None, b and {**b, **{k: round(b[k]) for k in ("value_low", "value_mid", "value_high")}}
 
     # ---------------------------------------------------------------- both values
 

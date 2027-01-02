@@ -1,5 +1,5 @@
 @echo off
-rem Weekly retraining: fit a new numbered version, then rewrite the accuracy report.
+rem Full retraining by hand: every model is replaced, without comparing. The weekly one that compares first is weekly.bat.
 cd /d "%~dp0"
 set PYTHONPATH=src
 set PYTHONUTF8=1

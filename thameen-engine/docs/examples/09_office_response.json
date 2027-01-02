@@ -44,7 +44,7 @@
     "period": null,
     "value_low": 12694220,
     "value_mid": 20000000,
-    "value_high": 34888310,
+    "value_high": 34654465,
     "price_per_m2": 166667,
     "monthly": null,
     "confidence": {
@@ -55,8 +55,8 @@
       },
       "reasons": [
         {
-          "ar": "عرض النطاق 111% من القيمة المتوقعة",
-          "en": "Range width is 111% of the expected value"
+          "ar": "عرض النطاق 110% من القيمة المتوقعة",
+          "en": "Range width is 110% of the expected value"
         },
         {
           "ar": "5 حالات مثل من نفس المنطقة",
@@ -109,7 +109,7 @@
           "ar": "أسعار أنواع العقارات التانية حواليه",
           "en": "Prices of other kinds of property nearby"
         },
-        "effect_pct": 6.7,
+        "effect_pct": 7.4,
         "range_pct": null
       },
       {
@@ -188,8 +188,8 @@
         "price_per_m2": 200000,
         "price_basis": "asking",
         "date": "2026-02-19",
-        "adjustment_pct": -6.2,
-        "adjusted_price_per_m2": 187677,
+        "adjustment_pct": -6.4,
+        "adjusted_price_per_m2": 187180,
         "similarity": 0.92,
         "distance_km": 0.9,
         "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#7966426"
@@ -289,7 +289,7 @@
         "role": "basis",
         "value_low": 12694220,
         "value_mid": 20000000,
-        "value_high": 34888310,
+        "value_high": 34654465,
         "difference_pct": null,
         "within_range": null,
         "income": null,
@@ -329,7 +329,8 @@
           "en": "The system holds no sourced construction cost or depreciation for this type in this city"
         }
       }
-    ]
+    ],
+    "building_cost": null
   },
   "rental_value": {
     "status": "ok",
@@ -423,7 +424,7 @@
           "ar": "التشطيب",
           "en": "Finishing"
         },
-        "effect_pct": -2.1,
+        "effect_pct": -2.0,
         "range_pct": null
       }
     ],
@@ -438,8 +439,8 @@
         "price_per_m2": 13800,
         "price_basis": "asking",
         "date": "2026-02-19",
-        "adjustment_pct": 3.3,
-        "adjusted_price_per_m2": 14256,
+        "adjustment_pct": 2.1,
+        "adjusted_price_per_m2": 14088,
         "similarity": 0.94,
         "distance_km": 0.1,
         "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8585261"
@@ -454,8 +455,8 @@
         "price_per_m2": 12000,
         "price_basis": "asking",
         "date": "2026-02-19",
-        "adjustment_pct": 3.3,
-        "adjusted_price_per_m2": 12396,
+        "adjustment_pct": 2.1,
+        "adjusted_price_per_m2": 12252,
         "similarity": 0.94,
         "distance_km": 0.1,
         "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8667789"
@@ -558,7 +559,7 @@
         "name": "Aqar Ya Masr",
         "url": "https://aqaryamasr.com",
         "price_basis": "asking",
-        "records": 12,
+        "records": 14,
         "latest_date": "2026-12-20"
       },
       {
@@ -611,7 +612,8 @@
           "en": "The system does not use building cost to estimate rent"
         }
       }
-    ]
+    ],
+    "building_cost": null
   },
   "market_indicators": [
     {
@@ -675,8 +677,8 @@
       "source_url": "https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208"
     }
   ],
-  "model_version": "20261230-020614-e07a07f3",
-  "data_updated_at": "2026-12-30T02:05:10",
+  "model_version": "20270101-225253-a8fe42b9",
+  "data_updated_at": "2027-01-01T22:49:35",
   "valued_at": "2026-12-30",
   "disclaimer": {
     "ar": "تقدير استرشادي يساعد المقيّم، والقرار النهائي للجنة.",

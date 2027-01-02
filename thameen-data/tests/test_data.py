@@ -89,7 +89,7 @@ def test_invalid_rows_are_rejected_with_reason(places, change):
 def test_personal_data_is_removed(places):
     df = pd.DataFrame([{"الرابط": OK_URL, "تاريخ الإعلان": "2026-12-01", "نوع العملية": "بيع", "نوع السعر": "إعلان",
                         "السعر": "3 مليون", "نوع الاستخدام": "سكني", "المساحة": "١٥٠", "المدينة": "التجمع الخامس",
-                        "اسم المعلن": "شخص ما", "الموبايل": "01012345678",
+                        "اسم المعلن": "شخص ما", "الموبايل": "01000000000",
                         "الوصف": "للتواصل ٠١٠ ١٢٣٤ ٥٦٧٨ أو +20 101 234 5678 أو a.b@mail.com"}])
     std = cl.standardize_columns(df)
     assert "شخص ما" not in std.astype(str).to_string()
@@ -272,7 +272,7 @@ def judge():
     ("شقة ١٥٠ م مقدم ٦ مليون والباقي على ٥ سنين", {}, "price over years or a down payment"),
     ("Apartment 90 m, price 6,000,000", {}, "text states another area"),
     ("Apartment 150 m, cash 3,500,000", {}, "text states another price"),
-    ("Apartment 150 m. Call 01012345678", {}, None),  # a phone number is not a price
+    ("Apartment 150 m. Call 01000000000", {}, None),  # a phone number is not a price
     ("Chalet for rent, 5000 per day", {"deal_type": "rent"}, "rent per day"),
     ("Industrial land for sale", {"use_type": "industrial"}, "title names another kind of property"),
     ("Factory for sale", {"use_type": "industrial"}, None),

@@ -312,6 +312,10 @@ def appraiser_section(r, details=None, lang="ar"):
     for x in sale.get("approaches") or []:
         if x["income"]:
             L += ["", T("== أسلوب الدخل ==", "== Income approach =="), *_income_table(x, lang)]
+    if b := sale.get("building_cost"):
+        L += ["", T("== تكلفة بناء المبنى من غير الأرض (للعلم) ==", "== Cost of the building without land (information) =="),
+              T(f"- من {b['value_low']:,} إلى {b['value_high']:,} جنيه، والمعتاد {b['value_mid']:,} جنيه.", f"- EGP {b['value_low']:,} to {b['value_high']:,}, usually {b['value_mid']:,}."),
+              f"- {b['note'][lang]}."]
     for v, name in named:
         if v["status"] == "ok" and v.get("approaches"):
             L += ["", T(f"== التوفيق بين الأساليب: {name} ==", f"== Reconciliation: {name} =="), *_reconciliation(v, lang)]

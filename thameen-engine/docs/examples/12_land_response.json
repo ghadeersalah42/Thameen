@@ -42,7 +42,7 @@
     "kind": "market_value",
     "currency": "EGP",
     "period": null,
-    "value_low": 18969369,
+    "value_low": 18972269,
     "value_mid": 58054922,
     "value_high": 81217843,
     "price_per_m2": 58055,
@@ -310,7 +310,7 @@
       {
         "approach": "market",
         "role": "basis",
-        "value_low": 18969369,
+        "value_low": 18972269,
         "value_mid": 58054922,
         "value_high": 81217843,
         "difference_pct": null,
@@ -346,19 +346,20 @@
           "en": "The system holds no sourced construction cost or depreciation for this type in this city"
         }
       }
-    ]
+    ],
+    "building_cost": null
   },
   "rental_value": {
     "status": "ok",
     "kind": "rental_value",
     "currency": "EGP",
     "period": "year",
-    "value_low": 948468,
+    "value_low": 948613,
     "value_mid": 2902746,
     "value_high": 4060892,
     "price_per_m2": 2903,
     "monthly": {
-      "value_low": 79039,
+      "value_low": 79051,
       "value_mid": 241896,
       "value_high": 338408
     },
@@ -548,7 +549,7 @@
       {
         "approach": "income",
         "role": "basis",
-        "value_low": 948468,
+        "value_low": 948613,
         "value_mid": 2902746,
         "value_high": 4060892,
         "difference_pct": null,
@@ -573,11 +574,12 @@
           "en": "The system does not use building cost to estimate rent"
         }
       }
-    ]
+    ],
+    "building_cost": null
   },
   "market_indicators": [],
-  "model_version": "20261230-020614-e07a07f3",
-  "data_updated_at": "2026-12-30T02:05:10",
+  "model_version": "20270101-225253-a8fe42b9",
+  "data_updated_at": "2027-01-01T22:49:35",
   "valued_at": "2026-12-30",
   "disclaimer": {
     "ar": "تقدير استرشادي يساعد المقيّم، والقرار النهائي للجنة.",

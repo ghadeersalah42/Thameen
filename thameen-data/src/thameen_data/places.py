@@ -26,8 +26,8 @@ class Places:
         self.alias = {normalize(n): r.city for r in df.itertuples()
                       for n in [r.city, *str(r.aliases).split(";")] if normalize(n) not in ("", "nan")}
         self.coords = self._load_coords(osm) if osm.exists() else {}
-        for r in df.dropna(subset=["lat", "lon"]).itertuples():  # cities missing from the OSM place nodes
-            self.coords.setdefault(r.city, (r.lat, r.lon))
+        for r in df.dropna(subset=["lat", "lon"]).itertuples():  # missing from the OSM place nodes, or sharing a name with another town (Matareya)
+            self.coords[r.city] = (r.lat, r.lon)
         self.districts = {}
         if points is not None and points.exists():  # the middle of our own adverts (tools/make_place_points.py)
             for r in pd.read_csv(points, encoding="utf-8-sig", keep_default_na=False).itertuples():

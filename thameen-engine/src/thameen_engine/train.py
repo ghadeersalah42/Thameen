@@ -76,27 +76,51 @@ def fit_one(name, d, basis, jobs=1, markets=None):
     return name, model, info
 
 
-def train(url=DATABASE_URL, out=MODELS, jobs=4):
-    df = load_training(url)
-    tasks = []
+def tasks_of(df):
+    out = []
     for use in USE_TYPES:
         for deal in DEAL_TYPES:
             d, basis = subset(df, use, deal)
             if len(d) >= 50:
-                tasks.append((f"{use}_{deal}", d.reset_index(drop=True), basis))
-    models, meta, markets = {}, {}, Markets(df)
-    large = [t for t in tasks if len(t[1]) > 5000]  # one at a time, their folds in parallel; the small ones side by side
+                out.append((f"{use}_{deal}", d.reset_index(drop=True), basis))
+    return out
+
+
+def fit_all(tasks, markets, jobs=4):
+    """{name: (model, info)}. Large ones go one at a time with their folds in parallel; the small ones side by side."""
     done = joblib.Parallel(n_jobs=jobs)(joblib.delayed(fit_one)(*t, markets=markets) for t in tasks if len(t[1]) <= 5000)
-    for name, model, info in done + [fit_one(*t, jobs=jobs, markets=markets) for t in large]:
-        models[name], meta[name] = model, info
-        log.info("%s: %s, %d %s rows", name, info["algorithm"], info["rows"], info["basis"])
-    version = f"{dt.datetime.now():%Y%m%d-%H%M%S}-{data_hash(df)}"
+    return {name: (model, info) for name, model, info in done + [fit_one(*t, jobs=jobs, markets=markets) for t in tasks if len(t[1]) > 5000]}
+
+
+def save(models, meta, rows, df, out=MODELS, **about):
+    """Write a numbered version. It is not in use until use() names it. rows: the ids each real model was fitted on."""
+    now = dt.datetime.now()
+    version = f"{now:%Y%m%d-%H%M%S}-{data_hash(df)}"
     folder = out / version
     folder.mkdir(parents=True)
     joblib.dump(models, folder / "models.joblib", compress=3)
-    (folder / "metadata.json").write_text(json.dumps({"version": version, "trained_at": dt.datetime.now().isoformat(timespec="seconds"),
+    (folder / "rows.json").write_text(json.dumps(rows), encoding="utf-8")
+    (folder / "metadata.json").write_text(json.dumps({"version": version, "trained_at": now.isoformat(timespec="seconds"), **about,
                                                       "models": meta}, ensure_ascii=False, indent=2), encoding="utf-8")
-    (out / "current.txt").write_text(version, encoding="utf-8")  # last, so a failed run never becomes current
+    return version
+
+
+def use(version, out=MODELS):
+    """Make a saved version the one in use. Replaces the file in one step, so a reader never sees half a name."""
+    tmp = out / "current.tmp"
+    tmp.write_text(version, encoding="utf-8")
+    tmp.replace(out / "current.txt")
+
+
+def train(url=DATABASE_URL, out=MODELS, jobs=4):
+    df = load_training(url)
+    tasks = tasks_of(df)
+    done = fit_all(tasks, Markets(df), jobs)
+    for name, (_, info) in done.items():
+        log.info("%s: %s, %d %s rows", name, info["algorithm"], info["rows"], info["basis"])
+    meta = {n: i for n, (_, i) in done.items()}
+    version = save({n: m for n, (m, _) in done.items()}, meta, {n: sorted(d.id) for n, d, basis in tasks if basis == "real"}, df, out)
+    use(version, out)  # last, so a failed run never becomes current
     return version, meta
 
 

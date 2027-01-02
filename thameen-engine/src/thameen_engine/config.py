@@ -27,6 +27,10 @@ FURNISHED = {"no": 0, "partly": 1, "yes": 2}
 VIEW = {"street": 0, "main_road": 1, "garden": 2, "water": 3}
 BASIS = {"asking": 0, "gov_offer": 1, "realized": 2}
 
+# planned new cities without "الجديدة" in their names: built to one kind of plan, so they may be compared across governorates
+NEW_CITIES = ("العاشر من رمضان", "السادات", "بدر", "الشروق", "العبور", "6 أكتوبر", "الشيخ زايد", "15 مايو", "مدينتي", "حدائق العاشر", "حدائق أكتوبر", "حدائق العاصمة", "مدينة المستقبل")
+
+OWN_WEIGHT = 1.0  # an old district's own n prices move the model's level by n / (n + OWN_WEIGHT); chosen on training rows (2 Jan 2027, README)
 MIN_SIMILAR = 5  # adverts of the same city, type and size needed to set the price level of a question that names no district
 # A detail stated by fewer adverts than this is left out of the model: from a handful of adverts it learns who states it, not what it is worth
 MIN_STATED = 0.05

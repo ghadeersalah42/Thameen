@@ -1,12 +1,12 @@
 {
-  "version": "20261230-020614-e07a07f3",
+  "version": "20270101-225253-a8fe42b9",
   "by_use": {
     "commercial_rent": {
       "n": 207,
       "measurable": true,
       "median_ratio": 0.9831439107259115,
-      "cod": 43.158614119251055,
-      "prd": 1.2586547206561725,
+      "cod": 42.92483781142623,
+      "prd": 1.2566778552492155,
       "within_10pct": 0.24154589371980675,
       "median_abs_error": 0.27591552734375,
       "cod_trimmed": 32.03361749098191,
@@ -22,11 +22,11 @@
         "n": 207,
         "measurable": true,
         "median_ratio": 1.0110294117647054,
-        "cod": 48.75569654593767,
-        "prd": 1.2779969703184861,
+        "cod": 48.75606442235359,
+        "prd": 1.2779995172047245,
         "within_10pct": 0.2318840579710145,
         "median_abs_error": 0.2854499895378043,
-        "cod_trimmed": 31.607698463441974,
+        "cod_trimmed": 31.6081198070537,
         "trimmed_share": 0.0966183574879227,
         "vei": -36.332862027873716,
         "vei_ok": false,
@@ -40,16 +40,16 @@
       "median_width": 1.4922809214459225
     },
     "commercial_sale": {
-      "n": 359,
+      "n": 360,
       "measurable": true,
-      "median_ratio": 0.9194686814488332,
-      "cod": 46.32322103950653,
-      "prd": 1.289193191620873,
-      "within_10pct": 0.20891364902506965,
-      "median_abs_error": 0.3038934855875832,
-      "cod_trimmed": 34.157569261803836,
-      "trimmed_share": 0.0807799442896936,
-      "vei": -53.47685678781087,
+      "median_ratio": 0.9123005619558842,
+      "cod": 46.48108948133283,
+      "prd": 1.2892658269753179,
+      "within_10pct": 0.2111111111111111,
+      "median_abs_error": 0.30455032406752014,
+      "cod_trimmed": 34.02679308787785,
+      "trimmed_share": 0.08055555555555556,
+      "vei": -48.88934729353387,
       "vei_ok": false,
       "passes": {
         "median_ratio": true,
@@ -57,16 +57,16 @@
         "prd": false
       },
       "baseline": {
-        "n": 359,
+        "n": 360,
         "measurable": true,
-        "median_ratio": 0.9878007017543855,
-        "cod": 51.71882539546576,
-        "prd": 1.3190981518350426,
-        "within_10pct": 0.20334261838440112,
-        "median_abs_error": 0.27899891840127333,
+        "median_ratio": 0.9937240660665054,
+        "cod": 51.61279456399145,
+        "prd": 1.3203221558472842,
+        "within_10pct": 0.20277777777777778,
+        "median_abs_error": 0.2793533563208458,
         "cod_trimmed": 33.30089884141313,
-        "trimmed_share": 0.09749303621169916,
-        "vei": -42.381014592765624,
+        "trimmed_share": 0.1,
+        "vei": -41.86089297833492,
         "vei_ok": false,
         "passes": {
           "median_ratio": true,
@@ -74,8 +74,8 @@
           "prd": false
         }
       },
-      "coverage": 0.7743732590529248,
-      "median_width": 1.280141134247646
+      "coverage": 0.7833333333333333,
+      "median_width": 1.2869934887692653
     },
     "industrial_rent": {
       "n": 25,
@@ -119,11 +119,11 @@
       "n": 16,
       "measurable": true,
       "median_ratio": 1.214682252857082,
-      "cod": 39.93290021318599,
-      "prd": 1.2678297787660806,
+      "cod": 39.62870562305003,
+      "prd": 1.270213661585362,
       "within_10pct": 0.0625,
       "median_abs_error": 0.2866142995245913,
-      "cod_trimmed": 21.72548322851801,
+      "cod_trimmed": 21.397957382663787,
       "trimmed_share": 0.0625,
       "vei": null,
       "vei_ok": null,
@@ -136,11 +136,11 @@
         "n": 16,
         "measurable": true,
         "median_ratio": 1.5900378787878795,
-        "cod": 39.06905557405357,
-        "prd": 1.3327634007627345,
+        "cod": 38.944167013879955,
+        "prd": 1.3338660634945558,
         "within_10pct": 0.1875,
         "median_abs_error": 0.5900378787878795,
-        "cod_trimmed": 31.44954764299859,
+        "cod_trimmed": 31.315125922731728,
         "trimmed_share": 0.0625,
         "vei": null,
         "vei_ok": null,
@@ -157,11 +157,11 @@
       "n": 165,
       "measurable": true,
       "median_ratio": 0.9927525550314465,
-      "cod": 34.07009724764112,
-      "prd": 1.2168773215022568,
+      "cod": 34.083027232239395,
+      "prd": 1.2172839000333846,
       "within_10pct": 0.23636363636363636,
-      "median_abs_error": 0.20484757913546625,
-      "cod_trimmed": 25.444102644406115,
+      "median_abs_error": 0.2056961799115974,
+      "cod_trimmed": 25.457932541339968,
       "trimmed_share": 0.05454545454545454,
       "vei": -29.282868885964884,
       "vei_ok": false,
@@ -189,19 +189,19 @@
         }
       },
       "coverage": 0.7393939393939394,
-      "median_width": 1.0200785724347585
+      "median_width": 1.0213895972704552
     },
     "office_rent": {
       "n": 903,
       "measurable": true,
-      "median_ratio": 1.006579744037829,
-      "cod": 32.03330555687829,
-      "prd": 1.1627287005068023,
-      "within_10pct": 0.2978959025470653,
-      "median_abs_error": 0.17922510009765624,
-      "cod_trimmed": 21.589018798942316,
-      "trimmed_share": 0.0664451827242525,
-      "vei": -33.19607826024523,
+      "median_ratio": 1.006187910600142,
+      "cod": 32.071751681066935,
+      "prd": 1.163256321621865,
+      "within_10pct": 0.292358803986711,
+      "median_abs_error": 0.18092329545454544,
+      "cod_trimmed": 21.583905501405827,
+      "trimmed_share": 0.06755260243632337,
+      "vei": -32.27808908772118,
       "vei_ok": false,
       "passes": {
         "median_ratio": true,
@@ -232,14 +232,14 @@
     "office_sale": {
       "n": 457,
       "measurable": true,
-      "median_ratio": 1.0247052083333332,
-      "cod": 27.219103966611776,
-      "prd": 1.1154991951823163,
-      "within_10pct": 0.3304157549234136,
-      "median_abs_error": 0.17792852503765055,
-      "cod_trimmed": 19.757858349517967,
-      "trimmed_share": 0.04814004376367615,
-      "vei": -25.301962944320227,
+      "median_ratio": 1.0252799571700508,
+      "cod": 27.225485014945413,
+      "prd": 1.1158222157609188,
+      "within_10pct": 0.3347921225382932,
+      "median_abs_error": 0.17787416666666678,
+      "cod_trimmed": 19.859196860169472,
+      "trimmed_share": 0.045951859956236324,
+      "vei": -24.924922475548478,
       "vei_ok": false,
       "passes": {
         "median_ratio": true,
@@ -265,19 +265,19 @@
         }
       },
       "coverage": 0.824945295404814,
-      "median_width": 0.7335107671691075
+      "median_width": 0.7335241997363362
     },
     "residential_rent": {
-      "n": 1743,
+      "n": 1745,
       "measurable": true,
-      "median_ratio": 1.0095724431818183,
-      "cod": 22.533812079171714,
-      "prd": 1.1066750326015526,
-      "within_10pct": 0.31841652323580033,
-      "median_abs_error": 0.16771769831730765,
-      "cod_trimmed": 19.567930384250463,
-      "trimmed_share": 0.028112449799196786,
-      "vei": -27.33109951362506,
+      "median_ratio": 1.009021186892726,
+      "cod": 22.53008741043104,
+      "prd": 1.1069570771764645,
+      "within_10pct": 0.32320916905444125,
+      "median_abs_error": 0.16813941955566403,
+      "cod_trimmed": 19.546995060648293,
+      "trimmed_share": 0.02865329512893983,
+      "vei": -28.587639877043678,
       "vei_ok": false,
       "passes": {
         "median_ratio": true,
@@ -285,16 +285,16 @@
         "prd": false
       },
       "baseline": {
-        "n": 1743,
+        "n": 1745,
         "measurable": true,
-        "median_ratio": 1.005839990317115,
-        "cod": 34.98570580812645,
-        "prd": 1.14956830901266,
-        "within_10pct": 0.20481927710843373,
-        "median_abs_error": 0.24405871198221385,
-        "cod_trimmed": 28.14541570463448,
-        "trimmed_share": 0.043029259896729774,
-        "vei": -38.80135075250232,
+        "median_ratio": 1.0059620596205963,
+        "cod": 35.38969533751108,
+        "prd": 1.1531892775479784,
+        "within_10pct": 0.20458452722063036,
+        "median_abs_error": 0.244468429573664,
+        "cod_trimmed": 28.145502078519414,
+        "trimmed_share": 0.044126074498567334,
+        "vei": -38.796642370297256,
         "vei_ok": false,
         "passes": {
           "median_ratio": true,
@@ -302,20 +302,20 @@
           "prd": false
         }
       },
-      "coverage": 0.8187033849684452,
-      "median_width": 0.7319980024484988
+      "coverage": 0.8189111747851003,
+      "median_width": 0.7292036368787478
     },
     "residential_sale": {
-      "n": 3030,
+      "n": 3039,
       "measurable": true,
-      "median_ratio": 0.9978996831105257,
-      "cod": 23.790089074323646,
-      "prd": 1.116553868288018,
-      "within_10pct": 0.3495049504950495,
-      "median_abs_error": 0.15079633402407144,
-      "cod_trimmed": 17.539204411825242,
-      "trimmed_share": 0.05412541254125412,
-      "vei": -20.12447230190349,
+      "median_ratio": 0.9972094896848053,
+      "cod": 23.801354688111346,
+      "prd": 1.1166137754105159,
+      "within_10pct": 0.3520895031260283,
+      "median_abs_error": 0.1494289627189942,
+      "cod_trimmed": 17.52632027683662,
+      "trimmed_share": 0.052977953274103325,
+      "vei": -19.003570490176227,
       "vei_ok": false,
       "passes": {
         "median_ratio": true,
@@ -323,16 +323,16 @@
         "prd": false
       },
       "baseline": {
-        "n": 3030,
+        "n": 3039,
         "measurable": true,
-        "median_ratio": 1.0221755453662693,
-        "cod": 31.733033255905184,
-        "prd": 1.1704001719990713,
-        "within_10pct": 0.2854785478547855,
-        "median_abs_error": 0.19082404361249033,
-        "cod_trimmed": 21.73302347897165,
-        "trimmed_share": 0.07623762376237624,
-        "vei": -17.796841849144993,
+        "median_ratio": 1.0220673635307784,
+        "cod": 31.81725194086487,
+        "prd": 1.1707884590992732,
+        "within_10pct": 0.28463310299440603,
+        "median_abs_error": 0.19071442467156685,
+        "cod_trimmed": 21.79439440358333,
+        "trimmed_share": 0.07634090161237249,
+        "vei": -17.984169383102017,
         "vei_ok": false,
         "passes": {
           "median_ratio": true,
@@ -340,26 +340,26 @@
           "prd": false
         }
       },
-      "coverage": 0.8105610561056106,
-      "median_width": 0.6852250104569436
+      "coverage": 0.8121092464626521,
+      "median_width": 0.6830127718035246
     }
   },
   "drift": {
     "commercial_sale": {
       "new_rows": 179,
       "psi": {
-        "log_area": 0.22596202727331474,
-        "log_price": 0.5189194750093228,
-        "km_cairo": 1.5423493101381114
+        "log_area": 0.2245735713313069,
+        "log_price": 0.5195627769578803,
+        "km_cairo": 1.539170378155493
       },
       "retrain": true
     },
     "commercial_rent": {
       "new_rows": 7,
       "psi": {
-        "log_area": 5.7097055723508685,
-        "log_price": 4.683858106627716,
-        "km_cairo": 4.852691399080925
+        "log_area": 5.703528020239641,
+        "log_price": 4.678238299010275,
+        "km_cairo": 4.856162508122945
       },
       "retrain": true
     },
@@ -375,9 +375,9 @@
     "industrial_sale": {
       "new_rows": 2,
       "psi": {
-        "log_area": 6.550130744606284,
-        "log_price": 6.7128786937823275,
-        "km_cairo": 8.727162345120778
+        "log_area": 6.585114449920397,
+        "log_price": 6.749465219005963,
+        "km_cairo": 8.7486373690458
       },
       "retrain": true
     },
@@ -400,29 +400,29 @@
       "retrain": false
     },
     "residential_sale": {
-      "new_rows": 5905,
+      "new_rows": 5908,
       "psi": {
-        "log_area": 0.09583563032719752,
-        "log_price": 0.06567797123470917,
-        "km_cairo": 0.342783771904327
+        "log_area": 0.09454845931535719,
+        "log_price": 0.07150395168256893,
+        "km_cairo": 0.3313458484358
       },
       "retrain": true
     },
     "residential_rent": {
       "new_rows": 2582,
       "psi": {
-        "log_area": 0.06727243714265005,
-        "log_price": 0.012938919244023085,
-        "km_cairo": 0.8088776016510355
+        "log_area": 0.06659350892089229,
+        "log_price": 0.012766795980883816,
+        "km_cairo": 0.8058482263989608
       },
       "retrain": true
     },
     "office_rent": {
       "new_rows": 2,
       "psi": {
-        "log_area": 8.290738573595128,
-        "log_price": 7.047058557996813,
-        "km_cairo": 8.057514858610713
+        "log_area": 8.291370595644805,
+        "log_price": 7.046237051797202,
+        "km_cairo": 8.054886855634603
       },
       "retrain": true
     }

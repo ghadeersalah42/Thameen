@@ -42,7 +42,7 @@
     "kind": "market_value",
     "currency": "EGP",
     "period": null,
-    "value_low": 9661881,
+    "value_low": 9660640,
     "value_mid": 18523699,
     "value_high": 28749156,
     "price_per_m2": 231546,
@@ -144,8 +144,8 @@
         "price_per_m2": 303959,
         "price_basis": "asking",
         "date": "2026-12-25",
-        "adjustment_pct": -11.3,
-        "adjusted_price_per_m2": 269534,
+        "adjustment_pct": -11.0,
+        "adjusted_price_per_m2": 270545,
         "similarity": 0.954,
         "distance_km": 0.6,
         "source_url": "https://www.kaggle.com/datasets/zaherelsiddik/egypt-real-estate-prices-compounds-2026#nawy-115195"
@@ -176,8 +176,8 @@
         "price_per_m2": 394000,
         "price_basis": "asking",
         "date": "2026-02-19",
-        "adjustment_pct": -19.6,
-        "adjusted_price_per_m2": 316935,
+        "adjustment_pct": -18.5,
+        "adjusted_price_per_m2": 320989,
         "similarity": 0.922,
         "distance_km": 0.1,
         "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8592664"
@@ -192,8 +192,8 @@
         "price_per_m2": 214286,
         "price_basis": "asking",
         "date": "2026-12-25",
-        "adjustment_pct": -11.7,
-        "adjusted_price_per_m2": 189316,
+        "adjustment_pct": -15.8,
+        "adjusted_price_per_m2": 180430,
         "similarity": 0.909,
         "distance_km": 1.0,
         "source_url": "https://www.kaggle.com/datasets/zaherelsiddik/egypt-real-estate-prices-compounds-2026#nawy-92928"
@@ -208,8 +208,8 @@
         "price_per_m2": 210714,
         "price_basis": "asking",
         "date": "2026-02-19",
-        "adjustment_pct": 14.9,
-        "adjusted_price_per_m2": 242022,
+        "adjustment_pct": 10.9,
+        "adjusted_price_per_m2": 233663,
         "similarity": 0.907,
         "distance_km": 0.9,
         "source_url": "https://www.kaggle.com/datasets/mohammedhassan1112/egypt-property-finder#8272302"
@@ -271,7 +271,7 @@
         "name": "Aqar Ya Masr",
         "url": "https://aqaryamasr.com",
         "price_basis": "asking",
-        "records": 128,
+        "records": 133,
         "latest_date": "2026-12-27"
       },
       {
@@ -288,7 +288,7 @@
       {
         "approach": "market",
         "role": "basis",
-        "value_low": 9661881,
+        "value_low": 9660640,
         "value_mid": 18523699,
         "value_high": 28749156,
         "difference_pct": null,
@@ -330,7 +330,8 @@
           "en": "The system holds no sourced construction cost or depreciation for this type in this city"
         }
       }
-    ]
+    ],
+    "building_cost": null
   },
   "rental_value": {
     "status": "ok",
@@ -552,7 +553,7 @@
         "name": "Aqar Ya Masr",
         "url": "https://aqaryamasr.com",
         "price_basis": "asking",
-        "records": 70,
+        "records": 71,
         "latest_date": "2026-12-26"
       }
     ],
@@ -598,7 +599,8 @@
           "en": "The system does not use building cost to estimate rent"
         }
       }
-    ]
+    ],
+    "building_cost": null
   },
   "market_indicators": [
     {
@@ -647,8 +649,8 @@
       "source_url": "https://www.zawya.com/en/press-release/research-studies/rents-rise-year-on-year-across-cairos-office-retail-and-residential-markets-in-q3-2026-while-tourism-growth-supports-hospitality-jll-2491208"
     }
   ],
-  "model_version": "20261230-020614-e07a07f3",
-  "data_updated_at": "2026-12-30T02:05:10",
+  "model_version": "20270101-225253-a8fe42b9",
+  "data_updated_at": "2027-01-01T22:49:35",
   "valued_at": "2026-12-30",
   "disclaimer": {
     "ar": "تقدير استرشادي يساعد المقيّم، والقرار النهائي للجنة.",
